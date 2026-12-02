@@ -24,8 +24,7 @@ import javafx.collections.ObservableList;
  * Like every other component, a {@code GrammaticalInfo} is an {@link AbstractLiftRoot}
  * and is registered in the dictionary. It has to be: it owns {@link LiftTrait}s, and
  * a component that is not part of the traversal takes its children out of the
- * dictionary with it. While this class sat outside the hierarchy, the traits carried by
- * a {@code <grammatical-info>} were silently dropped on load.
+ * dictionary with it.
  */
 public final class GrammaticalInfo
     extends AbstractLiftRoot
