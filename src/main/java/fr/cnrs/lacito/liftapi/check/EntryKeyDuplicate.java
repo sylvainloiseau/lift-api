@@ -7,6 +7,7 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -19,18 +20,15 @@ import java.util.stream.Collectors;
 /// @param form the form, as compared (normalized)
 /// @param members the whole homograph set - numbered or not, repeated or not, so that every
 ///        number already used shows - at least two entries, in document order
-/// @param normalization how the homograph numbers were compared
 public record EntryKeyDuplicate(
     String objectLanguage,
     String form,
-    List<EntryMember> members,
-    TextNormalization normalization
+    List<EntryMember> members
 ) implements NaturalKeyDuplicate {
 
     public EntryKeyDuplicate {
         Objects.requireNonNull(objectLanguage, "objectLanguage");
         Objects.requireNonNull(form, "form");
-        Objects.requireNonNull(normalization, "normalization");
         members = List.copyOf(members);
         if (members.size() < 2) {
             throw new IllegalArgumentException("A duplicate needs two members at least");
@@ -39,23 +37,18 @@ public record EntryKeyDuplicate(
 
     /// Whether these homographs are not told apart by their numbers: whether one has no
     /// number, or two have the same.
-    static boolean notToldApart(List<EntryMember> members, TextNormalization normalization) {
+    static boolean notToldApart(List<EntryMember> members) {
         if (members.size() < 2) {
             return false;
         }
-        Set<String> seen = new HashSet<>();
+        Set<Integer> seen = new HashSet<>();
         for (EntryMember m : members) {
-            String n = number(m, normalization);
-            if (n.isEmpty() || !seen.add(n)) {
+            Optional<Integer> n = m.homographNumber();
+            if (n.isEmpty() || !seen.add(n.get())) {
                 return true;
             }
         }
         return false;
-    }
-
-    /// The homograph number as compared; empty for none (a blank one counts as none).
-    private static String number(EntryMember m, TextNormalization normalization) {
-        return normalization.apply(m.homographNumber().orElse(""));
     }
 
     @Override
@@ -70,20 +63,19 @@ public record EntryKeyDuplicate(
         return List.copyOf(entries);
     }
 
-    /// The members without a homograph number (or with a blank one).
+    /// The members without a homograph number.
     public List<EntryMember> unnumbered() {
-        return members.stream().filter(m -> number(m, normalization).isEmpty()).toList();
+        return members.stream().filter(m -> m.homographNumber().isEmpty()).toList();
     }
 
-    /// The homograph numbers (as compared) held by more than one member, in order of
-    /// first occurrence.
-    public Set<String> repeatedNumbers() {
-        Set<String> seen = new HashSet<>();
-        Set<String> repeated = new LinkedHashSet<>();
+    /// The homograph numbers held by more than one member, in order of first occurrence.
+    public Set<Integer> repeatedNumbers() {
+        Set<Integer> seen = new HashSet<>();
+        Set<Integer> repeated = new LinkedHashSet<>();
         for (EntryMember m : members) {
-            String n = number(m, normalization);
-            if (!n.isEmpty() && !seen.add(n)) {
-                repeated.add(n);
+            Optional<Integer> n = m.homographNumber();
+            if (n.isPresent() && !seen.add(n.get())) {
+                repeated.add(n.get());
             }
         }
         return repeated;
@@ -103,7 +95,7 @@ public record EntryKeyDuplicate(
                 .map(m -> m.label() + " (" + m.homographNumber().map(n -> "homograph " + n).orElse("no number") + ")")
                 .collect(Collectors.joining(", ")));
         List<EntryMember> unnumbered = unnumbered();
-        Set<String> repeated = repeatedNumbers();
+        Set<Integer> repeated = repeatedNumbers();
         sb.append("; ");
         if (!unnumbered.isEmpty()) {
             sb.append(unnumbered.size()).append(unnumbered.size() == 1 ? " without a number" : " without numbers");
@@ -111,7 +103,7 @@ public record EntryKeyDuplicate(
         if (!repeated.isEmpty()) {
             if (!unnumbered.isEmpty()) sb.append(", ");
             sb.append(repeated.size() == 1 ? "number " : "numbers ")
-                .append(String.join(", ", repeated)).append(" repeated");
+                .append(repeated.stream().map(String::valueOf).collect(Collectors.joining(", "))).append(" repeated");
         }
         return sb.append('.').toString();
     }

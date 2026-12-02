@@ -8,14 +8,14 @@ import java.util.Optional;
 ///
 /// @param entry the entry, live: it may have changed since the check
 /// @param entryId its LIFT id; a form has no id of its own, so this is the id of the form
-/// @param homographNumber its homograph number (the `order` attribute), as written
+/// @param homographNumber its homograph number (the `order` attribute)
 /// @param form the form of the key, as written (before normalization)
 /// @param formTakenFrom where the form comes from: [FormSource#LEXICAL_UNIT] or
 ///        [FormSource#CITATION]
 public record EntryMember(
     LiftEntry entry,
     Optional<String> entryId,
-    Optional<String> homographNumber,
+    Optional<Integer> homographNumber,
     String form,
     FormSource formTakenFrom
 ) {

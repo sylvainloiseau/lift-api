@@ -80,7 +80,7 @@ class NaturalKeyCheckTest {
         assertNull(dup.partOfSpeech());
         assertEquals(List.of("a1", "a2"), dup.members().stream().map(m -> m.entry().entryId().orElseThrow()).toList());
         assertEquals(List.of("s1", "s2"), dup.members().stream().map(m -> m.senseId().orElseThrow()).toList());
-        assertEquals("1", dup.members().getFirst().entry().homographNumber().orElseThrow());
+        assertEquals(1, dup.members().getFirst().entry().homographNumber().orElseThrow());
         assertFalse(dup.isWithinEntry());
         assertFalse(dup.samePartOfSpeech());
         assertEquals(2, dup.entries().size());
@@ -207,7 +207,7 @@ class NaturalKeyCheckTest {
         List<NaturalKeyDuplicate> found = d.findNaturalKeyDuplicates(only(NaturalKey.FORM_HOMOGRAPH_NUMBER).withMetaLanguages(Set.of()));
         assertEquals(List.of("v:ba", "v:bo", "v:bi", "v:by"), found.stream().map(Finding::subject).toList());
         EntryKeyDuplicate same = (EntryKeyDuplicate) found.get(0);
-        assertEquals(Set.of("1"), same.repeatedNumbers());
+        assertEquals(Set.of(1), same.repeatedNumbers());
         assertTrue(same.unnumbered().isEmpty());
         EntryKeyDuplicate none = (EntryKeyDuplicate) found.get(1);
         assertEquals(2, none.unnumbered().size());
@@ -218,7 +218,7 @@ class NaturalKeyCheckTest {
         EntryKeyDuplicate three = (EntryKeyDuplicate) found.get(3);
         // The whole set, so that every number used shows.
         assertEquals(3, three.members().size());
-        assertEquals(Set.of("1"), three.repeatedNumbers());
+        assertEquals(Set.of(1), three.repeatedNumbers());
         assertEquals(NaturalKey.FORM_HOMOGRAPH_NUMBER, three.key());
         assertEquals("DUPLICATE_FORM_HOMOGRAPH_NUMBER", three.code());
         assertTrue(three.message().contains("number 1 repeated"), three.message());
@@ -306,7 +306,7 @@ class NaturalKeyCheckTest {
         SenseKeyDuplicate mort = gloss.stream().map(SenseKeyDuplicate.class::cast)
             .filter(x -> x.form().equals("mɔr")).findFirst().orElseThrow();
         assertEquals("mort", mort.gloss());
-        assertEquals(List.of("2", "3"), mort.members().stream().map(m -> m.entry().homographNumber().orElseThrow()).toList());
+        assertEquals(List.of(2, 3), mort.members().stream().map(m -> m.entry().homographNumber().orElseThrow()).toList());
         List<NaturalKeyDuplicate> homographs = d.findNaturalKeyDuplicates(only(NaturalKey.FORM_HOMOGRAPH_NUMBER));
         assertEquals(List.of("oc-FR-fonipa:gɔrl", "oc-FR-fonipa:brymas"), homographs.stream().map(Finding::subject).toList());
         assertEquals(13, d.findNaturalKeyDuplicates(only(NaturalKey.FORM_GLOSS)

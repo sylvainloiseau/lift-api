@@ -640,7 +640,7 @@ final class LiftXmlDecoder {
                 }
                 case LiftVocabulary.ORDER_ATTRIBUTE -> {
                     switch (b) {
-                        case EntryBuilder eb -> eb.withOrder(value);
+                        case EntryBuilder eb -> eb.withOrder(Integer.parseInt(value));
                         case SenseBuilder sb -> sb.withOrder(Integer.parseInt(value));
                         case RelationBuilder rb -> rb.withOrder(Integer.parseInt(value));
                         default -> other(b, name, value);

@@ -122,8 +122,8 @@ public final class NaturalKeyCheck {
             for (NaturalKey key : new TreeSet<>(options.keys())) {
                 if (key == NaturalKey.FORM_HOMOGRAPH_NUMBER) {
                     homographs.forEach((k, members) -> {
-                        if (EntryKeyDuplicate.notToldApart(members, norm)) {
-                            found.add(new EntryKeyDuplicate(k.objectLanguage(), k.form(), members, norm));
+                        if (EntryKeyDuplicate.notToldApart(members)) {
+                            found.add(new EntryKeyDuplicate(k.objectLanguage(), k.form(), members));
                         }
                     });
                 } else {

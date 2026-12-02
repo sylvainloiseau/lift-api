@@ -66,7 +66,7 @@ final class FindingPrinter {
             f.code(), f.severity().name().toLowerCase(Locale.ROOT), f.subject() == null ? "" : f.subject(),
             objectLanguage, form, metaLanguage, gloss, pos,
             entry == null ? "" : entry.entryId().orElse(""),
-            entry == null ? "" : entry.homographNumber().orElse(""),
+            entry == null ? "" : entry.homographNumber().map(String::valueOf).orElse(""),
             entry == null ? "" : entry.formTakenFrom().name().toLowerCase(Locale.ROOT).replace('_', '-'),
             senseId,
             entry == null ? "" : entry.form(),

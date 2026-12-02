@@ -20,8 +20,8 @@ public final class LiftEntry
 {
 
     // Plain fields until a property is asked for (see AbstractExtensibleWithoutField).
-    private String order;
-    private TrackedProperty<String> orderProperty;
+    private Integer order;
+    private TrackedProperty<Integer> orderProperty;
     private String dateDeleted;
     private TrackedProperty<String> dateDeletedProperty;
 
@@ -84,7 +84,7 @@ public final class LiftEntry
         return Optional.ofNullable(dateDeletedProperty != null ? dateDeletedProperty.get() : dateDeleted);
     }
 
-    public Optional<String> getOrder() {
+    public Optional<Integer> getOrder() {
         return Optional.ofNullable(orderProperty != null ? orderProperty.get() : order);
     }
 
@@ -104,11 +104,11 @@ public final class LiftEntry
     /**
      * @param order the {@code order} attribute, or {@code null} for none
      */
-    public void setOrder(String order) {
+    public void setOrder(Integer order) {
         if (orderProperty != null) {
             orderProperty.set(order);
         } else {
-            String old = this.order;
+            Integer old = this.order;
             this.order = order;
             Changes.valueChanged(this, ModelProperty.ENTRY_ORDER, old, order);
         }
@@ -124,7 +124,7 @@ public final class LiftEntry
     }
 
     /** The {@code order} attribute; {@code null} when there is none. */
-    public ObjectProperty<String> orderProperty() {
+    public ObjectProperty<Integer> orderProperty() {
         if (orderProperty == null) {
             orderProperty = new TrackedProperty<>(this, ModelProperty.ENTRY_ORDER, order);
             order = null;

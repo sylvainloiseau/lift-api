@@ -291,7 +291,7 @@ class ChangeRoundTripTest {
         new Op("rename entry", c -> c.entry().setId("id-" + c.fresh())),
         new Op("entry order and dates", c -> {
             LiftEntry e = c.entry();
-            e.setOrder(c.r.nextBoolean() ? null : c.fresh());
+            e.setOrder(c.r.nextBoolean() ? null : c.r.nextInt(5));
             e.setDateModified(c.r.nextBoolean() ? null : "2026-10-" + (10 + c.r.nextInt(10)));
             e.guidProperty().set(c.fresh());
         }),

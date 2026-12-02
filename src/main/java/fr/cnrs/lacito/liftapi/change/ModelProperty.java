@@ -72,8 +72,8 @@ public final class ModelProperty<T> {
             }
         });
 
-    /// The {@code order} attribute of an entry (a string in LIFT).
-    public static final ModelProperty<String> ENTRY_ORDER = new ModelProperty<>(
+    /// The {@code order} attribute of an entry (its homograph number).
+    public static final ModelProperty<Integer> ENTRY_ORDER = new ModelProperty<>(
         "entryOrder", (o, v) -> ((LiftEntry) o).setOrder(v));
 
     /// The {@code order} attribute of a sense or a relation.

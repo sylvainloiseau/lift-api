@@ -1193,13 +1193,13 @@ public class RegressionTest {
             </lift>
             """);
         LiftEntry entry = d.getLiftDictionaryRegistry().getEntries().getFirst();
-        assertEquals("2", entry.getOrder().orElse(null));
+        assertEquals(2, entry.getOrder().orElse(null));
         assertTrue(entry.getOtherXmlAttributes().isEmpty());
 
         File saved = dir.resolve("saved.lift").toFile();
         d.save(saved);
         LiftDictionary reloaded = LiftDictionary.loadDictionaryFromFile(saved);
-        assertEquals("2", reloaded.getLiftDictionaryRegistry().getEntries().getFirst().getOrder().orElse(null));
+        assertEquals(2, reloaded.getLiftDictionaryRegistry().getEntries().getFirst().getOrder().orElse(null));
     }
 
     /**

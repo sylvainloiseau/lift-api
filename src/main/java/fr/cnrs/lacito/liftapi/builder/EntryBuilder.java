@@ -139,7 +139,7 @@ public final class EntryBuilder extends AbstractLiftElementWithFieldAndNoteAndId
     /**
      * Set the order attribute.
      */
-    public EntryBuilder withOrder(String order) {
+    public EntryBuilder withOrder(Integer order) {
         if (order != null) {
             element.setOrder(order);
         }

@@ -534,7 +534,7 @@ public class LiftWriterSession implements AutoCloseable {
         if (entry.getOrder().isPresent()) {
             out.writeAttribute(
                 LiftVocabulary.ORDER_ATTRIBUTE,
-                entry.getOrder().get()
+                entry.getOrder().get().toString()
             );
         }
         AbstractPropertyWriters.writeAbstractIdentifiable(out, entry);

@@ -140,7 +140,7 @@ public final class DictionarySnapshot {
     private void entry(String path, LiftEntry e) {
         String p = path + "[" + e.getId().orElse("?") + "]";
         emit(p + ".id", e.getId().orElse(""));
-        emit(p + ".order", e.getOrder().orElse(""));
+        emit(p + ".order", e.getOrder().map(String::valueOf).orElse(""));
         emit(p + ".dateDeleted", e.getDateDeleted().orElse(""));
         multiText(p + ".lexical-unit", e.getForms());
         multiText(p + ".citation", e.getCitations());
