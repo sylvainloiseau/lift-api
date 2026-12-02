@@ -9,7 +9,6 @@ import java.io.File;
 import java.io.PrintWriter;
 import java.nio.file.Path;
 import java.util.Comparator;
-import java.util.Locale;
 import java.util.concurrent.Callable;
 import java.util.stream.Collectors;
 import picocli.CommandLine;
@@ -65,21 +64,10 @@ final class InfoCommand implements Callable<Integer> {
         PrintWriter err = spec.commandLine().getErr();
         Path main = dictionaryFile.getAbsoluteFile().toPath();
         for (LoadDiagnostic d : dictionary.getLoadDiagnostics()) {
-            err.println(describe(d, main));
+            err.println(FindingPrinter.describe(d, main));
         }
         err.flush();
         return dictionary.losesDataOnSave() ? EXIT_DATA_NOT_SAVED : 0;
-    }
-
-    /** "warning: message (12 times) [ranges file]". */
-    static String describe(LoadDiagnostic d, Path main) {
-        StringBuilder sb = new StringBuilder(d.severity().name().toLowerCase(Locale.ROOT))
-            .append(": ").append(d.message());
-        if (d.occurrences() > 1) {
-            sb.append(" (").append(d.occurrences()).append(" times)");
-        }
-        d.getFile().filter(f -> !f.equals(main)).ifPresent(f -> sb.append(" [").append(f.getFileName()).append(']'));
-        return sb.toString();
     }
 
     private static String languages(LiftDictionaryLanguagesManager m) {

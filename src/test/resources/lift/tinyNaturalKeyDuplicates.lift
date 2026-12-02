@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Natural-key duplicates, for the check command (MainTest). -->
+<lift version="0.13" producer="test">
+<entry id="ba1" order="1">
+  <lexical-unit><form lang="v"><text>ba</text></form></lexical-unit>
+  <sense id="ba1-s1"><grammatical-info value="N"/><gloss lang="fr"><text>chien</text></gloss></sense>
+  <sense id="ba1-s2"><grammatical-info value="N"/><gloss lang="fr"><text>loup</text></gloss>
+    <subsense id="ba1-s2a"><gloss lang="fr"><text>loup</text></gloss></subsense>
+  </sense>
+</entry>
+<entry id="ba2" order="2">
+  <lexical-unit><form lang="v"><text>ba</text></form></lexical-unit>
+  <sense id="ba2-s1"><grammatical-info value="V"/><gloss lang="fr"><text>chien</text></gloss></sense>
+</entry>
+<entry id="ba3">
+  <lexical-unit><form lang="v"><text>ba</text></form></lexical-unit>
+  <citation><form lang="v"><text>bal</text></form></citation>
+  <sense id="ba3-s1"><gloss lang="fr"><text>chat</text></gloss></sense>
+</entry>
+<entry id="bo">
+  <lexical-unit><form lang="v"><text>bo</text></form></lexical-unit>
+  <sense id="bo-s1"><gloss lang="fr"><text>chien</text></gloss></sense>
+</entry>
+</lift>

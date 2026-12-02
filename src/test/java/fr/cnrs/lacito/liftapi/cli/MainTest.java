@@ -174,4 +174,80 @@ class MainTest {
         Run r = run("latex", "--list-engines");
         assertEquals(0, r.exit(), r.err());
     }
+
+    static String duplicates() {
+        return Utils.resourceFile("lift/tinyNaturalKeyDuplicates.lift").toString();
+    }
+
+    @Test
+    void checkOnACleanFilePrintsNothing(@TempDir Path dir) throws Exception {
+        Path lift = dir.resolve("d.lift");
+        Files.writeString(lift, """
+            <lift version="0.13" producer="p">
+            <entry id="a"><lexical-unit><form lang="v"><text>ba</text></form></lexical-unit></entry>
+            </lift>
+            """);
+        Run r = run("check", lift.toString());
+        assertEquals(0, r.exit(), r.err());
+        assertEquals("", r.out());
+    }
+
+    @Test
+    void checkPrintsTheLoadDiagnosticsThenTheDuplicates() {
+        Run r = run("check", duplicates());
+        assertEquals(CheckCommand.EXIT_DUPLICATES, r.exit(), r.err());
+        String[] lines = r.out().split("\\R");
+        assertTrue(lines[0].startsWith("info: "), r.out());
+        java.util.List<String> warnings = java.util.Arrays.stream(lines).filter(l -> l.startsWith("warning: ")).toList();
+        assertEquals(3, warnings.size(), r.out());
+        assertTrue(warnings.get(0).contains("[v \"ba\" / fr \"chien\"] shared by 2 senses of 2 entries")
+            && warnings.get(0).contains("parts of speech differ (N, V)"), warnings.get(0));
+        assertTrue(warnings.get(1).contains("[v \"ba\" / fr \"loup\"] shared by 2 senses of the entry ba1 [homograph 1]")
+            && warnings.get(1).contains("same part of speech (N)"), warnings.get(1));
+        assertTrue(warnings.get(2).startsWith("warning: Homographs [v \"ba\"]")
+            && warnings.get(2).contains("ba3 (no number)"), warnings.get(2));
+    }
+
+    @Test
+    void checkOptions() {
+        Run pos = run("check", "--no-load-diagnostics", "--key", "form-pos-gloss", duplicates());
+        assertEquals(CheckCommand.EXIT_DUPLICATES, pos.exit(), pos.err());
+        assertEquals(1, pos.out().lines().count(), pos.out());
+        assertTrue(pos.out().contains("loup"), pos.out());
+
+        // The citation form of ba3 is "bal": ba1 and ba2 are numbered apart.
+        Run cited = run("check", "--no-load-diagnostics", "--key", "form-homograph",
+            "--form-source", "citation-or-lexical-unit", duplicates());
+        assertEquals(0, cited.exit(), cited.out());
+        assertEquals("", cited.out());
+
+        Run warnings = run("check", "--min-severity", "warning", "--key", "form-gloss", "--key", "form-homograph", duplicates());
+        assertEquals(3, warnings.out().lines().count(), warnings.out());
+
+        Run none = run("check", "--min-severity", "error", duplicates());
+        assertEquals(0, none.exit(), none.out());
+
+        Run unknown = run("check", "--meta-lang", "xx", duplicates());
+        assertEquals(2, unknown.exit(), unknown.err());
+        assertTrue(unknown.err().contains("xx"), unknown.err());
+
+        Run badKey = run("check", "--key", "gloss", duplicates());
+        assertEquals(2, badKey.exit(), badKey.err());
+    }
+
+    @Test
+    void checkWritesTsv() {
+        Run r = run("check", "--no-load-diagnostics", "--format", "tsv", duplicates());
+        assertEquals(CheckCommand.EXIT_DUPLICATES, r.exit(), r.err());
+        java.util.List<String> lines = r.out().lines().toList();
+        assertEquals(String.join("\t", FindingPrinter.TSV_COLUMNS), lines.getFirst());
+        // A row per sense or entry: 2 + 2 + 3.
+        assertEquals(1 + 7, lines.size(), r.out());
+        String[] cells = lines.get(1).split("\t", -1);
+        assertEquals(FindingPrinter.TSV_COLUMNS.size(), cells.length);
+        assertEquals("DUPLICATE_FORM_GLOSS", cells[0]);
+        assertEquals("ba1", cells[FindingPrinter.TSV_COLUMNS.indexOf("entry_id")]);
+        assertEquals("ba1-s1", cells[FindingPrinter.TSV_COLUMNS.indexOf("sense_id")]);
+        assertEquals("N", cells[FindingPrinter.TSV_COLUMNS.indexOf("part_of_speech")]);
+    }
 }

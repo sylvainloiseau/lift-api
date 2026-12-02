@@ -1,5 +1,7 @@
 package fr.cnrs.lacito.liftapi;
 
+import fr.cnrs.lacito.liftapi.check.Finding;
+import fr.cnrs.lacito.liftapi.check.Severity;
 import java.nio.file.Path;
 import java.util.Optional;
 
@@ -12,12 +14,15 @@ import java.util.Optional;
 /// a new diagnostic: [#occurrences()] counts it. An unknown element in each of 2,600
 /// entries is one diagnostic, not 2,600.
 ///
+/// A diagnostic is a [Finding], like what the checks of the model find
+/// ([LiftDictionary#check()]): its [#code()] is the name of its kind.
+///
 /// A file written by a LIFT tool normally gives none of severity [Severity#WARNING] or
 /// [Severity#ERROR]. The [Severity#INFO] ones are about what the file uses without
 /// declaring it, which is kept and written back as it was read.
 ///
 /// @param kind what happened
-/// @param severity how serious it is: a function of the kind
+/// @param severity how serious it is: a function of the kind; `null` takes the kind's
 /// @param message an English message, with the line of the first occurrence
 /// @param file the file read: the `.lift` file, or the `.lift-ranges` file a range of the
 ///        header refers to; `null` if the parser did not say
@@ -38,7 +43,7 @@ public record LoadDiagnostic(
     int column,
     String subject,
     int occurrences
-) {
+) implements Finding {
 
     public LoadDiagnostic {
         if (kind == null || message == null) {
@@ -59,19 +64,15 @@ public record LoadDiagnostic(
 
     /// Whether saving the dictionary leaves out what this diagnostic is about:
     /// [Kind#losesDataOnSave()].
+    @Override
     public boolean losesDataOnSave() {
         return kind.losesDataOnSave();
     }
 
-    /// How serious a diagnostic is.
-    public enum Severity {
-        /// What the file uses without declaring it: kept, and written back as read.
-        INFO,
-        /// A problem in the file. The load goes on; what [Kind#losesDataOnSave()] is not saved.
-        WARNING,
-        /// A recoverable error of the XML parser: the file is not well-formed or not valid
-        /// XML at that point, and the parser went on.
-        ERROR
+    /// The name of the kind: `UNKNOWN_ELEMENT`, `UNDECLARED_VALUE`...
+    @Override
+    public String code() {
+        return kind.name();
     }
 
     /// What a diagnostic is about.

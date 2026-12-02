@@ -224,7 +224,7 @@ class UndeclaredValuesTest {
         assertFalse(diagnostics.stream().anyMatch(w -> w.subject().contains("Noun") || w.subject().contains("Verb")), all);
         assertTrue(diagnostics.stream().allMatch(w -> w.message().contains("(line ") && w.line() > 0), all);
         // What the file uses without declaring it is kept and written back: nothing is lost.
-        assertTrue(diagnostics.stream().allMatch(w -> w.severity() == LoadDiagnostic.Severity.INFO), all);
+        assertTrue(diagnostics.stream().allMatch(w -> w.severity() == fr.cnrs.lacito.liftapi.check.Severity.INFO), all);
         assertFalse(d.losesDataOnSave());
         assertTrue(LiftDictionary.makeBuilder().build().getLoadDiagnostics().isEmpty());
         // The 0.1.0 method, deprecated: the messages of the diagnostics.

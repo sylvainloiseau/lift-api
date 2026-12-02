@@ -121,7 +121,7 @@ class InputGuardTest {
         List<LoadDiagnostic> unknown = of(d, Kind.UNKNOWN_ELEMENT);
         assertEquals(1, unknown.size(), d.getLoadDiagnostics().toString());
         assertEquals("{urn:other}entry", unknown.getFirst().subject());
-        assertEquals(LoadDiagnostic.Severity.WARNING, unknown.getFirst().severity());
+        assertEquals(fr.cnrs.lacito.liftapi.check.Severity.WARNING, unknown.getFirst().severity());
         assertTrue(unknown.getFirst().losesDataOnSave());
     }
 
@@ -280,7 +280,7 @@ class InputGuardTest {
             lost.stream().map(LoadDiagnostic::subject).toList(), all);
         // The duplicate range element is in the ranges file, and named so.
         assertTrue(lost.getFirst().getFile().orElseThrow().toString().endsWith(".lift-ranges"), all);
-        assertTrue(d.getLoadDiagnostics().stream().noneMatch(x -> x.severity() == LoadDiagnostic.Severity.ERROR), all);
+        assertTrue(d.getLoadDiagnostics().stream().noneMatch(x -> x.severity() == fr.cnrs.lacito.liftapi.check.Severity.ERROR), all);
         // FLEx leaves the empty "dialect" range out of its ranges file: a warning, nothing lost.
         assertTrue(d.getLoadDiagnostics().stream().anyMatch(x -> x.kind() == Kind.MISSING_EXTERNAL_RANGE
             && x.subject().equals("dialect")), all);

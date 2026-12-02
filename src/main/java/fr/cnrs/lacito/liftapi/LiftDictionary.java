@@ -43,6 +43,7 @@ import javafx.util.Subscription;
 /// - add components to the dictionary with the fluent API ([LiftDictionary#getComponentBuilder()]) or with the `addX` methods of the components themselves, delete them with the matching `deleteX` methods ([LiftDictionary#addEntry(LiftEntry)] and [LiftDictionary#removeEntry(LiftEntry)] for entries, which have no parent)
 /// - lookup into dictionary content ([LiftDictionary#getEntryByForm(String lang, String form)], [LiftDictionary#searchInMetaLanguage(String lang, String searched)], [LiftDictionary#searchInObjectLanguage(String lang, String searched)])
 /// - manage languages ([LiftDictionary#getObjectLanguageManager()], [LiftDictionary#getMetaLanguageManager()])
+/// - check the content: natural keys that are not unique ([LiftDictionary#findNaturalKeyDuplicates()]), and everything reported about the dictionary ([LiftDictionary#check()])
 ///
 /// # General overview on mutating a dictionary
 ///
@@ -482,6 +483,54 @@ public final class LiftDictionary {
             this, entries, options, copy, baseDirectory(), source);
         copy.referenceStubIds = stubs;
         return copy;
+    }
+
+    /**
+     * The entries and senses that share a natural key, with the default options
+     * ({@link fr.cnrs.lacito.liftapi.check.NaturalKeyOptions#DEFAULT}: (form, gloss) and
+     * (form, homograph number), lexical units, all the languages).
+     *
+     * @see fr.cnrs.lacito.liftapi.check.NaturalKeyCheck
+     */
+    public List<fr.cnrs.lacito.liftapi.check.NaturalKeyDuplicate> findNaturalKeyDuplicates() {
+        return findNaturalKeyDuplicates(fr.cnrs.lacito.liftapi.check.NaturalKeyOptions.DEFAULT);
+    }
+
+    /**
+     * The entries and senses that share a natural key: (form, gloss), (form, part of speech,
+     * gloss) or (form, homograph number), as the options say. A snapshot: run it again after
+     * a change.
+     *
+     * @throws IllegalArgumentException if a language of the options is not a language of
+     *         this dictionary
+     * @see fr.cnrs.lacito.liftapi.check.NaturalKeyCheck
+     */
+    public List<fr.cnrs.lacito.liftapi.check.NaturalKeyDuplicate> findNaturalKeyDuplicates(
+            fr.cnrs.lacito.liftapi.check.NaturalKeyOptions options) {
+        return fr.cnrs.lacito.liftapi.check.NaturalKeyCheck.find(this, options);
+    }
+
+    /**
+     * Everything reported about this dictionary, with the default natural-key options: the
+     * {@linkplain #getLoadDiagnostics() load diagnostics}, then the
+     * {@linkplain #findNaturalKeyDuplicates() natural-key duplicates}.
+     *
+     * @see fr.cnrs.lacito.liftapi.check.DictionaryCheck
+     */
+    public List<fr.cnrs.lacito.liftapi.check.Finding> check() {
+        return check(fr.cnrs.lacito.liftapi.check.NaturalKeyOptions.DEFAULT);
+    }
+
+    /**
+     * Everything reported about this dictionary: the load diagnostics, then the natural-key
+     * duplicates the options ask for.
+     *
+     * @throws IllegalArgumentException if a language of the options is not a language of
+     *         this dictionary
+     * @see fr.cnrs.lacito.liftapi.check.DictionaryCheck
+     */
+    public List<fr.cnrs.lacito.liftapi.check.Finding> check(fr.cnrs.lacito.liftapi.check.NaturalKeyOptions options) {
+        return fr.cnrs.lacito.liftapi.check.DictionaryCheck.run(this, options);
     }
 
     /**

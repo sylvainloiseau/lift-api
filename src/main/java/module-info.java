@@ -24,6 +24,8 @@ module fr.cnrs.lacito.liftapi {
     // The export to LaTeX and PDF. Its stylesheets are resources of this package, read by
     // its own classes: they need no opens.
     exports fr.cnrs.lacito.liftapi.export;
+    // Checks of a dictionary's content (natural keys), and the findings they report.
+    exports fr.cnrs.lacito.liftapi.check;
 
     // fr.cnrs.lacito.liftapi.xml and fr.cnrs.lacito.liftapi.internal are deliberately
     // NOT exported. Serialization is reached through LiftDictionary.loadDictionaryFromFile

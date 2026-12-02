@@ -16,6 +16,7 @@ has been elaborated for descriptive linguistics.
 - maintain a registry of cross-references between components
 - offer methods to mutate the dictionary with a fluent API: create components, update component properties, delete or move components, etc.
 - every change of a dictionary is an event that can be reported, reverted and reapplied
+- check the content: find the senses that share a natural key - (form, gloss) or (form, part of speech, gloss) - and the homographs without distinct homograph numbers
 - export the dictionary as CSV or typeset it with xelatex.
 
 For a graphical application built on `lift-api`, see [DictionaryEditor](https://github.com/sylvainloiseau/DictionaryEditor). 
@@ -203,7 +204,7 @@ keeps changing, keep a state, or export a selection).
 The jar with dependencies is the `lift-api` command line (`picocli`): below, `lift-api`
 stands for `java -jar lift-api-<version>-jar-with-dependencies.jar` (a release, see
 [Installation](#as-a-command-line-tool), or `target/` after `mvn package`). Its subcommands
-are `info` and `latex` (see [LaTeX export](#latex-export)); `lift-api --help` lists them,
+are `info`, `check` and `latex` (see [LaTeX export](#latex-export)); `lift-api --help` lists them,
 and `lift-api <command> --help` gives the options of each.
 
 ### `info`: what a dictionary holds, and what the reader noticed
@@ -249,6 +250,63 @@ refused. With `--strict`, the first problem that saving would lose fails the com
 
 Exit codes: `0` read; `1` cannot be read (not well-formed, not a LIFT document, a strict load
 failed); `2` bad command line; `3` read, but saving it would lose part of the file.
+
+### `check`: load diagnostics and natural-key duplicates
+
+```
+lift-api check [--key form-gloss|form-pos-gloss|form-homograph]...
+               [--form-source lexical-unit|citation|citation-or-lexical-unit]
+               [--object-lang <lang>]... [--meta-lang <lang>]...
+               [--normalize default|exact|ignore-case] [--min-severity info|warning|error]
+               [--no-load-diagnostics] [--format text|tsv] [--strict] <dictionaryFile>
+```
+
+New since 0.1.0. Other tools often take (form, gloss), or (form, part of speech, gloss), as
+the identity of a sense, and (form, homograph number) as the identity of an entry: a
+*natural key*, which should be unique. A linguistic description rarely distinguishes two
+homophones with the same gloss, or two senses of one form with the same gloss. `check`
+prints, on the standard output, the load diagnostics (as `info` does), then one warning per
+natural key shared:
+
+```
+$ lift-api check DictionaryLift20261022.lift
+warning: The range dialect is empty: the ranges file DictionaryLift20261022.lift-ranges has no range dialect (line 6).
+info: The value "Prénom" is not declared in the range grammatical-info (line 164); it is kept, but not saved in the header.
+...
+warning: Natural key (form, gloss) [oc-FR-fonipa "mɔr" / fr "mort"] shared by 2 senses of 2 entries: mɔr2_2b6d… [homograph 2] (sense ce67…), mɔr3_6955… [homograph 3] (sense c966…); parts of speech differ (Nom, Adjectif).
+warning: Natural key (form, gloss) [oc-FR-fonipa "pjoz" / fr "puce"] shared by 2 senses of the entry pjoz_3e5f…: sense 0a4d…, sense c9fc…; same part of speech (Nom).
+warning: Homographs [oc-FR-fonipa "brymas"] not told apart by their homograph numbers: brymas_3a01… (no number), brymasɑ_526d… (no number); 2 without numbers.
+```
+
+- `--key`: the natural keys checked, repeatable. By default `form-gloss` and
+  `form-homograph`. Every `form-pos-gloss` duplicate is a `form-gloss` one, and each
+  `form-gloss` warning says whether the parts of speech are the same, so the default shows
+  both. A subsense without a part of speech takes the one of the sense above it.
+  `form-homograph`: among the entries with the same form, one without a homograph number,
+  or two with the same number, is a duplicate.
+- The glosses are those of all the senses and subsenses of an entry, compared for every
+  pair (object language of the form, meta language of the gloss); `--object-lang` and
+  `--meta-lang` restrict the languages (a language the dictionary does not have is an
+  error).
+- `--form-source`: the form of an entry is its lexical unit (default), its citation form,
+  or its citation form where it has one (`citation-or-lexical-unit`, the headword as
+  printed).
+- `--normalize`: texts are compared after Unicode NFC and white-space trimming and
+  collapsing (`default`), as written (`exact`), or also ignoring case (`ignore-case`).
+- Blank forms and glosses, and entries with a deletion date, are skipped.
+- `--format tsv`: a header row, then one row per sense or entry of each duplicate (and one
+  per load diagnostic), to review them in a spreadsheet:
+  `lift-api check --no-load-diagnostics --format tsv dict.lift > duplicates.tsv`.
+
+Exit codes, as printed (`--min-severity` and `--no-load-diagnostics` count): `0` nothing
+found; `1` cannot be read; `2` bad command line or unknown language; `3` saving would lose
+part of the file; `4` natural-key duplicates found (`3` wins over `4`).
+
+In the library, the same check is `LiftDictionary.findNaturalKeyDuplicates(NaturalKeyOptions)`
+(package `fr.cnrs.lacito.liftapi.check`), and `LiftDictionary.check()` gives every
+`Finding`: the load diagnostics, then the duplicates. `LoadDiagnostic` implements `Finding`;
+its severity is now `fr.cnrs.lacito.liftapi.check.Severity` (it was
+`LoadDiagnostic.Severity` in 0.1.0).
 
 ## LaTeX export
 

@@ -7,7 +7,7 @@ package fr.cnrs.lacito.liftapi;
 ///        ([LoadDiagnostic.Kind#losesDataOnSave()]: an unknown element or attribute, a
 ///        declaration made twice, a recoverable XML error), and on an external range that
 ///        cannot be found. What the file uses without declaring it
-///        ([LoadDiagnostic.Severity#INFO]) never fails a load: it is kept and written back
+///        ([fr.cnrs.lacito.liftapi.check.Severity#INFO]) never fails a load: it is kept and written back
 /// @param maxDiagnostics how many distinct diagnostics are listed, at least 1; past it,
 ///        one [LoadDiagnostic.Kind#DIAGNOSTICS_TRUNCATED] diagnostic counts the others, so
 ///        that a pathological file cannot grow the list without bound
