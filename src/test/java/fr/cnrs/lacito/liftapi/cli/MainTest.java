@@ -194,7 +194,7 @@ class MainTest {
 
     @Test
     void checkPrintsTheLoadDiagnosticsThenTheDuplicates() {
-        Run r = run("check", duplicates());
+        Run r = run("check", "--form-source", "lexical-unit", duplicates());
         assertEquals(CheckCommand.EXIT_DUPLICATES, r.exit(), r.err());
         String[] lines = r.out().split("\\R");
         assertTrue(lines[0].startsWith("info: "), r.out());
@@ -221,7 +221,8 @@ class MainTest {
         assertEquals(0, cited.exit(), cited.out());
         assertEquals("", cited.out());
 
-        Run warnings = run("check", "--min-severity", "warning", "--key", "form-gloss", "--key", "form-homograph", duplicates());
+        Run warnings = run("check", "--min-severity", "warning", "--key", "form-gloss", "--key", "form-homograph",
+            "--form-source", "lexical-unit", duplicates());
         assertEquals(3, warnings.out().lines().count(), warnings.out());
 
         Run none = run("check", "--min-severity", "error", duplicates());
@@ -237,7 +238,7 @@ class MainTest {
 
     @Test
     void checkWritesTsv() {
-        Run r = run("check", "--no-load-diagnostics", "--format", "tsv", duplicates());
+        Run r = run("check", "--no-load-diagnostics", "--format", "tsv", "--form-source", "lexical-unit", duplicates());
         assertEquals(CheckCommand.EXIT_DUPLICATES, r.exit(), r.err());
         java.util.List<String> lines = r.out().lines().toList();
         assertEquals(String.join("\t", FindingPrinter.TSV_COLUMNS), lines.getFirst());

@@ -49,3 +49,9 @@ How e.g. to suppress a range-element?
 No history section in the header
 
 ## no duplicate should be allowed of range-element of or range or field-definition
+
+## Does not have a first object language
+
+necessary for homophone management
+
+ leading-symbol / trailing-symbol traits on the range element "morph-type"

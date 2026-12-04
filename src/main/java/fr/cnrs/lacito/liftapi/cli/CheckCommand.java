@@ -64,9 +64,9 @@ final class CheckCommand implements Callable<Integer> {
     private List<NaturalKey> keys = new ArrayList<>();
 
     @Option(names = "--form-source", paramLabel = "<source>", converter = FormSourceConverter.class,
-        description = "The form of an entry: lexical-unit (default), citation, or citation-or-lexical-unit"
-            + " (the citation form where there is one).")
-    private FormSource formSource = FormSource.LEXICAL_UNIT;
+        description = "The form of an entry: citation-or-lexical-unit (default: the citation form where there"
+            + " is one, else the lexical unit), lexical-unit, or citation.")
+    private FormSource formSource = FormSource.CITATION_OR_LEXICAL_UNIT;
 
     @Option(names = "--object-lang", paramLabel = "<lang>", split = ",",
         description = "Check the forms in this object language only; repeatable (default: all).")

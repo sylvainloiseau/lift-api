@@ -231,7 +231,7 @@ class NaturalKeyCheckTest {
             + "<citation><form lang=\"v\"><text>bal</text></form></citation>" + sense("s1", null, "chien") + "</entry>"
             + entry("b", null, "bal", sense("s2", null, "chien"))
             + entry("c", null, "ba", sense("s3", null, "chien")));
-        NaturalKeyOptions gloss = only(NaturalKey.FORM_GLOSS);
+        NaturalKeyOptions gloss = only(NaturalKey.FORM_GLOSS).withFormSource(FormSource.LEXICAL_UNIT);
         assertEquals("ba", single(d.findNaturalKeyDuplicates(gloss)).form());
         // Only entry a has a citation form.
         assertTrue(d.findNaturalKeyDuplicates(gloss.withFormSource(FormSource.CITATION)).isEmpty());
@@ -307,7 +307,8 @@ class NaturalKeyCheckTest {
             .filter(x -> x.form().equals("mɔr")).findFirst().orElseThrow();
         assertEquals("mort", mort.gloss());
         assertEquals(List.of(2, 3), mort.members().stream().map(m -> m.entry().homographNumber().orElseThrow()).toList());
-        List<NaturalKeyDuplicate> homographs = d.findNaturalKeyDuplicates(only(NaturalKey.FORM_HOMOGRAPH_NUMBER));
+        List<NaturalKeyDuplicate> homographs = d.findNaturalKeyDuplicates(only(NaturalKey.FORM_HOMOGRAPH_NUMBER)
+            .withFormSource(FormSource.LEXICAL_UNIT));
         assertEquals(List.of("oc-FR-fonipa:gɔrl", "oc-FR-fonipa:brymas"), homographs.stream().map(Finding::subject).toList());
         assertEquals(13, d.findNaturalKeyDuplicates(only(NaturalKey.FORM_GLOSS)
             .withFormSource(FormSource.CITATION_OR_LEXICAL_UNIT)).size());

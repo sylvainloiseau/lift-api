@@ -23,15 +23,16 @@ public record NaturalKeyOptions(
     TextNormalization normalization
 ) {
 
-    /// Keys [NaturalKey#FORM_GLOSS] and [NaturalKey#FORM_HOMOGRAPH_NUMBER], forms of the
-    /// [FormSource#LEXICAL_UNIT], all the languages, [TextNormalization#WHITESPACE_NFC].
+    /// Keys [NaturalKey#FORM_GLOSS] and [NaturalKey#FORM_HOMOGRAPH_NUMBER], forms from
+    /// [FormSource#CITATION_OR_LEXICAL_UNIT] (the headword, as a printed dictionary and the
+    /// homograph check see it), all the languages, [TextNormalization#WHITESPACE_NFC].
     ///
     /// [NaturalKey#FORM_GLOSS] is the stricter of the gloss keys, and each of its
     /// duplicates says whether the parts of speech are the same
     /// ([SenseKeyDuplicate#samePartOfSpeech()]): one run shows both.
     public static final NaturalKeyOptions DEFAULT = new NaturalKeyOptions(
         EnumSet.of(NaturalKey.FORM_GLOSS, NaturalKey.FORM_HOMOGRAPH_NUMBER),
-        FormSource.LEXICAL_UNIT, Set.of(), Set.of(), TextNormalization.WHITESPACE_NFC);
+        FormSource.CITATION_OR_LEXICAL_UNIT, Set.of(), Set.of(), TextNormalization.WHITESPACE_NFC);
 
     public NaturalKeyOptions {
         Objects.requireNonNull(keys, "keys");
