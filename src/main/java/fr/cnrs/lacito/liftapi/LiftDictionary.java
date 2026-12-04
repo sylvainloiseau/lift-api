@@ -43,7 +43,7 @@ import javafx.util.Subscription;
 /// - add components to the dictionary with the fluent API ([LiftDictionary#getComponentBuilder()]) or with the `addX` methods of the components themselves, delete them with the matching `deleteX` methods ([LiftDictionary#addEntry(LiftEntry)] and [LiftDictionary#removeEntry(LiftEntry)] for entries, which have no parent)
 /// - lookup into dictionary content ([LiftDictionary#getEntryByForm(String lang, String form)], [LiftDictionary#searchInMetaLanguage(String lang, String searched)], [LiftDictionary#searchInObjectLanguage(String lang, String searched)])
 /// - manage languages ([LiftDictionary#getObjectLanguageManager()], [LiftDictionary#getMetaLanguageManager()])
-/// - check the content: natural keys that are not unique ([LiftDictionary#findNaturalKeyDuplicates()]), and everything reported about the dictionary ([LiftDictionary#check()])
+/// - check the content: natural keys that are not unique ([LiftDictionary#findNaturalKeyDuplicates()]), homograph numbers ([LiftDictionary#findHomographNumberingIssues()]), and everything reported about the dictionary ([LiftDictionary#check()])
 ///
 /// # General overview on mutating a dictionary
 ///
@@ -486,9 +486,9 @@ public final class LiftDictionary {
     }
 
     /**
-     * The entries and senses that share a natural key, with the default options
-     * ({@link fr.cnrs.lacito.liftapi.check.NaturalKeyOptions#DEFAULT}: (form, gloss) and
-     * (form, homograph number), lexical units, all the languages).
+     * The senses that share a natural key, with the default options
+     * ({@link fr.cnrs.lacito.liftapi.check.NaturalKeyOptions#DEFAULT}: (form, gloss), the
+     * citation form or else the lexical unit, all the languages).
      *
      * @see fr.cnrs.lacito.liftapi.check.NaturalKeyCheck
      */
@@ -497,9 +497,8 @@ public final class LiftDictionary {
     }
 
     /**
-     * The entries and senses that share a natural key: (form, gloss), (form, part of speech,
-     * gloss) or (form, homograph number), as the options say. A snapshot: run it again after
-     * a change.
+     * The senses that share a natural key: (form, gloss) or (form, part of speech, gloss),
+     * as the options say. A snapshot: run it again after a change.
      *
      * @throws IllegalArgumentException if a language of the options is not a language of
      *         this dictionary
@@ -511,25 +510,59 @@ public final class LiftDictionary {
     }
 
     /**
-     * Everything reported about this dictionary, with the default natural-key options: the
-     * {@linkplain #getLoadDiagnostics() load diagnostics}, then the
-     * {@linkplain #findNaturalKeyDuplicates() natural-key duplicates}.
+     * The issues with the homograph numbers ({@link LiftEntry#getOrder()}) of a dictionary
+     * with one object language: the homographs are the entries with the same form in it.
      *
-     * @see fr.cnrs.lacito.liftapi.check.DictionaryCheck
+     * @throws IllegalArgumentException if this dictionary has several object languages:
+     *         give the homograph language then
+     *         ({@link #findHomographNumberingIssues(fr.cnrs.lacito.liftapi.check.HomographOptions)})
+     * @see fr.cnrs.lacito.liftapi.check.HomographCheck
      */
-    public List<fr.cnrs.lacito.liftapi.check.Finding> check() {
-        return check(fr.cnrs.lacito.liftapi.check.NaturalKeyOptions.DEFAULT);
+    public List<fr.cnrs.lacito.liftapi.check.HomographFinding> findHomographNumberingIssues() {
+        return findHomographNumberingIssues(fr.cnrs.lacito.liftapi.check.HomographOptions.DEFAULT);
     }
 
     /**
-     * Everything reported about this dictionary: the load diagnostics, then the natural-key
-     * duplicates the options ask for.
+     * The issues with the homograph numbers ({@link LiftEntry#getOrder()}): in each set of
+     * entries with the same form in the homograph language, numbers missing, out of
+     * {@code 1..n} or repeated; a number on an entry whose form is unique; the entries without
+     * a form in that language. A snapshot: run it again after a change.
      *
-     * @throws IllegalArgumentException if a language of the options is not a language of
-     *         this dictionary
+     * @throws IllegalArgumentException if the language of the options is not an object
+     *         language of this dictionary, or is not given while this dictionary has several
+     * @see fr.cnrs.lacito.liftapi.check.HomographCheck
+     */
+    public List<fr.cnrs.lacito.liftapi.check.HomographFinding> findHomographNumberingIssues(
+            fr.cnrs.lacito.liftapi.check.HomographOptions options) {
+        return fr.cnrs.lacito.liftapi.check.HomographCheck.find(this, options);
+    }
+
+    /**
+     * Everything reported about this dictionary, with the default options
+     * ({@link fr.cnrs.lacito.liftapi.check.DictionaryCheckOptions#DEFAULT}): the
+     * {@linkplain #getLoadDiagnostics() load diagnostics}, the
+     * {@linkplain #findNaturalKeyDuplicates() natural-key duplicates}, then the
+     * {@linkplain #findHomographNumberingIssues() homograph-number issues}.
+     *
+     * @throws IllegalArgumentException if this dictionary has several object languages: the
+     *         homograph check needs its language then
+     *         ({@link fr.cnrs.lacito.liftapi.check.DictionaryCheckOptions#withHomographLanguage})
      * @see fr.cnrs.lacito.liftapi.check.DictionaryCheck
      */
-    public List<fr.cnrs.lacito.liftapi.check.Finding> check(fr.cnrs.lacito.liftapi.check.NaturalKeyOptions options) {
+    public List<fr.cnrs.lacito.liftapi.check.Finding> check() {
+        return check(fr.cnrs.lacito.liftapi.check.DictionaryCheckOptions.DEFAULT);
+    }
+
+    /**
+     * Everything reported about this dictionary: the load diagnostics, then what the checks
+     * the options ask for find.
+     *
+     * @throws IllegalArgumentException if a language of the options is not a language of
+     *         this dictionary, or the homograph check has no language while this dictionary
+     *         has several object languages
+     * @see fr.cnrs.lacito.liftapi.check.DictionaryCheck
+     */
+    public List<fr.cnrs.lacito.liftapi.check.Finding> check(fr.cnrs.lacito.liftapi.check.DictionaryCheckOptions options) {
         return fr.cnrs.lacito.liftapi.check.DictionaryCheck.run(this, options);
     }
 

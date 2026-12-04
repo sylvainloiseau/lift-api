@@ -4,7 +4,7 @@ import java.text.Normalizer;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
-/// How the texts of a natural key (forms, glosses, homograph numbers) are compared.
+/// How the texts of a natural key (forms, glosses) or of a homograph key are compared.
 public enum TextNormalization {
     /// As written: only the same characters are the same text.
     EXACT,

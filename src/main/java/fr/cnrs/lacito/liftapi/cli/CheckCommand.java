@@ -38,8 +38,7 @@ import picocli.CommandLine.Spec;
 @Command(name = "check",
     description = {
         "Print what the reader noticed while loading a LIFT dictionary (as info does), then the natural keys"
-            + " that are not unique: senses sharing (form, gloss) or (form, part of speech, gloss),"
-            + " homographs without distinct homograph numbers.",
+            + " that are not unique: senses sharing (form, gloss) or (form, part of speech, gloss).",
         "Exit codes: 0 nothing found at the severity printed; 1 cannot be read; 2 bad command line or"
             + " unknown language; 3 saving it would lose part of the file; 4 natural-key duplicates found."},
     footer = {
@@ -59,8 +58,7 @@ final class CheckCommand implements Callable<Integer> {
     private File dictionaryFile;
 
     @Option(names = "--key", paramLabel = "<key>", converter = KeyConverter.class,
-        description = "A natural key to check: form-gloss, form-pos-gloss or form-homograph; repeatable"
-            + " (default: form-gloss and form-homograph).")
+        description = "A natural key to check: form-gloss or form-pos-gloss; repeatable (default: form-gloss).")
     private List<NaturalKey> keys = new ArrayList<>();
 
     @Option(names = "--form-source", paramLabel = "<source>", converter = FormSourceConverter.class,
@@ -165,8 +163,7 @@ final class CheckCommand implements Callable<Integer> {
 
     static final class KeyConverter extends NameConverter<NaturalKey> {
         KeyConverter() {
-            super(Map.of("form-gloss", NaturalKey.FORM_GLOSS, "form-pos-gloss", NaturalKey.FORM_POS_GLOSS,
-                "form-homograph", NaturalKey.FORM_HOMOGRAPH_NUMBER, "form-homograph-number", NaturalKey.FORM_HOMOGRAPH_NUMBER));
+            super(Map.of("form-gloss", NaturalKey.FORM_GLOSS, "form-pos-gloss", NaturalKey.FORM_POS_GLOSS));
         }
     }
 

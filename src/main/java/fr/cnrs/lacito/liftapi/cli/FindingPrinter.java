@@ -1,7 +1,6 @@
 package fr.cnrs.lacito.liftapi.cli;
 
 import fr.cnrs.lacito.liftapi.LoadDiagnostic;
-import fr.cnrs.lacito.liftapi.check.EntryKeyDuplicate;
 import fr.cnrs.lacito.liftapi.check.EntryMember;
 import fr.cnrs.lacito.liftapi.check.Finding;
 import fr.cnrs.lacito.liftapi.check.SenseKeyDuplicate;
@@ -48,11 +47,6 @@ final class FindingPrinter {
                 for (SenseMember m : d.members()) {
                     row(out, f, d.objectLanguage(), d.form(), d.metaLanguage(), d.gloss(),
                         m.partOfSpeechId().orElse(""), m.entry(), m.senseId().orElse(""), m.gloss(), "");
-                }
-            }
-            case EntryKeyDuplicate d -> {
-                for (EntryMember m : d.members()) {
-                    row(out, f, d.objectLanguage(), d.form(), "", "", "", m, "", "", "");
                 }
             }
             case LoadDiagnostic d -> row(out, f, "", "", "", "", "", null, "", "", d.line() > 0 ? Integer.toString(d.line()) : "");

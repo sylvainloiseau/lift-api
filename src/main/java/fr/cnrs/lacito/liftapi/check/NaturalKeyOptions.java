@@ -13,8 +13,8 @@ import java.util.Set;
 /// @param objectLanguages the languages of the forms checked; empty for all the object
 ///        languages of the dictionary
 /// @param metaLanguages the languages of the glosses checked; empty for all the meta
-///        languages of the dictionary. Not used by [NaturalKey#FORM_HOMOGRAPH_NUMBER]
-/// @param normalization how forms, glosses and homograph numbers are compared
+///        languages of the dictionary
+/// @param normalization how forms and glosses are compared
 public record NaturalKeyOptions(
     Set<NaturalKey> keys,
     FormSource formSource,
@@ -23,7 +23,7 @@ public record NaturalKeyOptions(
     TextNormalization normalization
 ) {
 
-    /// Keys [NaturalKey#FORM_GLOSS] and [NaturalKey#FORM_HOMOGRAPH_NUMBER], forms from
+    /// Key [NaturalKey#FORM_GLOSS], forms from
     /// [FormSource#CITATION_OR_LEXICAL_UNIT] (the headword, as a printed dictionary and the
     /// homograph check see it), all the languages, [TextNormalization#WHITESPACE_NFC].
     ///
@@ -31,7 +31,7 @@ public record NaturalKeyOptions(
     /// duplicates says whether the parts of speech are the same
     /// ([SenseKeyDuplicate#samePartOfSpeech()]): one run shows both.
     public static final NaturalKeyOptions DEFAULT = new NaturalKeyOptions(
-        EnumSet.of(NaturalKey.FORM_GLOSS, NaturalKey.FORM_HOMOGRAPH_NUMBER),
+        EnumSet.of(NaturalKey.FORM_GLOSS),
         FormSource.CITATION_OR_LEXICAL_UNIT, Set.of(), Set.of(), TextNormalization.WHITESPACE_NFC);
 
     public NaturalKeyOptions {

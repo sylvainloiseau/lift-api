@@ -34,9 +34,6 @@ public record SenseKeyDuplicate(
 
     public SenseKeyDuplicate {
         Objects.requireNonNull(key, "key");
-        if (key == NaturalKey.FORM_HOMOGRAPH_NUMBER) {
-            throw new IllegalArgumentException("Not a key of senses: " + key);
-        }
         Objects.requireNonNull(objectLanguage, "objectLanguage");
         Objects.requireNonNull(form, "form");
         Objects.requireNonNull(metaLanguage, "metaLanguage");

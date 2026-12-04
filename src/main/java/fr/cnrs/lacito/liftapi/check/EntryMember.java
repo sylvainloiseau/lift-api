@@ -9,7 +9,8 @@ import java.util.Optional;
 /// @param entry the entry, live: it may have changed since the check
 /// @param entryId its LIFT id; a form has no id of its own, so this is the id of the form
 /// @param homographNumber its homograph number (the `order` attribute)
-/// @param form the form of the key, as written (before normalization)
+/// @param form the form of the key, as written (before normalization); for the homograph
+///        check with [MorphTypeMarking#SYMBOLS], with the symbols of its morph type
 /// @param formTakenFrom where the form comes from: [FormSource#LEXICAL_UNIT] or
 ///        [FormSource#CITATION]
 public record EntryMember(
@@ -30,6 +31,11 @@ public record EntryMember(
 
     /// The entry's id, or its guid, or `(entry without id)`: how messages name it.
     public String label() {
-        return entryId.or(entry::getGuid).orElse("(entry without id)");
+        return labelOf(entry);
+    }
+
+    /// How messages name an entry: its id, or its guid, or `(entry without id)`.
+    static String labelOf(LiftEntry entry) {
+        return entry.getId().or(entry::getGuid).orElse("(entry without id)");
     }
 }

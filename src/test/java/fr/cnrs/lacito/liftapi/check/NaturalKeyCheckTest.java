@@ -163,8 +163,6 @@ class NaturalKeyCheckTest {
             + sense("s5", null, "chien") + "</entry>"
             + entry("b", null, "bo", sense("s6", null, "chien")));
         assertTrue(d.findNaturalKeyDuplicates(only(NaturalKey.FORM_GLOSS)).isEmpty());
-        // The deleted entry is no homograph of "ba" either.
-        assertTrue(d.findNaturalKeyDuplicates(only(NaturalKey.FORM_HOMOGRAPH_NUMBER)).isEmpty());
     }
 
     @Test
@@ -196,35 +194,6 @@ class NaturalKeyCheckTest {
     }
 
     @Test
-    void homographsMustHaveDistinctNumbers() throws IOException {
-        LiftDictionary d = dictionary(
-            entry("same1", "1", "ba") + entry("same2", "1", "ba")
-            + entry("none1", null, "bo") + entry("none2", null, "bo")
-            + entry("mixed1", "1", "bi") + entry("mixed2", null, "bi")
-            + entry("ok1", "1", "bu") + entry("ok2", "2", "bu")
-            + entry("alone", null, "be")
-            + entry("three1", "1", "by") + entry("three2", "2", "by") + entry("three3", "1", "by"));
-        List<NaturalKeyDuplicate> found = d.findNaturalKeyDuplicates(only(NaturalKey.FORM_HOMOGRAPH_NUMBER).withMetaLanguages(Set.of()));
-        assertEquals(List.of("v:ba", "v:bo", "v:bi", "v:by"), found.stream().map(Finding::subject).toList());
-        EntryKeyDuplicate same = (EntryKeyDuplicate) found.get(0);
-        assertEquals(Set.of(1), same.repeatedNumbers());
-        assertTrue(same.unnumbered().isEmpty());
-        EntryKeyDuplicate none = (EntryKeyDuplicate) found.get(1);
-        assertEquals(2, none.unnumbered().size());
-        assertTrue(none.message().contains("2 without numbers"), none.message());
-        EntryKeyDuplicate mixed = (EntryKeyDuplicate) found.get(2);
-        assertEquals(List.of("mixed2"), mixed.unnumbered().stream().map(m -> m.entryId().orElseThrow()).toList());
-        assertTrue(mixed.repeatedNumbers().isEmpty());
-        EntryKeyDuplicate three = (EntryKeyDuplicate) found.get(3);
-        // The whole set, so that every number used shows.
-        assertEquals(3, three.members().size());
-        assertEquals(Set.of(1), three.repeatedNumbers());
-        assertEquals(NaturalKey.FORM_HOMOGRAPH_NUMBER, three.key());
-        assertEquals("DUPLICATE_FORM_HOMOGRAPH_NUMBER", three.code());
-        assertTrue(three.message().contains("number 1 repeated"), three.message());
-    }
-
-    @Test
     void theFormSourceChoosesTheForm() throws IOException {
         LiftDictionary d = dictionary(
             "<entry id=\"a\"><lexical-unit><form lang=\"v\"><text>ba</text></form></lexical-unit>"
@@ -247,11 +216,11 @@ class NaturalKeyCheckTest {
             entry("a", null, "ba", sense("s1", "N", "chien"))
             + entry("b", null, "ba", sense("s2", "N", "chien")));
         List<NaturalKeyDuplicate> found = d.findNaturalKeyDuplicates(
-            NaturalKeyOptions.DEFAULT.withKeys(NaturalKey.FORM_HOMOGRAPH_NUMBER, NaturalKey.FORM_POS_GLOSS, NaturalKey.FORM_GLOSS));
-        assertEquals(List.of(NaturalKey.FORM_GLOSS, NaturalKey.FORM_POS_GLOSS, NaturalKey.FORM_HOMOGRAPH_NUMBER),
+            NaturalKeyOptions.DEFAULT.withKeys(NaturalKey.FORM_POS_GLOSS, NaturalKey.FORM_GLOSS));
+        assertEquals(List.of(NaturalKey.FORM_GLOSS, NaturalKey.FORM_POS_GLOSS),
             found.stream().map(NaturalKeyDuplicate::key).toList());
-        // The default: (form, gloss) and (form, homograph number).
-        assertEquals(List.of(NaturalKey.FORM_GLOSS, NaturalKey.FORM_HOMOGRAPH_NUMBER),
+        // The default: (form, gloss).
+        assertEquals(List.of(NaturalKey.FORM_GLOSS),
             d.findNaturalKeyDuplicates().stream().map(NaturalKeyDuplicate::key).toList());
     }
 
@@ -279,7 +248,7 @@ class NaturalKeyCheckTest {
     }
 
     @Test
-    void checkListsTheLoadDiagnosticsThenTheDuplicates() throws IOException {
+    void checkListsTheLoadDiagnosticsThenTheDuplicatesThenTheHomographs() throws IOException {
         LiftDictionary d = dictionary(
             "<entry id=\"a\"><custom/><lexical-unit><form lang=\"v\"><text>ba</text></form></lexical-unit></entry>"
             + entry("b", null, "ba"));
@@ -291,7 +260,8 @@ class NaturalKeyCheckTest {
         assertTrue(first.losesDataOnSave());
         assertEquals(Severity.WARNING, first.severity());
         Finding second = all.get(1);
-        assertTrue(second instanceof EntryKeyDuplicate);
+        assertEquals("HOMOGRAPH_NUMBER_MISSING", second.code());
+        assertTrue(second instanceof HomographNumberingIssue);
         assertFalse(second.losesDataOnSave());
     }
 
@@ -307,9 +277,6 @@ class NaturalKeyCheckTest {
             .filter(x -> x.form().equals("mɔr")).findFirst().orElseThrow();
         assertEquals("mort", mort.gloss());
         assertEquals(List.of(2, 3), mort.members().stream().map(m -> m.entry().homographNumber().orElseThrow()).toList());
-        List<NaturalKeyDuplicate> homographs = d.findNaturalKeyDuplicates(only(NaturalKey.FORM_HOMOGRAPH_NUMBER)
-            .withFormSource(FormSource.LEXICAL_UNIT));
-        assertEquals(List.of("oc-FR-fonipa:gɔrl", "oc-FR-fonipa:brymas"), homographs.stream().map(Finding::subject).toList());
         assertEquals(13, d.findNaturalKeyDuplicates(only(NaturalKey.FORM_GLOSS)
             .withFormSource(FormSource.CITATION_OR_LEXICAL_UNIT)).size());
     }
