@@ -295,6 +295,10 @@ class ChangeRoundTripTest {
             e.setDateModified(c.r.nextBoolean() ? null : "2026-10-" + (10 + c.r.nextInt(10)));
             e.guidProperty().set(c.fresh());
         }),
+        new Op("renumber homographs", c -> c.d.renumberHomographs(
+            fr.cnrs.lacito.liftapi.check.HomographOptions.forLanguage(c.objLang()).withRenumbering(c.r.nextBoolean()
+                ? fr.cnrs.lacito.liftapi.check.RenumberingStrategy.MINIMAL_CHANGE
+                : fr.cnrs.lacito.liftapi.check.RenumberingStrategy.PRESERVE_ORDER))),
         // Senses
         new Op("add sense", c -> {
             LiftSense s = new LiftSense();

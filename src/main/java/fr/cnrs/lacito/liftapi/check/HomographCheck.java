@@ -5,14 +5,19 @@ import fr.cnrs.lacito.liftapi.LiftDictionaryLanguagesManager;
 import fr.cnrs.lacito.liftapi.model.Form;
 import fr.cnrs.lacito.liftapi.model.LiftEntry;
 import fr.cnrs.lacito.liftapi.model.MultiText;
+import java.text.Collator;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.TreeSet;
+import java.util.function.Function;
 
 /// Checks the homograph numbers of the entries (the `order` attribute,
 /// [LiftEntry#getOrder()]).
@@ -65,11 +70,84 @@ public final class HomographCheck {
         }
         Scan scan = scan(dictionary, options, language.get());
         List<HomographFinding> found = new ArrayList<>();
-        scan.sets().forEach((form, set) -> found.addAll(issues(language.get(), form, set)));
+        scan.sets().forEach((form, set) -> found.addAll(issues(language.get(), form, set, options.renumbering())));
         if (!scan.withoutForm().isEmpty()) {
             found.add(new HomographFormMissing(language.get(), scan.withoutForm()));
         }
         return List.copyOf(found);
+    }
+
+    /// The homograph numbers to change so that the dictionary has no
+    /// [HomographNumberingIssue] left: those the [HomographOptions#renumbering()] strategy
+    /// gives and the entry does not have yet. By homograph set (in the order of the first
+    /// entry of each), then in document order. Nothing is changed:
+    /// [fr.cnrs.lacito.liftapi.LiftDictionary#renumberHomographs] makes the changes.
+    ///
+    /// The entries without a form in the language keep their number.
+    ///
+    /// @throws IllegalArgumentException as [#find]
+    public static List<HomographRenumbering> suggestNumbers(LiftDictionary dictionary, HomographOptions options) {
+        Objects.requireNonNull(dictionary, "dictionary");
+        Objects.requireNonNull(options, "options");
+        Optional<String> language = language(dictionary, options);
+        if (language.isEmpty()) {
+            return List.of();
+        }
+        List<HomographRenumbering> changes = new ArrayList<>();
+        scan(dictionary, options, language.get()).sets().forEach((form, set) -> {
+            List<Optional<Integer>> numbers = options.renumbering().numbers(set);
+            for (int i = 0; i < set.size(); i++) {
+                EntryMember m = set.get(i);
+                if (!m.homographNumber().equals(numbers.get(i))) {
+                    changes.add(new HomographRenumbering(m.entry(), language.get(), form, m.homographNumber(), numbers.get(i)));
+                }
+            }
+        });
+        return List.copyOf(changes);
+    }
+
+    /// The order of the entries in a printed dictionary: by headword (the form the check
+    /// compares, [#find]) in the collation of the homograph language
+    /// ([Collator#getInstance(Locale)] for its tag; the root rules for a language Java does
+    /// not know), then by homograph number (the entries without one first), then in
+    /// document order. The entries without a form in the language come last.
+    ///
+    /// @throws IllegalArgumentException as [#find]
+    /// @see #headwordOrder(LiftDictionary, HomographOptions, Collator)
+    public static Comparator<LiftEntry> headwordOrder(LiftDictionary dictionary, HomographOptions options) {
+        Optional<String> language = language(dictionary, options);
+        return headwordOrder(dictionary, options,
+            Collator.getInstance(language.map(Locale::forLanguageTag).orElse(Locale.ROOT)));
+    }
+
+    /// As [#headwordOrder(LiftDictionary, HomographOptions)], with this collation (copied:
+    /// a [Collator] is not thread-safe, and may be changed later).
+    ///
+    /// The headwords are computed on each comparison, which costs little to sort a
+    /// dictionary (`n log n` comparisons); the document order is that of the dictionary
+    /// when the comparator is made, and an entry added later comes after the others with
+    /// the same headword and number. Unlike the check, it does not skip deleted entries.
+    ///
+    /// @throws IllegalArgumentException as [#find]
+    public static Comparator<LiftEntry> headwordOrder(LiftDictionary dictionary, HomographOptions options, Collator collator) {
+        Objects.requireNonNull(dictionary, "dictionary");
+        Objects.requireNonNull(options, "options");
+        Objects.requireNonNull(collator, "collator");
+        Optional<String> language = language(dictionary, options);
+        Collator collation = (Collator) collator.clone();
+        Map<LiftEntry, Integer> position = new IdentityHashMap<>();
+        List<LiftEntry> entries = dictionary.getLiftDictionaryRegistry().getEntries();
+        for (int i = 0; i < entries.size(); i++) {
+            position.put(entries.get(i), i);
+        }
+        Function<LiftEntry, String> headword = e -> language
+            .flatMap(l -> member(e, options, l))
+            .map(m -> options.normalization().apply(m.form()))
+            .orElse(null);
+        Comparator<String> byForm = Comparator.nullsLast(collation::compare);
+        return Comparator.comparing(headword, byForm)
+            .thenComparing(e -> e.getOrder().orElse(Integer.MIN_VALUE))
+            .thenComparing(e -> position.getOrDefault(e, Integer.MAX_VALUE));
     }
 
     /// The homograph language the options give: theirs, or the only object language of the
@@ -141,11 +219,13 @@ public final class HomographCheck {
     }
 
     /// The issues of one homograph set.
-    static List<HomographNumberingIssue> issues(String language, String form, List<EntryMember> set) {
+    static List<HomographNumberingIssue> issues(String language, String form, List<EntryMember> set,
+            RenumberingStrategy renumbering) {
         int n = set.size();
         if (n == 1) {
             return set.getFirst().homographNumber().isPresent()
-                ? List.of(new HomographNumberingIssue(HomographProblem.ON_UNIQUE_FORM, language, form, set, set))
+                ? List.of(new HomographNumberingIssue(HomographProblem.ON_UNIQUE_FORM, language, form, set, set,
+                    renumbering.numbers(set)))
                 : List.of();
         }
         Map<Integer, Integer> holders = new HashMap<>();
@@ -163,9 +243,13 @@ public final class HomographCheck {
             if (holders.get(k) > 1) repeated.add(m);
         }
         List<HomographNumberingIssue> issues = new ArrayList<>();
-        if (!missing.isEmpty()) issues.add(new HomographNumberingIssue(HomographProblem.MISSING, language, form, set, missing));
-        if (!outOfRange.isEmpty()) issues.add(new HomographNumberingIssue(HomographProblem.OUT_OF_RANGE, language, form, set, outOfRange));
-        if (!repeated.isEmpty()) issues.add(new HomographNumberingIssue(HomographProblem.REPEATED, language, form, set, repeated));
+        if (missing.isEmpty() && outOfRange.isEmpty() && repeated.isEmpty()) {
+            return issues;
+        }
+        List<Optional<Integer>> suggested = renumbering.numbers(set);
+        if (!missing.isEmpty()) issues.add(new HomographNumberingIssue(HomographProblem.MISSING, language, form, set, missing, suggested));
+        if (!outOfRange.isEmpty()) issues.add(new HomographNumberingIssue(HomographProblem.OUT_OF_RANGE, language, form, set, outOfRange, suggested));
+        if (!repeated.isEmpty()) issues.add(new HomographNumberingIssue(HomographProblem.REPEATED, language, form, set, repeated, suggested));
         return issues;
     }
 }

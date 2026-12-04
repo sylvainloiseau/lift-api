@@ -7,12 +7,16 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import fr.cnrs.lacito.liftapi.LiftDictionary;
 import fr.cnrs.lacito.liftapi.Utils;
+import fr.cnrs.lacito.liftapi.change.ChangeRecorder;
 import fr.cnrs.lacito.liftapi.change.ModelChange;
+import fr.cnrs.lacito.liftapi.model.LiftEntry;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.text.Collator;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -217,6 +221,99 @@ class HomographCheckTest {
         assertEquals(List.of("suf1", "suf2"), ids(found.get(0).set()));
         assertEquals("-ka", found.get(0).set().getFirst().form());
         assertEquals(List.of("stem", "none", "other"), ids(found.get(1).set()));
+    }
+
+    private static List<Integer> numbers(List<Optional<Integer>> numbers) {
+        return numbers.stream().map(n -> n.orElse(0)).toList();
+    }
+
+    private static EntryMember member(Integer number) {
+        return new EntryMember(new LiftEntry(), Optional.empty(), Optional.ofNullable(number), "ba", FormSource.LEXICAL_UNIT);
+    }
+
+    private static List<EntryMember> set(Integer... numbers) {
+        return java.util.Arrays.stream(numbers).map(HomographCheckTest::member).toList();
+    }
+
+    @Test
+    void theStrategies() {
+        RenumberingStrategy minimal = RenumberingStrategy.MINIMAL_CHANGE;
+        RenumberingStrategy order = RenumberingStrategy.PRESERVE_ORDER;
+        assertEquals(List.of(1, 3, 2), numbers(minimal.numbers(set(1, 3, 4))));
+        assertEquals(List.of(1, 2, 3), numbers(order.numbers(set(1, 3, 4))));
+        // Right numbers are kept by both.
+        assertEquals(List.of(2, 1, 3), numbers(minimal.numbers(set(2, 1, 3))));
+        assertEquals(List.of(2, 1, 3), numbers(order.numbers(set(2, 1, 3))));
+        // A repeated number stays with its first holder; the free numbers go in document order.
+        assertEquals(List.of(2, 1, 3), numbers(minimal.numbers(set(2, 2, null))));
+        assertEquals(List.of(1, 2, 3), numbers(order.numbers(set(2, 2, null))));
+        assertEquals(List.of(3, 1, 2), numbers(order.numbers(set(null, 0, 7))));
+        assertEquals(List.of(0), numbers(minimal.numbers(set(1))));
+        assertEquals(List.of(0), numbers(order.numbers(set(4))));
+    }
+
+    @Test
+    void issuesCarryTheSuggestedNumbers() throws IOException {
+        LiftDictionary d = dictionary(entry("a", "1", "ba") + entry("b", "3", "ba") + entry("c", "4", "ba") + entry("u", "2", "bu"));
+        HomographNumberingIssue out = issues(d.findHomographNumberingIssues()).getFirst();
+        assertEquals(List.of(1, 3, 2), numbers(out.suggestedNumbers()));
+        assertEquals(Optional.of(2), out.suggestedNumber(out.set().get(2)));
+        HomographNumberingIssue unique = issues(d.findHomographNumberingIssues()).get(1);
+        assertEquals(Optional.empty(), unique.suggestedNumber(unique.set().getFirst()));
+        HomographOptions order = HomographOptions.DEFAULT.withRenumbering(RenumberingStrategy.PRESERVE_ORDER);
+        assertEquals(List.of(1, 2, 3), numbers(issues(d.findHomographNumberingIssues(order)).getFirst().suggestedNumbers()));
+    }
+
+    @Test
+    void renumberingLeavesNothingToReportAndCanBeUndone() throws IOException {
+        LiftDictionary d = dictionary(
+            entry("a", "1", "ba") + entry("b", null, "ba") + entry("c", "1", "ba")
+            + entry("u", "2", "bu") + entry("ok1", "2", "bo") + entry("ok2", "1", "bo")
+            + entry("w", null, "<lexical-unit><form lang=\"v\"><text> </text></form></lexical-unit>", ""));
+        List<HomographRenumbering> suggested = HomographCheck.suggestNumbers(d, HomographOptions.DEFAULT);
+        assertEquals(List.of("b [v \"ba\"]: - -> 2", "c [v \"ba\"]: 1 -> 3", "u [v \"bu\"]: 2 -> -"),
+            suggested.stream().map(HomographRenumbering::toString).toList());
+        // Suggesting changes nothing.
+        assertEquals(Optional.empty(), suggested.getFirst().entry().getOrder());
+
+        List<Integer> before = d.getLiftDictionaryRegistry().getEntries().stream().map(e -> e.getOrder().orElse(0)).toList();
+        List<HomographRenumbering> done;
+        List<ModelChange> changes;
+        try (ChangeRecorder recorder = d.recordChanges()) {
+            done = d.renumberHomographs(HomographOptions.DEFAULT);
+            changes = recorder.changes();
+            // Not committed: closing reverts.
+        }
+        assertEquals(suggested.stream().map(HomographRenumbering::toString).toList(),
+            done.stream().map(HomographRenumbering::toString).toList());
+        assertEquals(3, changes.size());
+        assertEquals(before, d.getLiftDictionaryRegistry().getEntries().stream().map(e -> e.getOrder().orElse(0)).toList());
+
+        d.renumberHomographs(HomographOptions.DEFAULT);
+        // The entry without a form keeps its (lack of) number, and is still reported.
+        List<HomographFinding> left = d.findHomographNumberingIssues();
+        assertEquals(List.of("HOMOGRAPH_FORM_MISSING"), left.stream().map(Finding::code).toList());
+        assertEquals(List.of(), d.renumberHomographs(HomographOptions.DEFAULT));
+    }
+
+    @Test
+    void theHeadwordOrder() throws IOException {
+        LiftDictionary d = dictionary(
+            entry("b2", "2", "ba") + entry("e", null, "éa") + entry("z", null, "za")
+            + entry("b1", "1", "ba") + entry("b0", null, "ba") + entry("f", null, "fa")
+            + entry("none", null, "<lexical-unit><form lang=\"v\"><text></text></form></lexical-unit>", ""));
+        List<LiftEntry> sorted = new ArrayList<>(d.getLiftDictionaryRegistry().getEntries());
+        // "v" is no language Java knows: the root collation, where é sorts with e.
+        sorted.sort(HomographCheck.headwordOrder(d, HomographOptions.DEFAULT));
+        assertEquals(List.of("b0", "b1", "b2", "e", "f", "z", "none"), sorted.stream().map(e -> e.getId().orElseThrow()).toList());
+        // In code points, é comes after z.
+        Collator codePoints = new Collator() {
+            @Override public int compare(String a, String b) { return a.compareTo(b); }
+            @Override public java.text.CollationKey getCollationKey(String s) { throw new UnsupportedOperationException(); }
+            @Override public int hashCode() { return 0; }
+        };
+        sorted.sort(HomographCheck.headwordOrder(d, HomographOptions.DEFAULT, codePoints));
+        assertEquals(List.of("b0", "b1", "b2", "f", "z", "e", "none"), sorted.stream().map(e -> e.getId().orElseThrow()).toList());
     }
 
     @Test

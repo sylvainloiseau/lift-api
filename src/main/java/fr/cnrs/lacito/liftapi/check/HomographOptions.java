@@ -12,22 +12,27 @@ import java.util.Objects;
 ///        there is one, else the lexical unit: the headword
 /// @param normalization how the forms are compared
 /// @param morphTypeMarking whether the symbols of the entry's morph type are part of the form
+/// @param renumbering how the numbers are suggested and set
 public record HomographOptions(
     String language,
     FormSource formSource,
     TextNormalization normalization,
-    MorphTypeMarking morphTypeMarking
+    MorphTypeMarking morphTypeMarking,
+    RenumberingStrategy renumbering
 ) {
 
     /// The only object language of the dictionary, [FormSource#CITATION_OR_LEXICAL_UNIT],
-    /// [TextNormalization#WHITESPACE_NFC], [MorphTypeMarking#IGNORE].
+    /// [TextNormalization#WHITESPACE_NFC], [MorphTypeMarking#IGNORE],
+    /// [RenumberingStrategy#MINIMAL_CHANGE].
     public static final HomographOptions DEFAULT = new HomographOptions(null,
-        FormSource.CITATION_OR_LEXICAL_UNIT, TextNormalization.WHITESPACE_NFC, MorphTypeMarking.IGNORE);
+        FormSource.CITATION_OR_LEXICAL_UNIT, TextNormalization.WHITESPACE_NFC, MorphTypeMarking.IGNORE,
+        RenumberingStrategy.MINIMAL_CHANGE);
 
     public HomographOptions {
         Objects.requireNonNull(formSource, "formSource");
         Objects.requireNonNull(normalization, "normalization");
         Objects.requireNonNull(morphTypeMarking, "morphTypeMarking");
+        Objects.requireNonNull(renumbering, "renumbering");
     }
 
     /// The default options, for the forms in this language.
@@ -36,18 +41,22 @@ public record HomographOptions(
     }
 
     public HomographOptions withLanguage(String language) {
-        return new HomographOptions(language, formSource, normalization, morphTypeMarking);
+        return new HomographOptions(language, formSource, normalization, morphTypeMarking, renumbering);
     }
 
     public HomographOptions withFormSource(FormSource formSource) {
-        return new HomographOptions(language, formSource, normalization, morphTypeMarking);
+        return new HomographOptions(language, formSource, normalization, morphTypeMarking, renumbering);
     }
 
     public HomographOptions withNormalization(TextNormalization normalization) {
-        return new HomographOptions(language, formSource, normalization, morphTypeMarking);
+        return new HomographOptions(language, formSource, normalization, morphTypeMarking, renumbering);
     }
 
     public HomographOptions withMorphTypeMarking(MorphTypeMarking morphTypeMarking) {
-        return new HomographOptions(language, formSource, normalization, morphTypeMarking);
+        return new HomographOptions(language, formSource, normalization, morphTypeMarking, renumbering);
+    }
+
+    public HomographOptions withRenumbering(RenumberingStrategy renumbering) {
+        return new HomographOptions(language, formSource, normalization, morphTypeMarking, renumbering);
     }
 }

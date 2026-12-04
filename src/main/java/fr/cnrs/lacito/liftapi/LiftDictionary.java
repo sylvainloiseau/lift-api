@@ -538,6 +538,38 @@ public final class LiftDictionary {
     }
 
     /**
+     * Sets the homograph numbers ({@link LiftEntry#getOrder()}) so that the homograph check
+     * finds nothing to say about them: the numbers {@code 1..n} in each set of {@code n}
+     * homographs, as the options' {@linkplain fr.cnrs.lacito.liftapi.check.RenumberingStrategy
+     * strategy} gives them, and no number on an entry whose form is unique. The entries
+     * without a form in the homograph language are left as they are.
+     *
+     * <p>The changes are reported as any {@link LiftEntry#setOrder} (so an application's
+     * undo history takes them as one step if it records this call), and made all or
+     * nothing.
+     *
+     * @return the numbers changed, as {@link fr.cnrs.lacito.liftapi.check.HomographCheck#suggestNumbers}
+     *         listed them
+     * @throws IllegalArgumentException if the language of the options is not an object
+     *         language of this dictionary, or is not given while this dictionary has several
+     */
+    public List<fr.cnrs.lacito.liftapi.check.HomographRenumbering> renumberHomographs(
+            fr.cnrs.lacito.liftapi.check.HomographOptions options) {
+        List<fr.cnrs.lacito.liftapi.check.HomographRenumbering> changes =
+            fr.cnrs.lacito.liftapi.check.HomographCheck.suggestNumbers(this, options);
+        if (changes.isEmpty()) {
+            return changes;
+        }
+        try (ChangeRecorder recorder = recordChanges()) {
+            for (fr.cnrs.lacito.liftapi.check.HomographRenumbering c : changes) {
+                c.entry().setOrder(c.newNumber().orElse(null));
+            }
+            recorder.commit();
+        }
+        return changes;
+    }
+
+    /**
      * Everything reported about this dictionary, with the default options
      * ({@link fr.cnrs.lacito.liftapi.check.DictionaryCheckOptions#DEFAULT}): the
      * {@linkplain #getLoadDiagnostics() load diagnostics}, the
