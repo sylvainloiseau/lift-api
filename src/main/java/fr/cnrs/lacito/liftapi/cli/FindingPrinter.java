@@ -3,8 +3,11 @@ package fr.cnrs.lacito.liftapi.cli;
 import fr.cnrs.lacito.liftapi.LoadDiagnostic;
 import fr.cnrs.lacito.liftapi.check.EntryMember;
 import fr.cnrs.lacito.liftapi.check.Finding;
+import fr.cnrs.lacito.liftapi.check.HomographFormMissing;
+import fr.cnrs.lacito.liftapi.check.HomographNumberingIssue;
 import fr.cnrs.lacito.liftapi.check.SenseKeyDuplicate;
 import fr.cnrs.lacito.liftapi.check.SenseMember;
+import fr.cnrs.lacito.liftapi.model.LiftEntry;
 import java.io.PrintWriter;
 import java.nio.file.Path;
 import java.util.List;
@@ -32,44 +35,71 @@ final class FindingPrinter {
     static final List<String> TSV_COLUMNS = List.of(
         "code", "severity", "subject", "object_language", "form", "meta_language", "gloss",
         "part_of_speech", "entry_id", "homograph_number", "form_source", "sense_id",
-        "raw_form", "raw_gloss", "line", "message");
+        "raw_form", "raw_gloss", "concerned", "suggested_number", "line", "message");
 
     /// The header row of [#writeTsv].
     static void writeTsvHeader(PrintWriter out) {
         out.println(String.join("\t", TSV_COLUMNS));
     }
 
-    /// One row per entry or sense of a natural-key duplicate, one row for any other
-    /// finding; the columns that do not apply are empty.
+    /// One row per sense of a natural-key duplicate, per entry of a homograph set (the
+    /// whole set, `concerned` saying which have the problem) or of the entries without a
+    /// form in the homograph language; one row for any other finding. The columns that do
+    /// not apply are empty.
     static void writeTsv(PrintWriter out, Finding f) {
         switch (f) {
             case SenseKeyDuplicate d -> {
                 for (SenseMember m : d.members()) {
-                    row(out, f, d.objectLanguage(), d.form(), d.metaLanguage(), d.gloss(),
-                        m.partOfSpeechId().orElse(""), m.entry(), m.senseId().orElse(""), m.gloss(), "");
+                    row(out, f, new Row(d.objectLanguage(), d.form(), d.metaLanguage(), d.gloss(),
+                        m.partOfSpeechId().orElse(""), m.entry(), "", m.senseId().orElse(""), m.gloss(), "", "", ""));
                 }
             }
-            case LoadDiagnostic d -> row(out, f, "", "", "", "", "", null, "", "", d.line() > 0 ? Integer.toString(d.line()) : "");
-            default -> row(out, f, "", "", "", "", "", null, "", "", "");
+            case HomographNumberingIssue d -> {
+                for (EntryMember m : d.set()) {
+                    row(out, f, new Row(d.language(), d.form(), "", "", "", m, "", "", "",
+                        d.concerned().contains(m) ? "yes" : "no",
+                        d.suggestedNumber(m).map(String::valueOf).orElse(""), ""));
+                }
+            }
+            case HomographFormMissing d -> {
+                for (LiftEntry e : d.entries()) {
+                    row(out, f, new Row(d.language(), "", "", "", "", null, e.getId().orElse(""), "", "", "", "",
+                        ""));
+                }
+            }
+            case LoadDiagnostic d -> row(out, f, Row.EMPTY.withLine(d.line() > 0 ? Integer.toString(d.line()) : ""));
+            default -> row(out, f, Row.EMPTY);
         }
     }
 
-    private static void row(PrintWriter out, Finding f, String objectLanguage, String form, String metaLanguage,
-            String gloss, String pos, EntryMember entry, String senseId, String rawGloss, String line) {
+    /// The cells of a row that depend on the kind of finding.
+    private record Row(String objectLanguage, String form, String metaLanguage, String gloss, String pos,
+            EntryMember entry, String entryId, String senseId, String rawGloss, String concerned,
+            String suggestedNumber, String line) {
+        static final Row EMPTY = new Row("", "", "", "", "", null, "", "", "", "", "", "");
+
+        Row withLine(String line) {
+            return new Row(objectLanguage, form, metaLanguage, gloss, pos, entry, entryId, senseId, rawGloss,
+                concerned, suggestedNumber, line);
+        }
+    }
+
+    private static void row(PrintWriter out, Finding f, Row r) {
+        EntryMember entry = r.entry();
         List<String> cells = List.of(
             f.code(), f.severity().name().toLowerCase(Locale.ROOT), f.subject() == null ? "" : f.subject(),
-            objectLanguage, form, metaLanguage, gloss, pos,
-            entry == null ? "" : entry.entryId().orElse(""),
+            r.objectLanguage(), r.form(), r.metaLanguage(), r.gloss(), r.pos(),
+            entry == null ? r.entryId() : entry.entryId().orElse(""),
             entry == null ? "" : entry.homographNumber().map(String::valueOf).orElse(""),
             entry == null ? "" : entry.formTakenFrom().name().toLowerCase(Locale.ROOT).replace('_', '-'),
-            senseId,
+            r.senseId(),
             entry == null ? "" : entry.form(),
-            rawGloss, line, f.message());
+            r.rawGloss(), r.concerned(), r.suggestedNumber(), r.line(), f.message());
         out.println(String.join("\t", cells.stream().map(FindingPrinter::cell).toList()));
     }
 
     /// A TSV cell: no tab, no line break.
-    private static String cell(String s) {
+    static String cell(String s) {
         return s.replaceAll("[\\t\\r\\n]+", " ");
     }
 }

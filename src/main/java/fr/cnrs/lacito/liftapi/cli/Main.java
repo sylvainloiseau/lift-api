@@ -12,19 +12,19 @@ import picocli.CommandLine.Model.CommandSpec;
 
 /**
  * lift-api's command line: {@code lift-api info <file>}, {@code lift-api check <file>},
- * {@code lift-api latex <file> ...}.
+ * {@code lift-api renumber-homographs <file> ...}, {@code lift-api latex <file> ...}.
  *
  * <p>{@code lift-api <file>} still runs {@code info}, as it did before the subcommands.
  */
 @Command(name = "lift-api", mixinStandardHelpOptions = true,
-    subcommands = {InfoCommand.class, CheckCommand.class, LatexCommand.class},
+    subcommands = {InfoCommand.class, CheckCommand.class, RenumberHomographsCommand.class, LatexCommand.class},
     description = "Read LIFT dictionaries. Without a subcommand, lift-api <file> runs info.")
 public final class Main implements Runnable {
 
     @CommandLine.Spec
     private CommandSpec spec;
 
-    private static final Set<String> SUBCOMMANDS = Set.of("info", "check", "latex", "help", "-h", "--help", "-V", "--version");
+    private static final Set<String> SUBCOMMANDS = Set.of("info", "check", "renumber-homographs", "latex", "help", "-h", "--help", "-V", "--version");
 
     public static void main(String[] args) {
         System.exit(execute(args, new PrintWriter(System.out, true), new PrintWriter(System.err, true)));
