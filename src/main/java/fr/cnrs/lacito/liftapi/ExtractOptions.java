@@ -39,15 +39,30 @@ public record ExtractOptions(HeaderScope header, ReferenceTargets references) {
     /** {@link HeaderScope#USED} and {@link ReferenceTargets#IDS_ONLY}. */
     public static final ExtractOptions DEFAULT = new ExtractOptions(HeaderScope.USED, ReferenceTargets.IDS_ONLY);
 
+    /**
+     * Checks that no component is {@code null}.
+     */
     public ExtractOptions {
         Objects.requireNonNull(header, "header");
         Objects.requireNonNull(references, "references");
     }
 
+    /**
+     * These options, with this header scope.
+     *
+     * @param scope what of the header the extract keeps
+     * @return new options
+     */
     public ExtractOptions withHeader(HeaderScope scope) {
         return new ExtractOptions(scope, references);
     }
 
+    /**
+     * These options, with this treatment of references.
+     *
+     * @param targets what becomes of references outside the extract
+     * @return new options
+     */
     public ExtractOptions withReferences(ReferenceTargets targets) {
         return new ExtractOptions(header, targets);
     }

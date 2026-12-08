@@ -51,6 +51,10 @@ public abstract sealed class AbstractLiftRoot implements LiftObject
         LiftReversal
 {
 
+    /** For the subclasses. */
+    protected AbstractLiftRoot() {
+    }
+
     static {
         // Hand the internal wiring (setUUID, setOwningDictionary...) to the rest of the
         // module; see ModelInternals.
@@ -64,7 +68,7 @@ public abstract sealed class AbstractLiftRoot implements LiftObject
 
     /**
      * The semantic of this multitext depends on the subclass.
-     * @return
+     * @return the main multitext
      */
     public MultiText getMainMultiText() {
         return mainMultiText;
@@ -93,6 +97,11 @@ public abstract sealed class AbstractLiftRoot implements LiftObject
         otherXmlAttributes.put(name, value);
     }
 
+    /**
+     * Adds a form to the main multitext of this component.
+     *
+     * @param t the form
+     */
     protected void addToMainMultiText(Form t) {
         mainMultiText.add(t);
     }
@@ -177,6 +186,7 @@ public abstract sealed class AbstractLiftRoot implements LiftObject
      *
      * @param child the component just wired into this one
      * @return {@code child}, for chaining
+     * @param <T> the type of the child
      */
     protected final <T extends AbstractLiftRoot> T adopted(T child) {
         adoptedIn(this, child);
@@ -300,6 +310,11 @@ public abstract sealed class AbstractLiftRoot implements LiftObject
         this.uuid = uuid;
     }
 
+    /**
+     * The internal UUID of this component, set while it is registered in a dictionary.
+     *
+     * @return the UUID, or {@code null} for a component that is not registered
+     */
     public UUID getUUID() {
         return this.uuid;
     }

@@ -9,6 +9,12 @@ package fr.cnrs.lacito.liftapi;
  * it. It therefore lives here rather than in the (module-internal) {@code xml} package.
  */
 public enum LiftVersion {
+    /**
+     * LIFT 0.13, the version FieldWorks (FLEx) writes.
+     */
     V0_13,
+    /**
+     * LIFT 0.15.
+     */
     V0_15;
 }

@@ -11,6 +11,7 @@ import fr.cnrs.lacito.liftapi.LiftDictionary;
 /// @param property which value of {@code owner} changed
 /// @param oldValue the value before the change; {@code null} when there was none
 /// @param newValue the value after the change; {@code null} when there is none
+/// @param <T> the type of the value
 public record ValueChanged<T>(
     LiftDictionary dictionary,
     Object owner,

@@ -19,6 +19,13 @@ import fr.cnrs.lacito.liftapi.model.LiftTrait;
  */
 public abstract class AbstractLiftElementWithoutFieldBuilder<T extends AbstractLiftRoot, U extends LiftObject> extends AbstractLiftElementBuilder<T, U> {
     
+    /**
+     * For the subclasses: see {@link AbstractLiftElementBuilder#AbstractLiftElementBuilder}.
+     *
+     * @param element the component to build
+     * @param dictionary the dictionary the component is built for
+     * @param parent the component the built one is added to
+     */
     protected AbstractLiftElementWithoutFieldBuilder(T element, LiftDictionary dictionary, U parent) {
         super(element, dictionary, parent);
     }
@@ -26,6 +33,8 @@ public abstract class AbstractLiftElementWithoutFieldBuilder<T extends AbstractL
     /**
      * Set the date created (for extensible elements).
      *
+     * @param date the date
+     * @return this builder
      * @throws IllegalArgumentException if the element built is not an instance of AbstractExtensibleWithoutField and cannot receive creation date
      */
     public AbstractLiftElementWithoutFieldBuilder<T, U> dateCreated(String date) {
@@ -42,6 +51,8 @@ public abstract class AbstractLiftElementWithoutFieldBuilder<T extends AbstractL
     /**
      * Set the date modified (for extensible elements).
      *
+     * @param date the date
+     * @return this builder
      * @throws IllegalArgumentException if the element built is not an instance of AbstractExtensibleWithoutField and cannot receive modification date
      */
     public AbstractLiftElementWithoutFieldBuilder<T, U> dateModified(String date) {
@@ -58,6 +69,9 @@ public abstract class AbstractLiftElementWithoutFieldBuilder<T extends AbstractL
     /**
      * Add a trait with name and value.
      *
+     * @param name the name
+     * @param value the value
+     * @return this builder
      * @throws IllegalArgumentException if the element built is not an instance of HasTrait.
      */
     public AbstractLiftElementWithoutFieldBuilder<T, U> addTrait(String name, String value) {
@@ -74,6 +88,10 @@ public abstract class AbstractLiftElementWithoutFieldBuilder<T extends AbstractL
     /**
      * Add a trait with name, value, and annotations.
      *
+     * @param name the name
+     * @param value the value
+     * @param config sets up the builder of the new component
+     * @return this builder
      * @throws IllegalArgumentException if the element built is not an instance of HasTrait.
      */
     public AbstractLiftElementWithoutFieldBuilder<T, U> addTrait(
@@ -96,6 +114,9 @@ public abstract class AbstractLiftElementWithoutFieldBuilder<T extends AbstractL
 
     /**
      * Add an annotation to the element.
+     * @param name the name
+     * @param value the value
+     * @return this builder
      * @throws IllegalArgumentException if the element built is not an instance of HasAnnotation
      */
     public AbstractLiftElementWithoutFieldBuilder<T, U> addAnnotation(

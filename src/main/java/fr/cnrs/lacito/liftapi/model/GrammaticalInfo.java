@@ -37,6 +37,11 @@ public final class GrammaticalInfo
 
     private HasGrammaticalInfo parent;
 
+    /**
+     * A grammatical information for this part of speech.
+     *
+     * @param v the part of speech
+     */
     protected GrammaticalInfo(Feature v) {
         this.value = new TrackedProperty<>(this, ModelProperty.GRAMMATICAL_INFO_VALUE, v);
     }
@@ -67,7 +72,11 @@ public final class GrammaticalInfo
         value.set(v);
     }
 
-    /** The part of speech, read-only: it changes through {@link #setGramInfoValue}. */
+    /**
+     * The part of speech, read-only: it changes through {@link #setGramInfoValue}.
+     *
+     * @return the property
+     */
     public ReadOnlyObjectProperty<Feature> gramInfoValueProperty() {
         return value.getReadOnlyProperty();
     }

@@ -6,6 +6,9 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 
+/**
+ * A pronunciation of an entry or a variant ({@code <pronunciation>}).
+ */
 public final class LiftPronunciation extends AbstractExtensibleWithField {
 
     final ObservableList<LiftMedia> medias = FXCollections.observableArrayList();
@@ -13,12 +16,25 @@ public final class LiftPronunciation extends AbstractExtensibleWithField {
 
     private HasPronunciation parent;
 
+    /**
+     * The component that holds this pronunciation.
+     *
+     * @return the parent, or {@code null} when detached
+     */
     public HasPronunciation getParent() {
         return parent;
     }
 
+    /**
+     * An empty pronunciation.
+     */
     public LiftPronunciation() {}
 
+    /**
+     * The forms of this pronunciation.
+     *
+     * @return the forms
+     */
     public MultiText getPronunciation() {
         return getMainMultiText();
     }
@@ -38,6 +54,11 @@ public final class LiftPronunciation extends AbstractExtensibleWithField {
         return mediasView;
     }
 
+    /**
+     * Adds a media at the end of the media.
+     *
+     * @param m the media
+     */
     public void addMedia(LiftMedia m) {
         addMedia(medias.size(), m);
     }
@@ -54,12 +75,20 @@ public final class LiftPronunciation extends AbstractExtensibleWithField {
         adopted(m);
     }
 
-    /** @deprecated use {@link #getMedias()}; read-only, will be removed */
+    /**
+     * @return the property
+     * @deprecated use {@link #getMedias()}; read-only, will be removed
+     */
     @Deprecated(forRemoval = true)
     public ReadOnlyListProperty<LiftMedia> mediasProperty() {
         return new ReadOnlyListWrapper<>(this, "medias", getMedias()).getReadOnlyProperty();
     }
 
+    /**
+     * A new, detached pronunciation.
+     *
+     * @return the pronunciation
+     */
     public static LiftPronunciation create() {
         return new LiftPronunciation();
     }

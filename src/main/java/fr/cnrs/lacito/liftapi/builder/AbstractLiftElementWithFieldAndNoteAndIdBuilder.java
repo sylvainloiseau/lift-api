@@ -16,6 +16,13 @@ public abstract sealed class AbstractLiftElementWithFieldAndNoteAndIdBuilder<T e
     permits EntryBuilder, SenseBuilder
     {
 
+    /**
+     * For the subclasses: see {@link AbstractLiftElementBuilder#AbstractLiftElementBuilder}.
+     *
+     * @param element the component to build
+     * @param dictionary the dictionary the component is built for
+     * @param parent the component the built one is added to
+     */
     protected AbstractLiftElementWithFieldAndNoteAndIdBuilder(T element, LiftDictionary dictionary, U parent) {
         super(element, dictionary, parent);
     }

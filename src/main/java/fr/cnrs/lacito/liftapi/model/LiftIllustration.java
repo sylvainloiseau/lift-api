@@ -17,10 +17,20 @@ public final class LiftIllustration
 
     LiftSense parent;
 
+    /**
+     * An illustration of this file.
+     *
+     * @param href the file
+     */
     public LiftIllustration(String href) {
         this.href = href;
     }
 
+    /**
+     * The sense this illustration belongs to.
+     *
+     * @return the parent, or {@code null} when detached
+     */
     public LiftSense getParent() {
         return parent;
     }
@@ -45,7 +55,11 @@ public final class LiftIllustration
         return hrefProperty != null ? hrefProperty.get() : href;
     }
 
-    /** The {@code href}; {@code null} when there is none. */
+    /**
+     * The {@code href}; {@code null} when there is none.
+     *
+     * @return the property
+     */
     public ObjectProperty<String> hrefProperty() {
         if (hrefProperty == null) {
             hrefProperty = new TrackedProperty<>(this, ModelProperty.HREF, href);

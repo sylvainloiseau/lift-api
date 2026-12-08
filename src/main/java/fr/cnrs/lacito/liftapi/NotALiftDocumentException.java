@@ -8,6 +8,9 @@ package fr.cnrs.lacito.liftapi;
 /// that refers to it is told apart, in the message.
 public final class NotALiftDocumentException extends LiftDocumentLoadingException {
 
+    /// A document that is not LIFT.
+    ///
+    /// @param message what the root element is
     public NotALiftDocumentException(String message) {
         super(message);
     }

@@ -12,8 +12,14 @@ import javafx.beans.property.StringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableMap;
 
+/**
+ * An example of a sense ({@code <example>}), with its translations.
+ */
 public final class LiftExample extends AbstractNotable {
 
+    /**
+     * The translation type of a translation without one.
+     */
     public static final String DEFAULT_TRANSLATION_TYPE = "";
 
     // Plain field until a property is asked for (see AbstractExtensibleWithoutField).
@@ -22,7 +28,7 @@ public final class LiftExample extends AbstractNotable {
     private String source;
     private TrackedStringProperty sourceProperty;
 
-    /**
+    /*
      * The translations of this example, by type, in document order.
      *
      * This is the source of truth; {@link #translationTexts} mirrors it for the
@@ -40,18 +46,29 @@ public final class LiftExample extends AbstractNotable {
     private final ObservableMap<Feature, MultiText> translationsView =
         FXCollections.unmodifiableObservableMap(translationTexts);
 
+    /**
+     * The sense this example belongs to.
+     */
     protected LiftSense parent;
 
+    /**
+     * An example with this source.
+     *
+     * @param source the source
+     */
     protected LiftExample(String source) {
         this.source = source;
     }
 
+    /**
+     * An example without a source.
+     */
     public LiftExample() {}
 
     /**
      * Create a new, empty translation of the given type and add it to this example.
      *
-     * @param type
+     * @param type the translation type
      * @return return a new empty translation.
      * @throws DuplicateTypeException if the translation type already exists.
      */
@@ -151,7 +168,9 @@ public final class LiftExample extends AbstractNotable {
     }
 
     /**
-     * @param type
+     * The translation of a type.
+     *
+     * @param type the translation type
      * @return the translation of the given type.
      * @throws IllegalArgumentException if no translation of this type exists.
      */
@@ -165,11 +184,18 @@ public final class LiftExample extends AbstractNotable {
         }
     }
 
+    /**
+     * The text of this example, in object languages.
+     *
+     * @return the text
+     */
     public MultiText getExample() {
         return getMainMultiText();
     }
 
     /**
+     * The source of this example.
+     *
      * @return the source, empty when there is none (or it is empty)
      */
     public Optional<String> getSource() {
@@ -178,6 +204,8 @@ public final class LiftExample extends AbstractNotable {
     }
 
     /**
+     * Sets the source of this example; reported as a change.
+     *
      * @param value the source, or {@code null} for none
      */
     public void setSource(String value) {
@@ -190,11 +218,18 @@ public final class LiftExample extends AbstractNotable {
         }
     }
 
+    /**
+     * The sense this example belongs to.
+     *
+     * @return the parent, or {@code null} when detached
+     */
     public LiftSense getParent() {
         return parent;
     }
 
     /**
+     * The translations of this example, by type.
+     *
      * @return an unmodifiable view of the text of each translation, by type
      */
     public ObservableMap<Feature, MultiText> getTranslations() {
@@ -202,6 +237,8 @@ public final class LiftExample extends AbstractNotable {
     }
 
     /**
+     * The translations of this example, as components.
+     *
      * @return the translations of this example as components, in document order
      */
     public Collection<LiftTranslation> getTranslationComponents() {
@@ -209,6 +246,7 @@ public final class LiftExample extends AbstractNotable {
     }
 
     /**
+     * @return the property
      * @deprecated use {@link #getTranslations()}, which is observable; this returns a
      *             read-only property over it, and will be removed
      */
@@ -217,7 +255,11 @@ public final class LiftExample extends AbstractNotable {
         return new ReadOnlyMapWrapper<>(this, "translations", translationsView).getReadOnlyProperty();
     }
 
-    /** The source; {@code null} when there is none. */
+    /**
+     * The source; {@code null} when there is none.
+     *
+     * @return the property
+     */
     public StringProperty sourceProperty() {
         if (sourceProperty == null) {
             sourceProperty = new TrackedStringProperty(this, ModelProperty.SOURCE, source);
@@ -226,14 +268,31 @@ public final class LiftExample extends AbstractNotable {
         return sourceProperty;
     }
 
+    /**
+     * A new, detached example.
+     *
+     * @return the example
+     */
     public static LiftExample create() {
         return new LiftExample();
     }
 
+    /**
+     * A new, detached example with this source.
+     *
+     * @param source the source
+     * @return the example
+     */
     public static LiftExample create(String source) {
         return new LiftExample(source);
     }
 
+    /**
+     * The translation of this type, created and added if there is none.
+     *
+     * @param type the translation type
+     * @return the text of the translation
+     */
     public MultiText getOrCreateTranslation(Feature type) {
         LiftTranslation existing = translations.get(type);
         return existing != null

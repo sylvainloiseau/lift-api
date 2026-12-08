@@ -24,12 +24,22 @@ import java.util.function.Consumer;
  */
 public class VariantBuilder extends AbstractLiftElementWithFieldBuilder<LiftVariant, LiftEntry> {
 
+    /**
+     * A builder of a variant.
+     *
+     * @param dictionary the dictionary the variant is built for
+     * @param parent the entry the variant is added to
+     */
     protected VariantBuilder(LiftDictionary dictionary, LiftEntry parent) {
         super(new LiftVariant(), dictionary, parent);
     }
 
     /**
      * Add a form in the specified language.
+     *
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      */
     public VariantBuilder withForm(String language, String text) {
         if (language == null || text == null) {
@@ -41,6 +51,9 @@ public class VariantBuilder extends AbstractLiftElementWithFieldBuilder<LiftVari
 
     /**
      * Add a form.
+     *
+     * @param form the form
+     * @return this builder
      */
     public VariantBuilder withForm(Form form) {
         if (form == null) {
@@ -60,6 +73,7 @@ public class VariantBuilder extends AbstractLiftElementWithFieldBuilder<LiftVari
      * {@link RelationBuilder#withRefId(String)}).
      *
      * @param refId the LIFT id of the target
+     * @return this builder
      * @throws IllegalArgumentException if {@code refId} is null or blank
      */
     public VariantBuilder withRefId(String refId) {
@@ -76,6 +90,9 @@ public class VariantBuilder extends AbstractLiftElementWithFieldBuilder<LiftVari
 
     /**
      * Add a pronunciation via nested builder configuration.
+     *
+     * @param config sets up the builder of the new pronunciation
+     * @return this builder
      */
     public VariantBuilder addPronunciation(Consumer<PronunciationBuilder> config) {
         PronunciationBuilder pb = new PronunciationBuilder(dictionary, element);
@@ -87,6 +104,9 @@ public class VariantBuilder extends AbstractLiftElementWithFieldBuilder<LiftVari
 
     /**
      * Add a pronunciation directly.
+     *
+     * @param pronunciation the pronunciation
+     * @return this builder
      */
     public VariantBuilder addPronunciation(LiftPronunciation pronunciation) {
         if (pronunciation == null) {
@@ -98,6 +118,10 @@ public class VariantBuilder extends AbstractLiftElementWithFieldBuilder<LiftVari
 
     /**
      * Add a relation via nested builder configuration.
+     *
+     * @param config sets up the builder of the new relation
+     * @param type the type, an id of its range
+     * @return this builder
      */
     public VariantBuilder addRelation(Consumer<RelationBuilder> config, String type) {
         RelationBuilder rb = new RelationBuilder(dictionary, element, type);
@@ -109,6 +133,9 @@ public class VariantBuilder extends AbstractLiftElementWithFieldBuilder<LiftVari
 
     /**
      * Add a relation directly.
+     *
+     * @param relation the relation
+     * @return this builder
      */
     public VariantBuilder addRelation(LiftRelation relation) {
         if (relation == null) {

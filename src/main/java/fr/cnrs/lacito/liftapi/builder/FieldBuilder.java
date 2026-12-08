@@ -25,6 +25,9 @@ public class FieldBuilder extends AbstractLiftElementWithoutFieldBuilder<LiftFie
      *
      * @param name the name of the field; its specification is what it refers to in the
      *        header, a definition or nothing (nothing is declared)
+     *
+     * @param dictionary the dictionary the component is built for
+     * @param field the component the field is added to
      */
     protected FieldBuilder(LiftDictionary dictionary, HasField field, String name) {
         super(LiftField.create(specification(dictionary, name)), dictionary, field);
@@ -39,6 +42,10 @@ public class FieldBuilder extends AbstractLiftElementWithoutFieldBuilder<LiftFie
 
     /**
      * Add text in the specified language.
+     *
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      */
     public FieldBuilder addText(String language, String text) {
         if (language == null || text == null) {
@@ -50,6 +57,9 @@ public class FieldBuilder extends AbstractLiftElementWithoutFieldBuilder<LiftFie
 
     /**
      * Add text.
+     *
+     * @param text the text
+     * @return this builder
      */
     public FieldBuilder addText(Form text) {
         if (text == null) {

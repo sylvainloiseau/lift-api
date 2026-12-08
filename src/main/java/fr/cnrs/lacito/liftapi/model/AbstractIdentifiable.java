@@ -15,6 +15,10 @@ public abstract sealed class AbstractIdentifiable
     implements Identifiable
     permits LiftEntry, LiftSense {
 
+    /** For the subclasses. */
+    protected AbstractIdentifiable() {
+    }
+
     // Plain fields until a property is asked for (see AbstractExtensibleWithoutField).
     private String id;
     private TrackedProperty<String> idProperty;
@@ -82,6 +86,8 @@ public abstract sealed class AbstractIdentifiable
     /**
      * The LIFT id, read-only: it changes through {@link #setId(String)}, which keeps the
      * dictionary's indexes in step.
+     *
+     * @return the property
      */
     public ReadOnlyObjectProperty<String> idProperty() {
         if (idProperty == null) {
@@ -93,6 +99,8 @@ public abstract sealed class AbstractIdentifiable
 
     /**
      * The guid; {@code null} when there is none.
+     *
+     * @return the property
      */
     public ObjectProperty<String> guidProperty() {
         if (guidProperty == null) {

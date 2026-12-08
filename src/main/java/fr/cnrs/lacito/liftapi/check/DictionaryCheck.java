@@ -19,6 +19,9 @@ public final class DictionaryCheck {
     /// duplicates ([NaturalKeyCheck#find]), then the homograph-number issues
     /// ([HomographCheck#find]); a check whose options are `null` is left out.
     ///
+    /// @param dictionary the dictionary checked
+    /// @param options the checks to run, with their options
+    /// @return the findings, load diagnostics first
     /// @throws IllegalArgumentException as [NaturalKeyCheck#find] and [HomographCheck#find]:
     ///         in particular when the homograph check has no language and the dictionary
     ///         several object languages

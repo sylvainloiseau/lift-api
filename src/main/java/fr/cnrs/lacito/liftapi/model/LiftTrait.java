@@ -89,6 +89,9 @@ public final class LiftTrait extends AbstractLiftRoot implements HasAnnotation {
     final ObservableList<LiftAnnotation> annotations = FXCollections.observableArrayList();
     private ObservableList<LiftAnnotation> annotationsView;
 
+    /**
+     * The component that holds this trait.
+     */
     protected HasTrait parent;
 
     /**
@@ -144,31 +147,67 @@ public final class LiftTrait extends AbstractLiftRoot implements HasAnnotation {
         trackCollectionValue();
     }
 
+    /**
+     * A trait whose value is a string.
+     *
+     * @param def what the name of the trait refers to
+     * @param value the value
+     */
     public LiftTrait(TraitSpecification def, String value) {
         this(def);
         this.stringValueProperty.set(value);
     }
 
+    /**
+     * A trait whose value is a date and time.
+     *
+     * @param def what the name of the trait refers to
+     * @param value the value
+     */
     public LiftTrait(TraitSpecification def, ZonedDateTime value) {
         this(def);
         this.dateTimeProperty.set(value);
     }
 
+    /**
+     * A trait whose value is an integer.
+     *
+     * @param def what the name of the trait refers to
+     * @param i the value
+     */
     public LiftTrait(TraitSpecification def, Integer i) {
         this(def);
         this.integerProperty.set(i);
     }
 
+    /**
+     * A trait whose value is a feature of a range.
+     *
+     * @param def what the name of the trait refers to
+     * @param rangeElement the value
+     */
     public LiftTrait(TraitSpecification def, Feature rangeElement) {
         this(def);
         this.featureProperty.set(rangeElement);
     }
 
+    /**
+     * A trait whose value is a set of features of a range.
+     *
+     * @param def what the name of the trait refers to
+     * @param rangeElementSet the value
+     */
     public LiftTrait(TraitSpecification def, HashSet<Feature> rangeElementSet) {
         this(def);
         this.featureSetProperty.addAll(rangeElementSet);
     }
 
+    /**
+     * A trait whose value is a sequence of features of a range.
+     *
+     * @param def what the name of the trait refers to
+     * @param rangeElementList the value
+     */
     public LiftTrait(TraitSpecification def, List<Feature> rangeElementList) {
         this(def);
         this.featureListProperty.addAll(FXCollections.observableList(rangeElementList));
@@ -401,6 +440,8 @@ public final class LiftTrait extends AbstractLiftRoot implements HasAnnotation {
      *
      * This is the value reported in {@link fr.cnrs.lacito.liftapi.change.ValueChanged}
      * events ({@link ModelProperty#TRAIT_VALUE}).
+     *
+     * @return the value
      */
     public Object getTypedValue() {
         return switch (specification.getDataModel()) {
@@ -560,12 +601,18 @@ public final class LiftTrait extends AbstractLiftRoot implements HasAnnotation {
     /**
      * What the name of this trait refers to: a definition of the header, a range, or an
      * undeclared name. See {@link TraitSpecification}.
+     *
+     * @return the specification
      */
     public TraitSpecification getSpecification() {
         return specification;
     }
 
-    /** The name of this trait, as written in its {@code name} attribute. */
+    /**
+     * The name of this trait, as written in its {@code name} attribute.
+     *
+     * @return the name
+     */
     public String getName() {
         return specification.getName();
     }
@@ -584,6 +631,11 @@ public final class LiftTrait extends AbstractLiftRoot implements HasAnnotation {
         this.parent = parent;
     }
 
+    /**
+     * The component that holds this trait.
+     *
+     * @return the parent, or {@code null} when detached
+     */
     public HasTrait getParent() {
         return parent;
     }

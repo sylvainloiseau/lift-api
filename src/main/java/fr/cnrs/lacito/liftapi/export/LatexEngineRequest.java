@@ -23,12 +23,21 @@ public final class LatexEngineRequest {
         this.path = path;
     }
 
-    /** XeLaTeX when it is found, else LuaLaTeX. */
+    /**
+     * XeLaTeX when it is found, else LuaLaTeX.
+     *
+     * @return the request
+     */
     public static LatexEngineRequest auto() {
         return AUTO;
     }
 
-    /** That kind only. */
+    /**
+     * That kind only.
+     *
+     * @param kind the kind asked for
+     * @return the request
+     */
     public static LatexEngineRequest of(LatexEngineKind kind) {
         return new LatexEngineRequest(Objects.requireNonNull(kind), null);
     }
@@ -36,6 +45,10 @@ public final class LatexEngineRequest {
     /**
      * That program. Its kind is {@code kind}, or guessed from its name when {@code kind} is
      * null.
+     *
+     * @param program the program
+     * @param kind its kind, or null to guess it from the name
+     * @return the request
      */
     public static LatexEngineRequest at(Path program, LatexEngineKind kind) {
         return new LatexEngineRequest(kind, Objects.requireNonNull(program));
@@ -44,6 +57,9 @@ public final class LatexEngineRequest {
     /**
      * {@code auto}, {@code xelatex}, {@code lualatex} (in any case), or else the path of a
      * program.
+     *
+     * @param value the value of a setting or of a command-line option
+     * @return the request
      */
     public static LatexEngineRequest parse(String value) {
         if (value == null || value.isBlank() || value.trim().equalsIgnoreCase("auto")) return AUTO;
@@ -51,21 +67,38 @@ public final class LatexEngineRequest {
             .orElseGet(() -> at(Path.of(value.trim()), null));
     }
 
+    /**
+     * Whether this is {@code auto}: XeLaTeX when it is found, else LuaLaTeX.
+     *
+     * @return whether no kind and no program are given
+     */
     public boolean isAuto() {
         return kind == null && path == null;
     }
 
-    /** The kind asked for, or given with a path. */
+    /**
+     * The kind asked for, or given with a path.
+     *
+     * @return the kind, if any
+     */
     public Optional<LatexEngineKind> kind() {
         return Optional.ofNullable(kind);
     }
 
-    /** The program, when one was given. */
+    /**
+     * The program, when one was given.
+     *
+     * @return the program, if any
+     */
     public Optional<Path> path() {
         return Optional.ofNullable(path);
     }
 
-    /** {@code auto}, {@code xelatex} or {@code lualatex}; empty for a path, which is not saved. */
+    /**
+     * {@code auto}, {@code xelatex} or {@code lualatex}; empty for a path, which is not saved.
+     *
+     * @return the value to save in settings, if any
+     */
     public Optional<String> settingsValue() {
         if (path != null) return Optional.empty();
         return Optional.of(kind == null ? "auto" : kind.command());

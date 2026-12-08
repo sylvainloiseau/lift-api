@@ -7,7 +7,17 @@ package fr.cnrs.lacito.liftapi.model;
 public sealed interface HasExternalDocument
     permits LiftMedia, LiftIllustration
 {
+    /**
+     * The {@code href} of the external file.
+     *
+     * @return the {@code href}
+     */
     public String getHref();
 
+    /**
+     * The label of the external file.
+     *
+     * @return the label
+     */
     public MultiText getLabel();
 }

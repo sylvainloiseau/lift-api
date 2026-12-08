@@ -35,7 +35,10 @@ public final class FieldDefinitionBuilder
 {
 
     /**
+     * A builder of a field or trait definition of the header.
+     *
      * @param name the name of the definition, unique in the header
+     * @param dictionary the dictionary the component is built for
      * @throws IllegalArgumentException if {@code name} is null
      */
     protected FieldDefinitionBuilder(LiftDictionary dictionary, String name) {
@@ -51,6 +54,9 @@ public final class FieldDefinitionBuilder
 
     /**
      * Whether the definition is for fields or for traits.
+     *
+     * @param kind whether the definition is for fields, traits, or not known
+     * @return this builder
      */
     public FieldDefinitionBuilder withKind(LiftFieldAndTraitDefinitionKind kind) {
         element.setKind(kind);
@@ -60,6 +66,9 @@ public final class FieldDefinitionBuilder
     /**
      * The components the definition applies to, as the space-separated list of the
      * {@code class} attribute.
+     *
+     * @param targets the components the definition applies to
+     * @return this builder
      */
     public FieldDefinitionBuilder withTargets(String targets) {
         element.setTargets(targets);
@@ -68,6 +77,9 @@ public final class FieldDefinitionBuilder
 
     /**
      * The components the definition applies to.
+     *
+     * @param targets the components the definition applies to
+     * @return this builder
      */
     public FieldDefinitionBuilder withTargets(Set<LiftFieldAndTraitDefinitionTarget> targets) {
         element.setTargets(targets);
@@ -77,6 +89,9 @@ public final class FieldDefinitionBuilder
     /**
      * The data model, as the {@code type} attribute writes it ({@code "option"},
      * {@code "multitext"}...). An unknown value leaves the data model undeclared.
+     *
+     * @param type the type, an id of its range
+     * @return this builder
      */
     public FieldDefinitionBuilder withDataModel(String type) {
         element.setDataModel(Optional.ofNullable(type));
@@ -86,6 +101,9 @@ public final class FieldDefinitionBuilder
     /**
      * The feature set the values of an option definition are taken from (its
      * {@code option-range}).
+     *
+     * @param range the range the values come from
+     * @return this builder
      */
     public FieldDefinitionBuilder withOptionRange(FeatureSet range) {
         element.setResolvedRange(Optional.ofNullable(range));
@@ -95,6 +113,9 @@ public final class FieldDefinitionBuilder
     /**
      * The writing systems of the values, as the {@code writing-system} attribute lists
      * them.
+     *
+     * @param writingSystem the writing systems
+     * @return this builder
      */
     public FieldDefinitionBuilder withWritingSystem(String writingSystem) {
         element.setWritingSystem(Optional.ofNullable(writingSystem));
@@ -103,6 +124,10 @@ public final class FieldDefinitionBuilder
 
     /**
      * Add a label in the specified language.
+     *
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      */
     public FieldDefinitionBuilder withLabel(String language, String text) {
         return withLabel(new Form(requireText(language, text), text));
@@ -110,6 +135,9 @@ public final class FieldDefinitionBuilder
 
     /**
      * Add a label.
+     *
+     * @param label the label
+     * @return this builder
      */
     public FieldDefinitionBuilder withLabel(Form label) {
         if (label == null) {
@@ -121,6 +149,10 @@ public final class FieldDefinitionBuilder
 
     /**
      * Add a description in the specified language.
+     *
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      */
     public FieldDefinitionBuilder withDescription(String language, String text) {
         return withDescription(new Form(requireText(language, text), text));
@@ -128,6 +160,9 @@ public final class FieldDefinitionBuilder
 
     /**
      * Add a description.
+     *
+     * @param description the description
+     * @return this builder
      */
     public FieldDefinitionBuilder withDescription(Form description) {
         if (description == null) {

@@ -17,6 +17,9 @@ import java.util.Optional;
  */
 public record UndeclaredName(String name) implements TraitSpecification, FieldSpecification {
 
+    /**
+     * Checks that the name is not {@code null}.
+     */
     public UndeclaredName {
         Objects.requireNonNull(name, "name");
     }

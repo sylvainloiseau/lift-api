@@ -19,6 +19,9 @@ public enum TextNormalization {
 
     /// The text as compared; empty for a text with nothing but white space, whatever the
     /// normalization (such a text is not a key).
+    ///
+    /// @param text the text to normalize
+    /// @return the normalized text
     public String apply(String text) {
         if (text == null || text.isBlank()) {
             return "";

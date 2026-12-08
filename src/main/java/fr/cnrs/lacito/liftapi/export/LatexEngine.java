@@ -29,7 +29,12 @@ import java.util.concurrent.TimeUnit;
  */
 public record LatexEngine(LatexEngineKind kind, Path path, String version) {
 
-    /** The engine to use for a request, or empty when none is found. For {@code auto}, XeLaTeX first. */
+    /**
+     * The engine to use for a request, or empty when none is found. For {@code auto}, XeLaTeX first.
+     *
+     * @param request which engine is asked for
+     * @return the engine, if one is found
+     */
     public static Optional<LatexEngine> find(LatexEngineRequest request) {
         return find(request, searchDirectories());
     }
@@ -37,17 +42,32 @@ public record LatexEngine(LatexEngineKind kind, Path path, String version) {
     /**
      * The engine to use for a request. When the requested one is not found, the message
      * says what was found instead: the user asked for it, so there is no silent switch.
+     *
+     * @param request which engine is asked for
+     * @return the engine
+     * @throws LatexExportException if the requested engine is not found
      */
     public static LatexEngine require(LatexEngineRequest request) throws LatexExportException {
         return require(request, searchDirectories());
     }
 
-    /** Every engine found, XeLaTeX first, each kind once (the first found on the search path). */
+    /**
+     * Every engine found, XeLaTeX first, each kind once (the first found on the search path).
+     *
+     * @return the engines found
+     */
     public static List<LatexEngine> findAll() {
         return findAll(searchDirectories());
     }
 
-    /** The program at {@code path}, of {@code kind}, or of the kind its name tells when {@code kind} is null. */
+    /**
+     * The program at {@code path}, of {@code kind}, or of the kind its name tells when {@code kind} is null.
+     *
+     * @param path the program
+     * @param kind its kind, or null to tell it from the name
+     * @return the engine
+     * @throws LatexExportException if there is no executable at {@code path}, or its kind cannot be told
+     */
     public static LatexEngine at(Path path, LatexEngineKind kind) throws LatexExportException {
         if (!Files.isRegularFile(path) || !Files.isExecutable(path)) {
             throw new LatexExportException("No LaTeX program at " + path + ".");
@@ -58,7 +78,11 @@ public record LatexEngine(LatexEngineKind kind, Path path, String version) {
         return new LatexEngine(k, path, versionOf(path));
     }
 
-    /** "XeLaTeX (XeTeX 3.141592653-2.6-0.999996 (TeX Live 2026)), /Library/TeX/texbin/xelatex". */
+    /**
+     * "XeLaTeX (XeTeX 3.141592653-2.6-0.999996 (TeX Live 2026)), /Library/TeX/texbin/xelatex".
+     *
+     * @return the name, version and path of the engine
+     */
     public String describe() {
         return kind.displayName() + (version.isEmpty() ? "" : " (" + version + ")") + ", " + path;
     }

@@ -45,6 +45,9 @@ public record LoadDiagnostic(
     int occurrences
 ) implements Finding {
 
+    /// Checks the components; a {@code null} severity takes the kind's.
+    ///
+    /// @throws IllegalArgumentException if the kind or the message is missing, or the occurrences are less than 1
     public LoadDiagnostic {
         if (kind == null || message == null) {
             throw new IllegalArgumentException("A diagnostic needs a kind and a message");
@@ -58,6 +61,8 @@ public record LoadDiagnostic(
     }
 
     /// The file, if the parser said which.
+    ///
+    /// @return the file
     public Optional<Path> getFile() {
         return Optional.ofNullable(file);
     }
@@ -116,6 +121,8 @@ public record LoadDiagnostic(
         }
 
         /// How serious a diagnostic of this kind is.
+        ///
+        /// @return the severity
         public Severity severity() {
             return severity;
         }
@@ -123,6 +130,8 @@ public record LoadDiagnostic(
         /// Whether saving the dictionary leaves out what a diagnostic of this kind is
         /// about: the file saved is not the file read. A strict load
         /// ([LoadOptions#strict()]) fails on the first one.
+        ///
+        /// @return whether it loses data
         public boolean losesDataOnSave() {
             return losesDataOnSave;
         }

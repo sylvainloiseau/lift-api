@@ -31,12 +31,22 @@ import java.util.function.Consumer;
  */
 public final class SenseBuilder extends AbstractLiftElementWithFieldAndNoteAndIdBuilder<LiftSense, HasSense> {
 
+    /**
+     * A builder of a sense.
+     *
+     * @param dictionary the dictionary the sense is built for
+     * @param parent the entry or sense the sense is added to
+     */
     protected SenseBuilder(LiftDictionary dictionary, HasSense parent) {
         super(LiftSense.create(), dictionary, parent);
     }
 
     /**
      * Add a gloss in the specified language.
+     *
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      */
     public SenseBuilder withGloss(String language, String text) {
         if (language == null || text == null) {
@@ -48,6 +58,9 @@ public final class SenseBuilder extends AbstractLiftElementWithFieldAndNoteAndId
 
     /**
      * Add a gloss.
+     *
+     * @param gloss the gloss
+     * @return this builder
      */
     public SenseBuilder withGloss(Form gloss) {
         if (gloss == null) {
@@ -59,6 +72,10 @@ public final class SenseBuilder extends AbstractLiftElementWithFieldAndNoteAndId
 
     /**
      * Add a definition in the specified language.
+     *
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      */
     public SenseBuilder withDefinition(String language, String text) {
         if (language == null || text == null) {
@@ -70,6 +87,9 @@ public final class SenseBuilder extends AbstractLiftElementWithFieldAndNoteAndId
 
     /**
      * Add a definition.
+     *
+     * @param definition the definition
+     * @return this builder
      */
     public SenseBuilder withDefinition(Form definition) {
         if (definition == null) {
@@ -81,6 +101,9 @@ public final class SenseBuilder extends AbstractLiftElementWithFieldAndNoteAndId
 
     /**
      * Set the part of speech.
+     *
+     * @param pos the part of speech, an id of the grammatical-info range
+     * @return this builder
      */
     public SenseBuilder withPartOfSpeech(String pos) {
         new GrammaticalInfoBuilder(dictionary, element, pos).build();
@@ -90,6 +113,10 @@ public final class SenseBuilder extends AbstractLiftElementWithFieldAndNoteAndId
     /**
      * Set the part of speech, and configure the grammatical information further - to
      * add the traits a {@code <grammatical-info>} may carry, for instance.
+     *
+     * @param pos the part of speech, an id of the grammatical-info range
+     * @param config sets up the builder of the new component
+     * @return this builder
      */
     public SenseBuilder withPartOfSpeech(
         String pos,
@@ -107,6 +134,9 @@ public final class SenseBuilder extends AbstractLiftElementWithFieldAndNoteAndId
 
     /**
      * Set the order of this sense.
+     *
+     * @param order the {@code order} attribute, or {@code null} for none
+     * @return this builder
      */
     public SenseBuilder withOrder(Integer order) {
         if (order != null) {
@@ -117,6 +147,9 @@ public final class SenseBuilder extends AbstractLiftElementWithFieldAndNoteAndId
 
     /**
      * Add an example via nested builder configuration.
+     *
+     * @param config sets up the builder of the new example
+     * @return this builder
      */
     public SenseBuilder addExample(Consumer<ExampleBuilder> config) {
         ExampleBuilder eb = new ExampleBuilder(dictionary, element);
@@ -127,6 +160,10 @@ public final class SenseBuilder extends AbstractLiftElementWithFieldAndNoteAndId
 
     /**
      * Add a relation via nested builder configuration.
+     *
+     * @param config sets up the builder of the new relation
+     * @param type the type, an id of its range
+     * @return this builder
      */
     public SenseBuilder addRelation(Consumer<RelationBuilder> config, String type) {
         RelationBuilder rb = new RelationBuilder(dictionary, element, type);
@@ -137,6 +174,9 @@ public final class SenseBuilder extends AbstractLiftElementWithFieldAndNoteAndId
 
     /**
      * Add a relation directly.
+     *
+     * @param relation the relation
+     * @return this builder
      */
     public SenseBuilder addRelation(LiftRelation relation) {
         if (relation == null) {
@@ -148,6 +188,9 @@ public final class SenseBuilder extends AbstractLiftElementWithFieldAndNoteAndId
 
     /**
      * Add a sub-sense via nested builder configuration.
+     *
+     * @param config sets up the builder of the new sense
+     * @return this builder
      */
     public SenseBuilder addSubSense(Consumer<SenseBuilder> config) {
         SenseBuilder sb = new SenseBuilder(dictionary, element);

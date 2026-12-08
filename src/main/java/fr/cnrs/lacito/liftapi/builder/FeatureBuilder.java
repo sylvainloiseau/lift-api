@@ -25,6 +25,13 @@ public class FeatureBuilder
     extends AbstractLiftElementBuilder<Feature, LiftHeader>
 {
 
+    /**
+     * A builder of a feature of a feature set.
+     *
+     * @param dictionary the dictionary the feature is built for
+     * @param parent the feature set the feature joins
+     * @param id the id of the feature
+     */
     public FeatureBuilder(
         LiftDictionary dictionary,
         FeatureSet parent,
@@ -34,21 +41,48 @@ public class FeatureBuilder
     }
 
 
+    /**
+     * A label of the feature, in a meta language.
+     *
+     * @param lang the language of the text
+     * @param text the text
+     * @return this builder
+     */
     public FeatureBuilder withLabel(String lang, String text) {
         element.getLabel().add(new Form(lang, text));
         return this;
     }
 
+    /**
+     * An abbreviation of the feature, in a meta language.
+     *
+     * @param lang the language of the text
+     * @param text the text
+     * @return this builder
+     */
     public FeatureBuilder withAbbreviation(String lang, String text) {
         element.getAbbrev().add(new Form(lang, text));
         return this;
     }
 
+    /**
+     * A description of the feature, in a meta language.
+     *
+     * @param lang the language of the text
+     * @param text the text
+     * @return this builder
+     */
     public FeatureBuilder withDescription(String lang, String text) {
         element.getDescription().add(new Form(lang, text));
         return this;
     }
 
+    /**
+     * The guid of the feature.
+     *
+     * @param guid the guid
+     * @return this builder
+     */
     public FeatureBuilder withGuid(String guid) {
         element.setGuid(guid);
         return this;
@@ -57,6 +91,9 @@ public class FeatureBuilder
     /**
      * The date the feature was created (the {@code dateCreated} attribute, a LIFT date or
      * date-time, stored as given).
+     *
+     * @param date the date
+     * @return this builder
      */
     public FeatureBuilder dateCreated(String date) {
         element.setDateCreated(date);
@@ -66,6 +103,9 @@ public class FeatureBuilder
     /**
      * The date the feature was last modified (the {@code dateModified} attribute, a LIFT
      * date or date-time, stored as given).
+     *
+     * @param date the date
+     * @return this builder
      */
     public FeatureBuilder dateModified(String date) {
         element.setDateModified(date);
@@ -75,6 +115,9 @@ public class FeatureBuilder
     /**
      * The feature above this one in its set's hierarchy (the {@code parent} attribute of
      * a {@code <range-element>}).
+     *
+     * @param superordinate the parent feature in the hierarchy of the range
+     * @return this builder
      */
     public FeatureBuilder withSuperordinate(Feature superordinate) {
         element.setSuperordinateFeature(superordinate);

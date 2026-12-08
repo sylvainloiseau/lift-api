@@ -16,6 +16,7 @@ public record HomographFormMissing(String language, List<LiftEntry> entries) imp
     /// The most entries [#message()] names.
     static final int NAMED = 10;
 
+    /// Checks the components and copies the list of entries, which must not be empty.
     public HomographFormMissing {
         Objects.requireNonNull(language, "language");
         entries = List.copyOf(entries);

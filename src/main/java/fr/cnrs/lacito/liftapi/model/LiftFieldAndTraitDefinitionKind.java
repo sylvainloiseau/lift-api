@@ -15,10 +15,25 @@ package fr.cnrs.lacito.liftapi.model;
  * </ul>
  */
 public enum LiftFieldAndTraitDefinitionKind {
+    /**
+     * A definition for fields.
+     */
     FIELD,
+    /**
+     * A definition for traits.
+     */
     TRAIT,
+    /**
+     * Not known: no data model is declared.
+     */
     UNKNOWN;
 
+    /**
+     * The kind a data model gives.
+     *
+     * @param type the data model; may be {@code null}
+     * @return the kind; {@code UNKNOWN} for {@code null}
+     */
     public static LiftFieldAndTraitDefinitionKind fromType(LiftFieldAndTraitDefinitionDataModel type) {
         if (type == null) return UNKNOWN;
         return type.isApplicableToAField() ? FIELD : TRAIT;

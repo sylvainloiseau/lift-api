@@ -13,12 +13,18 @@ import javafx.beans.property.ReadOnlyObjectProperty;
  */
 public sealed interface HasGrammaticalInfo extends LiftObject permits LiftSense, LiftReversal {
 
-    /** The grammatical information, if there is one. */
+    /**
+     * The grammatical information, if there is one.
+     *
+     * @return the grammatical information, if any
+     */
     Optional<GrammaticalInfo> getGrammaticalInfo();
 
     /**
      * The grammatical info, read-only: it changes through
      * {@link #setGrammaticalInfo(GrammaticalInfo)} and {@link #deleteGrammaticalInfo()}.
+     *
+     * @return the property
      */
     ReadOnlyObjectProperty<GrammaticalInfo> grammaticalInfoProperty();
 

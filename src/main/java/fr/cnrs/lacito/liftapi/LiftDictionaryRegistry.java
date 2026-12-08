@@ -99,7 +99,12 @@ public class LiftDictionaryRegistry {
         return registers.referencesTo(targetId);
     }
 
-    /** Whether any component refers to the given LIFT id. */
+    /**
+     * Whether any component refers to the given LIFT id.
+     *
+     * @param targetId the LIFT id of a component
+     * @return whether a relation or a variant refers to it
+     */
     public boolean isReferenced(String targetId) {
         return registers.isReferenced(targetId);
     }
@@ -110,6 +115,10 @@ public class LiftDictionaryRegistry {
 
     /**
      * The ID on a {@link HasRefId} component may point towards an entry or a sense.
+     *
+     * @param liftId a LIFT id
+     * @return the entry or the sense of that id, or {@code null} if none
+     * @throws IllegalStateException if an entry and a sense have this id
      */
     public AbstractIdentifiable getEntryOrSenseByLiftId(String liftId) {
         boolean inEntries = registers.entriesByLiftId.containsKey(liftId);
@@ -132,6 +141,11 @@ public class LiftDictionaryRegistry {
 
     private ObservableList<LiftEntry> entriesReadOnly;
 
+    /**
+     * The entries, in document order, as a read-only observable list.
+     *
+     * @return the entries
+     */
     public ObservableList<LiftEntry> getEntries() {
         // In the particular case of entries, we do not use a list listening to the
         // xById map: the entries are held in a list of their own in order to keep the
@@ -145,6 +159,11 @@ public class LiftDictionaryRegistry {
 
     private ObservableMap<UUID, LiftEntry> entriesByIdReadOnly;
 
+    /**
+     * The entries by internal UUID, as a read-only observable map.
+     *
+     * @return the entries by UUID
+     */
     public Map<UUID, LiftEntry> getEntriesById() {
         if (entriesByIdReadOnly == null) {
             entriesByIdReadOnly =
@@ -153,6 +172,11 @@ public class LiftDictionaryRegistry {
         return entriesByIdReadOnly;
     }
 
+    /**
+     * The number of entries.
+     *
+     * @return the number of entries
+     */
     public int nEntries() {
         return registers.entriesById.size();
     }
@@ -166,6 +190,11 @@ public class LiftDictionaryRegistry {
       ReadOnlyListWrapper<? extends AbstractLiftRoot>
     > observableList = new HashMap<>();
 
+    /**
+     * The senses and subsenses, as a read-only observable list.
+     *
+     * @return the senses
+     */
     @SuppressWarnings("unchecked")
     public ObservableList<LiftSense> getSenses() {
         if (!observableList.containsKey(LiftSense.class)) {
@@ -174,6 +203,11 @@ public class LiftDictionaryRegistry {
         return (ObservableList<LiftSense>) observableList.get(LiftSense.class).getReadOnlyProperty();
     }
 
+    /**
+     * The examples, as a read-only observable list.
+     *
+     * @return the examples
+     */
     @SuppressWarnings("unchecked")
     public ObservableList<LiftExample> getExamples() {
         if (!observableList.containsKey(LiftExample.class)) {
@@ -182,6 +216,11 @@ public class LiftDictionaryRegistry {
         return (ObservableList<LiftExample>) observableList.get(LiftExample.class).getReadOnlyProperty();
     }
 
+    /**
+     * The variants, as a read-only observable list.
+     *
+     * @return the variants
+     */
     @SuppressWarnings("unchecked")
     public ObservableList<LiftVariant> getVariants() {
         if (!observableList.containsKey(LiftVariant.class)) {
@@ -190,6 +229,11 @@ public class LiftDictionaryRegistry {
         return (ObservableList<LiftVariant>) observableList.get(LiftVariant.class).getReadOnlyProperty();
     }
 
+    /**
+     * The traits of the components (not those of the header), as a read-only observable list.
+     *
+     * @return the traits
+     */
     @SuppressWarnings("unchecked")
     public ObservableList<LiftTrait> getTraits() {
         if (!observableList.containsKey(LiftTrait.class)) {
@@ -198,6 +242,11 @@ public class LiftDictionaryRegistry {
         return (ObservableList<LiftTrait>) observableList.get(LiftTrait.class).getReadOnlyProperty();
     }
 
+    /**
+     * The reversals, as a read-only observable list.
+     *
+     * @return the reversals
+     */
     @SuppressWarnings("unchecked")
     public ObservableList<LiftReversal> getReversals() {
         if (!observableList.containsKey(LiftReversal.class)) {
@@ -206,6 +255,11 @@ public class LiftDictionaryRegistry {
         return (ObservableList<LiftReversal>) observableList.get(LiftReversal.class).getReadOnlyProperty();
     }
 
+    /**
+     * The relations, as a read-only observable list.
+     *
+     * @return the relations
+     */
     @SuppressWarnings("unchecked")
     public ObservableList<LiftRelation> getRelations() {
         if (!observableList.containsKey(LiftRelation.class)) {
@@ -214,6 +268,11 @@ public class LiftDictionaryRegistry {
         return (ObservableList<LiftRelation>) observableList.get(LiftRelation.class).getReadOnlyProperty();
     }
 
+    /**
+     * The pronunciations, as a read-only observable list.
+     *
+     * @return the pronunciations
+     */
     @SuppressWarnings("unchecked")
     public ObservableList<LiftPronunciation> getPronunciations() {
         if (!observableList.containsKey(LiftPronunciation.class)) {
@@ -222,6 +281,11 @@ public class LiftDictionaryRegistry {
         return (ObservableList<LiftPronunciation>) observableList.get(LiftPronunciation.class).getReadOnlyProperty();
     }
 
+    /**
+     * The notes, as a read-only observable list.
+     *
+     * @return the notes
+     */
     @SuppressWarnings("unchecked")
     public ObservableList<LiftNote> getNotes() {
         if (!observableList.containsKey(LiftNote.class)) {
@@ -230,6 +294,11 @@ public class LiftDictionaryRegistry {
         return (ObservableList<LiftNote>) observableList.get(LiftNote.class).getReadOnlyProperty();
     }
 
+    /**
+     * The translations, as a read-only observable list.
+     *
+     * @return the translations
+     */
     @SuppressWarnings("unchecked")
     public ObservableList<LiftTranslation> getTranslations() {
         if (!observableList.containsKey(LiftTranslation.class)) {
@@ -238,6 +307,11 @@ public class LiftDictionaryRegistry {
         return (ObservableList<LiftTranslation>) observableList.get(LiftTranslation.class).getReadOnlyProperty();
     }
 
+    /**
+     * The media, as a read-only observable list.
+     *
+     * @return the media
+     */
     @SuppressWarnings("unchecked")
     public ObservableList<LiftMedia> getMedias() {
         if (!observableList.containsKey(LiftMedia.class)) {
@@ -246,6 +320,11 @@ public class LiftDictionaryRegistry {
         return (ObservableList<LiftMedia>) observableList.get(LiftMedia.class).getReadOnlyProperty();
     }
 
+    /**
+     * The illustrations, as a read-only observable list.
+     *
+     * @return the illustrations
+     */
     @SuppressWarnings("unchecked")
     public ObservableList<LiftIllustration> getIllustrations() {
         if (!observableList.containsKey(LiftIllustration.class)) {
@@ -254,6 +333,11 @@ public class LiftDictionaryRegistry {
         return (ObservableList<LiftIllustration>) observableList.get(LiftIllustration.class).getReadOnlyProperty();
     }
 
+    /**
+     * The fields of the components, as a read-only observable list.
+     *
+     * @return the fields
+     */
     @SuppressWarnings("unchecked")
     public ObservableList<LiftField> getFields() {
         if (!observableList.containsKey(LiftField.class)) {
@@ -262,6 +346,11 @@ public class LiftDictionaryRegistry {
         return (ObservableList<LiftField>) observableList.get(LiftField.class).getReadOnlyProperty();
     }
 
+    /**
+     * The etymologies, as a read-only observable list.
+     *
+     * @return the etymologies
+     */
     @SuppressWarnings("unchecked")
     public ObservableList<LiftEtymology> getEtymologies() {
         if (!observableList.containsKey(LiftEtymology.class)) {
@@ -270,6 +359,11 @@ public class LiftDictionaryRegistry {
         return (ObservableList<LiftEtymology>) observableList.get(LiftEtymology.class).getReadOnlyProperty();
     }
 
+    /**
+     * The grammatical infos, as a read-only observable list.
+     *
+     * @return the grammatical infos
+     */
     @SuppressWarnings("unchecked")
     public ObservableList<GrammaticalInfo> getGrammaticalInfos() {
         if (!observableList.containsKey(GrammaticalInfo.class)) {
@@ -278,6 +372,11 @@ public class LiftDictionaryRegistry {
         return (ObservableList<GrammaticalInfo>) observableList.get(GrammaticalInfo.class).getReadOnlyProperty();
     }
 
+    /**
+     * The annotations of the components, as a read-only observable list.
+     *
+     * @return the annotations
+     */
     @SuppressWarnings("unchecked")
     public ObservableList<LiftAnnotation> getAnnotations() {
         if (!observableList.containsKey(LiftAnnotation.class)) {
@@ -315,6 +414,11 @@ public class LiftDictionaryRegistry {
     private ObservableList<MultiText> objectText = null;
     private ObservableList<MultiText> objectTextReadOnly = null;
 
+    /**
+     * The object-language texts (forms of entries, examples...), as a read-only observable list.
+     *
+     * @return the object-language texts
+     */
     public ObservableList<MultiText> getObjectText() {
         if (objectText == null) {
             objectText = FXCollections.observableList(
@@ -339,6 +443,11 @@ public class LiftDictionaryRegistry {
     private ObservableList<MultiText> metaText = null;
     private ObservableList<MultiText> metaTextReadOnly = null;
 
+    /**
+     * The meta-language texts (glosses, definitions, notes...), as a read-only observable list.
+     *
+     * @return the meta-language texts
+     */
     public ObservableList<MultiText> getMetaText() {
         if (metaText == null) {
             metaText = FXCollections.observableList(

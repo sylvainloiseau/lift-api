@@ -32,8 +32,9 @@ public class LiftDictionaryCounterManager {
      * Create a observable map of the number of occurrences of each features of a feature set,
      * whatever the traits it is used on.
      * 
-     * @param featureSetName
-     * @return
+     * @param featureSetName the id of the feature set
+     * @return the number of uses of each feature, by its id
+     * @throws IllegalArgumentException if the header has no feature set of this id
      */
     public Map<String, Long> getFeatureSetCounter(String featureSetName) {
         if (featureSetCounter.containsKey(featureSetName)) {
@@ -100,6 +101,11 @@ public class LiftDictionaryCounterManager {
     private final LiftDictionaryRegistry liftDictionaryRegistry;
     private LiftDictionary dictionary;
 
+    /**
+     * The counters of a dictionary, computed from its registry and kept up to date.
+     *
+     * @param dictionary the dictionary counted
+     */
     public LiftDictionaryCounterManager(
         LiftDictionary dictionary
     ) {

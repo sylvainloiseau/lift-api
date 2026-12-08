@@ -20,7 +20,11 @@ import fr.cnrs.lacito.liftapi.model.LiftSense;
 public final class IllustrationBuilder extends AbstractLiftElementBuilder<LiftIllustration, LiftSense> {
 
     /**
+     * A builder of an illustration of a sense.
+     *
      * @param href the file referred to, required by the LIFT schema
+     * @param dictionary the dictionary the component is built for
+     * @param parent the component the new one is added to
      * @throws IllegalArgumentException if {@code href} is null
      */
     protected IllustrationBuilder(LiftDictionary dictionary, LiftSense parent, String href) {
@@ -29,6 +33,10 @@ public final class IllustrationBuilder extends AbstractLiftElementBuilder<LiftIl
 
     /**
      * Add a label in the specified language.
+     *
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      */
     public IllustrationBuilder withLabel(String language, String text) {
         if (language == null || text == null) {
@@ -40,6 +48,9 @@ public final class IllustrationBuilder extends AbstractLiftElementBuilder<LiftIl
 
     /**
      * Add a label.
+     *
+     * @param label the label
+     * @return this builder
      */
     public IllustrationBuilder withLabel(Form label) {
         if (label == null) {

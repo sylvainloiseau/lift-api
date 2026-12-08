@@ -16,6 +16,13 @@ import fr.cnrs.lacito.liftapi.model.LiftObject;
  */
 public abstract class AbstractLiftElementWithFieldBuilder<T extends AbstractLiftRoot, U extends LiftObject> extends AbstractLiftElementWithoutFieldBuilder<T, U> {
     
+    /**
+     * For the subclasses: see {@link AbstractLiftElementBuilder#AbstractLiftElementBuilder}.
+     *
+     * @param element the component to build
+     * @param dictionary the dictionary the component is built for
+     * @param parent the component the built one is added to
+     */
     protected AbstractLiftElementWithFieldBuilder(T element, LiftDictionary dictionary, U parent) {
         super(element, dictionary, parent);
     }
@@ -23,6 +30,10 @@ public abstract class AbstractLiftElementWithFieldBuilder<T extends AbstractLift
     /**
      * Add a field with name, language, and text.
      *
+     * @param name the name
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      * @throws IllegalArgumentException if the element built cannot received field.
      */
     public AbstractLiftElementWithFieldBuilder<T, U> addField(
@@ -46,6 +57,9 @@ public abstract class AbstractLiftElementWithFieldBuilder<T extends AbstractLift
     /**
      * Add a field via nested builder configuration.
      *
+     * @param name the name
+     * @param config sets up the builder of the new component
+     * @return this builder
      * @throws IllegalArgumentException if the element built cannot received field.
      */
     public AbstractLiftElementWithFieldBuilder<T, U> addField(

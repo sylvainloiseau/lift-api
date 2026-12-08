@@ -34,22 +34,38 @@ public class LiftDictionaryLanguagesManager {
     /**
      * The languages, as a read-only property; change them with {@link #addLanguage} and
      * {@link #removeLanguage}.
+     *
+     * @return the property of the languages
      */
     public ReadOnlySetProperty<String> languagesProperty() {
         return languages.getReadOnlyProperty();
     }
 
     /**
+     * The languages.
+     *
      * @return the languages, as a read-only observable set
      */
     public ObservableSet<String> getLanguages() {
         return languagesView;
     }
 
+    /**
+     * Whether this language is declared.
+     *
+     * @param lang the language
+     * @return whether it is declared
+     */
     public boolean hasLanguage(String lang) {
         return languageSet.contains(lang);
     }
 
+    /**
+     * Declares a language, reported as a change.
+     *
+     * @param lang the language
+     * @throws IllegalArgumentException if it is already declared
+     */
     public void addLanguage(String lang) {
         if (languageSet.contains(lang)) {
             throw new IllegalArgumentException(
@@ -63,6 +79,12 @@ public class LiftDictionaryLanguagesManager {
         }
     }
 
+    /**
+     * Removes a language that no form uses, reported as a change.
+     *
+     * @param lang the language
+     * @throws IllegalArgumentException if it is not declared, or if forms use it
+     */
     public void removeLanguage(String lang) {
         if (!languageSet.contains(lang)) {
             throw new IllegalArgumentException(
@@ -84,6 +106,7 @@ public class LiftDictionaryLanguagesManager {
     /**
      * Record one more use of {@code lang}.
      *
+     * @param lang the language
      * @throws IllegalArgumentException if the language is not registered
      */
     public void addLanguageOccurrence(String lang) {
@@ -94,6 +117,7 @@ public class LiftDictionaryLanguagesManager {
     /**
      * Record one fewer use of {@code lang}. The count never goes below zero.
      *
+     * @param lang the language
      * @throws IllegalArgumentException if the language is not registered
      */
     public void removeLanguageOccurrence(String lang) {
@@ -102,7 +126,12 @@ public class LiftDictionaryLanguagesManager {
         languageCounts.get().put(lang, Math.max(0, count - 1));
     }
 
-    /** The number of forms currently using {@code lang}. */
+    /**
+     * The number of forms currently using {@code lang}.
+     *
+     * @param lang the language
+     * @return the number of forms
+     */
     public int getLanguageOccurrence(String lang) {
         return languageCounts.get().getOrDefault(lang, 0);
     }
@@ -117,6 +146,9 @@ public class LiftDictionaryLanguagesManager {
 
     /// Directly set the count of occurrences for a language.
     /// This is used when loading a dictionary from XML, where we can count the occurrences of each language in the XML and set it directly.
+    ///
+    /// @param lang the language
+    /// @param long1 the number of occurrences
     public void setLanguageOccurrence(String lang, Long long1) {
         languageCounts.get().put(lang, long1.intValue());
     }

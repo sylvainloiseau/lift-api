@@ -12,15 +12,23 @@ import java.util.List;
 public sealed interface NaturalKeyDuplicate extends Finding permits SenseKeyDuplicate {
 
     /// The natural key shared.
+    ///
+    /// @return the key
     NaturalKey key();
 
     /// The language of the form.
+    ///
+    /// @return the object language
     String objectLanguage();
 
     /// The form, as compared (normalized).
+    ///
+    /// @return the normalized form
     String form();
 
     /// The entries concerned, each once, in document order.
+    ///
+    /// @return the entries
     List<LiftEntry> entries();
 
     /// A natural key is meant to be unique: its duplicates are warnings.
@@ -35,6 +43,9 @@ public sealed interface NaturalKeyDuplicate extends Finding permits SenseKeyDupl
     }
 
     /// `"` + text + `"`, the way messages quote forms and glosses.
+    ///
+    /// @param text the text to quote
+    /// @return the text in double quotes
     static String quote(String text) {
         return '"' + text + '"';
     }

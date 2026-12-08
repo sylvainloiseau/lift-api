@@ -20,7 +20,11 @@ import fr.cnrs.lacito.liftapi.model.LiftPronunciation;
 public final class MediaBuilder extends AbstractLiftElementBuilder<LiftMedia, LiftPronunciation> {
 
     /**
+     * A builder of a media of a pronunciation.
+     *
      * @param href the file referred to, required by the LIFT schema
+     * @param dictionary the dictionary the component is built for
+     * @param parent the component the new one is added to
      * @throws IllegalArgumentException if {@code href} is null
      */
     protected MediaBuilder(LiftDictionary dictionary, LiftPronunciation parent, String href) {
@@ -36,6 +40,10 @@ public final class MediaBuilder extends AbstractLiftElementBuilder<LiftMedia, Li
 
     /**
      * Add a label in the specified language.
+     *
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      */
     public MediaBuilder withLabel(String language, String text) {
         if (language == null || text == null) {
@@ -47,6 +55,9 @@ public final class MediaBuilder extends AbstractLiftElementBuilder<LiftMedia, Li
 
     /**
      * Add a label.
+     *
+     * @param label the label
+     * @return this builder
      */
     public MediaBuilder withLabel(Form label) {
         if (label == null) {

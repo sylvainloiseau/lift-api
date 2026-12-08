@@ -25,6 +25,9 @@ public final class LiftEntry
     private String dateDeleted;
     private TrackedProperty<String> dateDeletedProperty;
 
+    /**
+     * The citation forms.
+     */
     protected final MultiText citations = new MultiText(this);
 
     final ObservableList<LiftPronunciation> pronunciations = FXCollections.observableArrayList();
@@ -48,6 +51,9 @@ public final class LiftEntry
      */
     private LiftDictionary owningDictionary;
 
+    /**
+     * An empty entry.
+     */
     public LiftEntry() {}
 
     /**
@@ -76,6 +82,11 @@ public final class LiftEntry
         this.owningDictionary = dictionary;
     }
 
+    /**
+     * The citation forms of this entry.
+     *
+     * @return the citations
+     */
     public MultiText getCitations() {
         return citations;
     }
@@ -89,6 +100,8 @@ public final class LiftEntry
     }
 
     /**
+     * Sets the deletion date; reported as a change.
+     *
      * @param date the deletion date, or {@code null} for none
      */
     public void setDateDeleted(String date) {
@@ -102,6 +115,8 @@ public final class LiftEntry
     }
 
     /**
+     * Sets the {@code order} attribute (the homograph number); reported as a change.
+     *
      * @param order the {@code order} attribute, or {@code null} for none
      */
     public void setOrder(Integer order) {
@@ -114,7 +129,11 @@ public final class LiftEntry
         }
     }
 
-    /** The deletion date; {@code null} when there is none. */
+    /**
+     * The deletion date; {@code null} when there is none.
+     *
+     * @return the property
+     */
     public ObjectProperty<String> dateDeletedProperty() {
         if (dateDeletedProperty == null) {
             dateDeletedProperty = new TrackedProperty<>(this, ModelProperty.DATE_DELETED, dateDeleted);
@@ -123,7 +142,11 @@ public final class LiftEntry
         return dateDeletedProperty;
     }
 
-    /** The {@code order} attribute; {@code null} when there is none. */
+    /**
+     * The {@code order} attribute; {@code null} when there is none.
+     *
+     * @return the property
+     */
     public ObjectProperty<Integer> orderProperty() {
         if (orderProperty == null) {
             orderProperty = new TrackedProperty<>(this, ModelProperty.ENTRY_ORDER, order);
@@ -132,6 +155,11 @@ public final class LiftEntry
         return orderProperty;
     }
 
+    /**
+     * Adds a citation form.
+     *
+     * @param citation the form
+     */
     protected void addCitation(Form citation) {
         this.citations.add(citation);
     }
@@ -180,14 +208,29 @@ public final class LiftEntry
         adopted(pronunciation);
     }
 
+    /**
+     * The lexical unit: the forms of this entry.
+     *
+     * @return the forms
+     */
     public MultiText getForms() {
         return getMainMultiText();
     }
 
+    /**
+     * Adds a form to the lexical unit.
+     *
+     * @param form the form
+     */
     public void addForm(Form form) {
         addToMainMultiText(form);
     }
 
+    /**
+     * Adds a variant at the end of the variants.
+     *
+     * @param variant the variant
+     */
     public void addVariant(LiftVariant variant) {
         addVariant(variants.size(), variant);
     }
@@ -237,6 +280,11 @@ public final class LiftEntry
         adopted(relation);
     }
 
+    /**
+     * Adds an etymology at the end of the etymologies.
+     *
+     * @param etymology the etymology
+     */
     public void addEtymology(LiftEtymology etymology) {
         addEtymology(etymologies.size(), etymology);
     }
@@ -255,36 +303,56 @@ public final class LiftEntry
 
     // Deprecated collection properties -----------------------------------------------
 
-    /** @deprecated use {@link #getPronunciations()}; read-only, will be removed */
+    /**
+     * @return the property
+     * @deprecated use {@link #getPronunciations()}; read-only, will be removed
+     */
     @Deprecated(forRemoval = true)
     public ReadOnlyListProperty<LiftPronunciation> pronunciationsProperty() {
         return new ReadOnlyListWrapper<>(this, "pronunciations", getPronunciations()).getReadOnlyProperty();
     }
 
-    /** @deprecated use {@link #getVariants()}; read-only, will be removed */
+    /**
+     * @return the property
+     * @deprecated use {@link #getVariants()}; read-only, will be removed
+     */
     @Deprecated(forRemoval = true)
     public ReadOnlyListProperty<LiftVariant> variantsProperty() {
         return new ReadOnlyListWrapper<>(this, "variants", getVariants()).getReadOnlyProperty();
     }
 
-    /** @deprecated use {@link #getSenses()}; read-only, will be removed */
+    /**
+     * @return the property
+     * @deprecated use {@link #getSenses()}; read-only, will be removed
+     */
     @Deprecated(forRemoval = true)
     public ReadOnlyListProperty<LiftSense> sensesProperty() {
         return new ReadOnlyListWrapper<>(this, "senses", getSenses()).getReadOnlyProperty();
     }
 
-    /** @deprecated use {@link #getRelations()}; read-only, will be removed */
+    /**
+     * @return the property
+     * @deprecated use {@link #getRelations()}; read-only, will be removed
+     */
     @Deprecated(forRemoval = true)
     public ReadOnlyListProperty<LiftRelation> relationsProperty() {
         return new ReadOnlyListWrapper<>(this, "relations", getRelations()).getReadOnlyProperty();
     }
 
-    /** @deprecated use {@link #getEtymologies()}; read-only, will be removed */
+    /**
+     * @return the property
+     * @deprecated use {@link #getEtymologies()}; read-only, will be removed
+     */
     @Deprecated(forRemoval = true)
     public ReadOnlyListProperty<LiftEtymology> etymologiesProperty() {
         return new ReadOnlyListWrapper<>(this, "etymologies", getEtymologies()).getReadOnlyProperty();
     }
 
+    /**
+     * A new, detached entry.
+     *
+     * @return the entry
+     */
     public static LiftEntry create() {
         return new LiftEntry();
     }

@@ -18,6 +18,10 @@ public abstract sealed class AbstractExtensibleWithoutField
     permits AbstractExtensibleWithField, LiftField
 {
 
+    /** For the subclasses. */
+    protected AbstractExtensibleWithoutField() {
+    }
+
     // The dates live in plain fields until a property is asked for: most components
     // have them, and few are ever bound to a UI.
     private String dateCreated;
@@ -69,6 +73,8 @@ public abstract sealed class AbstractExtensibleWithoutField
     }
 
     /**
+     * Sets the creation date; reported as a change.
+     *
      * @param value the creation date, or {@code null} for none
      */
     public void setDateCreated(String value) {
@@ -83,6 +89,8 @@ public abstract sealed class AbstractExtensibleWithoutField
     }
 
     /**
+     * Sets the modification date; reported as a change.
+     *
      * @param value the modification date, or {@code null} for none
      */
     public void setDateModified(String value) {
@@ -110,6 +118,8 @@ public abstract sealed class AbstractExtensibleWithoutField
 
     /**
      * The creation date, as a property; {@code null} when there is none.
+     *
+     * @return the property
      */
     public ObjectProperty<String> dateCreatedProperty() {
         if (dateCreatedProperty == null) {
@@ -121,6 +131,8 @@ public abstract sealed class AbstractExtensibleWithoutField
 
     /**
      * The modification date, as a property; {@code null} when there is none.
+     *
+     * @return the property
      */
     public ObjectProperty<String> dateModifiedProperty() {
         if (dateModifiedProperty == null) {
@@ -155,6 +167,7 @@ public abstract sealed class AbstractExtensibleWithoutField
     }
 
     /**
+     * @return the property
      * @deprecated use {@link #getAnnotations()}, which is observable; this returns a
      *             read-only property over it, and will be removed
      */
@@ -164,6 +177,7 @@ public abstract sealed class AbstractExtensibleWithoutField
     }
 
     /**
+     * @return the property
      * @deprecated use {@link #getTraits()}, which is observable; this returns a
      *             read-only property over it, and will be removed
      */

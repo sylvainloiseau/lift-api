@@ -14,6 +14,8 @@ public enum NaturalKey {
     FORM_POS_GLOSS;
 
     /// The [Finding#code()] of a duplicate of this key: `DUPLICATE_` and the key's name.
+    ///
+    /// @return the code of a duplicate
     public String duplicateCode() {
         return "DUPLICATE_" + name();
     }

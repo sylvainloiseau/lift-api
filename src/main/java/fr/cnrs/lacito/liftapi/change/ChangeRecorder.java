@@ -50,6 +50,8 @@ public final class ChangeRecorder implements AutoCloseable {
     }
 
     /// The changes recorded so far, in the order they were made.
+    ///
+    /// @return a read-only list of the changes
     public List<ModelChange> changes() {
         return Collections.unmodifiableList(new ArrayList<>(changes));
     }
@@ -60,6 +62,8 @@ public final class ChangeRecorder implements AutoCloseable {
     }
 
     /// Whether {@link #commit()} was called.
+    ///
+    /// @return `true` once committed
     public boolean isCommitted() {
         return committed;
     }

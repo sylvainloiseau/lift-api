@@ -26,10 +26,14 @@ public sealed interface ModelChange
             LanguageAdded, LanguageRemoved {
 
     /// The dictionary that changed.
+    ///
+    /// @return the dictionary
     LiftDictionary dictionary();
 
     /// The object the change is about: the component added or removed, the object whose
     /// value changed, the form, the feature, the definition, the language.
+    ///
+    /// @return the subject of the change
     Object subject();
 
     /// Undo this change. The state must be the one right after the change: revert

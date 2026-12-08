@@ -52,6 +52,9 @@ public final class NaturalKeyCheck {
 
     /// The duplicates of the natural keys of the options.
     ///
+    /// @param dictionary the dictionary checked
+    /// @param options the keys checked and how forms and glosses are compared
+    /// @return one duplicate per shared key, in document order
     /// @throws IllegalArgumentException if a language of the options is not a language of
     ///         the dictionary (object languages for the forms, meta languages for the
     ///         glosses): a typo would otherwise give "no duplicates"

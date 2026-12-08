@@ -28,12 +28,22 @@ import java.util.function.Consumer;
  */
 public final class EntryBuilder extends AbstractLiftElementWithFieldAndNoteAndIdBuilder<LiftEntry, LiftObject> {
 
+    /**
+     * A builder of an entry.
+     *
+     * @param dictionary the dictionary the entry is built for
+     * @param parent {@code null}: an entry has no parent
+     */
     protected EntryBuilder(LiftDictionary dictionary, LiftObject parent) {
         super(LiftEntry.create(), dictionary, parent);
     }
 
     /**
      * Add a form (lexical unit) in the specified language.
+     *
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      */
     public EntryBuilder withForm(String language, String text) {
         if (language == null || text == null) {
@@ -47,6 +57,9 @@ public final class EntryBuilder extends AbstractLiftElementWithFieldAndNoteAndId
 
     /**
      * Add a form to the entry.
+     *
+     * @param form the form
+     * @return this builder
      */
     public EntryBuilder withForm(Form form) {
         if (form == null) {
@@ -58,6 +71,10 @@ public final class EntryBuilder extends AbstractLiftElementWithFieldAndNoteAndId
 
     /**
      * Add a citation in the specified language.
+     *
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      */
     public EntryBuilder withCitation(String language, String text) {
         if (language == null || text == null) {
@@ -71,6 +88,9 @@ public final class EntryBuilder extends AbstractLiftElementWithFieldAndNoteAndId
 
     /**
      * Add a sense via nested builder configuration.
+     *
+     * @param config sets up the builder of the new sense
+     * @return this builder
      */
     public EntryBuilder addSense(Consumer<SenseBuilder> config) {
         SenseBuilder sb = new SenseBuilder(dictionary, element);
@@ -81,6 +101,9 @@ public final class EntryBuilder extends AbstractLiftElementWithFieldAndNoteAndId
 
     /**
      * Add a pronunciation via nested builder configuration.
+     *
+     * @param config sets up the builder of the new component
+     * @return this builder
      */
     public EntryBuilder addPronunciation(
         Consumer<PronunciationBuilder> config
@@ -93,6 +116,9 @@ public final class EntryBuilder extends AbstractLiftElementWithFieldAndNoteAndId
 
     /**
      * Add a variant via nested builder configuration.
+     *
+     * @param config sets up the builder of the new variant
+     * @return this builder
      */
     public EntryBuilder addVariant(Consumer<VariantBuilder> config) {
         VariantBuilder vb = new VariantBuilder(dictionary, element);
@@ -103,6 +129,10 @@ public final class EntryBuilder extends AbstractLiftElementWithFieldAndNoteAndId
 
     /**
      * Add a relation with type and target ID.
+     *
+     * @param type the type, an id of its range
+     * @param targetId the LIFT id of the target
+     * @return this builder
      */
     public EntryBuilder addRelation(String type, String targetId) {
         if (type == null || targetId == null) {
@@ -116,6 +146,9 @@ public final class EntryBuilder extends AbstractLiftElementWithFieldAndNoteAndId
 
     /**
      * Add a relation via nested builder configuration.
+     *
+     * @param config sets up the builder of the new relation
+     * @return this builder
      */
     public EntryBuilder addRelation(Consumer<RelationBuilder> config) {
         RelationBuilder rb = new RelationBuilder(dictionary, element);
@@ -127,6 +160,10 @@ public final class EntryBuilder extends AbstractLiftElementWithFieldAndNoteAndId
 
     /**
      * Add an etymology via nested builder configuration.
+     * @param config sets up the builder of the new etymology
+     * @param type the type, an id of its range
+     * @param source the source
+     * @return this builder
      * @see DictionaryComponentBuilderFactory#etymology(LiftEntry, String, String)
      */
     public EntryBuilder addEtymology(Consumer<EtymologyBuilder> config, String type, String source) {
@@ -138,6 +175,9 @@ public final class EntryBuilder extends AbstractLiftElementWithFieldAndNoteAndId
 
     /**
      * Set the order attribute.
+     *
+     * @param order the {@code order} attribute, or {@code null} for none
+     * @return this builder
      */
     public EntryBuilder withOrder(Integer order) {
         if (order != null) {
@@ -148,6 +188,9 @@ public final class EntryBuilder extends AbstractLiftElementWithFieldAndNoteAndId
 
     /**
      * Set the date deleted.
+     *
+     * @param date the date
+     * @return this builder
      */
     public EntryBuilder dateDeleted(String date) {
         if (date != null) {

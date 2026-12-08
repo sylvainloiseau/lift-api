@@ -48,6 +48,9 @@ public class TraitBuilder extends AbstractLiftElementBuilder<LiftTrait, HasTrait
      * Update the trait value, parsed after the data model of the trait's specification by
      * {@link LiftTrait#parseValue(TraitSpecification, String)}: a feature id the
      * feature set does not contain yet is added to it.
+     *
+     * @param value the value
+     * @return this builder
      */
     public TraitBuilder withValue(String value) {
         if (value != null) {
@@ -58,6 +61,9 @@ public class TraitBuilder extends AbstractLiftElementBuilder<LiftTrait, HasTrait
 
     /**
      * Add an annotation via nested builder configuration.
+     *
+     * @param config sets up the builder of the new annotation
+     * @return this builder
      */
     public TraitBuilder addAnnotation(Consumer<AnnotationBuilder> config) {
         AnnotationBuilder ab = new AnnotationBuilder(dictionary, element);
@@ -69,6 +75,10 @@ public class TraitBuilder extends AbstractLiftElementBuilder<LiftTrait, HasTrait
 
     /**
      * Add an annotation with name and optional value.
+     *
+     * @param name the name
+     * @param value the value
+     * @return this builder
      */
     public TraitBuilder addAnnotation(String name, String value) {
         if (name == null) {

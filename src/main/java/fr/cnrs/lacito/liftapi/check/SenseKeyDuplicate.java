@@ -32,6 +32,7 @@ public record SenseKeyDuplicate(
     List<SenseMember> members
 ) implements NaturalKeyDuplicate {
 
+    /// Checks the components and copies the list of members, which has two at least.
     public SenseKeyDuplicate {
         Objects.requireNonNull(key, "key");
         Objects.requireNonNull(objectLanguage, "objectLanguage");
@@ -56,6 +57,8 @@ public record SenseKeyDuplicate(
 
     /// Whether all the senses are under one entry: two senses of a polysemous form with the
     /// same gloss, rather than homophones.
+    ///
+    /// @return whether the senses are under one entry
     public boolean isWithinEntry() {
         LiftEntry first = members.getFirst().entry().entry();
         return members.stream().allMatch(m -> m.entry().entry() == first);
@@ -64,6 +67,8 @@ public record SenseKeyDuplicate(
     /// Whether all the senses have the same part of speech (none counting as one): under
     /// [NaturalKey#FORM_GLOSS], whether this is also a duplicate of
     /// [NaturalKey#FORM_POS_GLOSS]. Always true under [NaturalKey#FORM_POS_GLOSS].
+    ///
+    /// @return whether the parts of speech are the same
     public boolean samePartOfSpeech() {
         Feature first = members.getFirst().partOfSpeech();
         return members.stream().allMatch(m -> m.partOfSpeech() == first);

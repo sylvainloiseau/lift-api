@@ -48,11 +48,21 @@ public final class Polyglossia {
 
     private Polyglossia() {}
 
-    /** The names polyglossia accepts for \setotherlanguage, sorted. */
+    /**
+     * The names polyglossia accepts for \setotherlanguage, sorted.
+     *
+     * @return the names
+     */
     public static List<String> names() {
         return NAMES;
     }
 
+    /**
+     * Whether polyglossia accepts this name.
+     *
+     * @param name a language name; may be null
+     * @return whether it is one of {@link #names()}
+     */
     public static boolean isKnown(String name) {
         return name != null && NAMES.contains(name.trim());
     }
@@ -62,6 +72,9 @@ public final class Polyglossia {
      * {@code oc-FR-fonipa}...), from its primary subtag; empty when polyglossia has none
      * for it. A three-letter code is also matched to its two-letter form ({@code fra} →
      * {@code fr}).
+     *
+     * @param code a language code; may be null
+     * @return the polyglossia name, if any
      */
     public static Optional<String> nameFor(String code) {
         if (code == null || code.isBlank()) return Optional.empty();

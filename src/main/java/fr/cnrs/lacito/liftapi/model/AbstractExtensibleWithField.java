@@ -16,7 +16,11 @@ public abstract sealed class AbstractExtensibleWithField
             LiftRelation, LiftVariant,
             Feature, FeatureSet {
 
-    /** The fields, by the name of their definition: a map, their order is not data. */
+    /** For the subclasses. */
+    protected AbstractExtensibleWithField() {
+    }
+
+    /* The fields, by the name of their definition: a map, their order is not data. */
     final ObservableMap<String, LiftField> fields = FXCollections.observableHashMap();
     private ObservableMap<String, LiftField> fieldsView;
 
@@ -54,6 +58,7 @@ public abstract sealed class AbstractExtensibleWithField
     }
 
     /**
+     * @return the property
      * @deprecated use {@link #getFields()}, which is observable; this returns a read-only
      *             property over it, and will be removed
      */

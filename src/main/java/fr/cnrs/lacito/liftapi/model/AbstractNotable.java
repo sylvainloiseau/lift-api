@@ -17,7 +17,11 @@ public abstract sealed class AbstractNotable
     permits AbstractIdentifiable, LiftExample
 {
 
-    /**
+    /** For the subclasses. */
+    protected AbstractNotable() {
+    }
+
+    /*
      * The notes, by type.
      *
      * Keyed by the {@link Feature} itself, not by its id: a feature compares by
@@ -100,6 +104,7 @@ public abstract sealed class AbstractNotable
     }
 
     /**
+     * @return the property
      * @deprecated use {@link #getNotes()}, which is observable; this returns a read-only
      *             property over it, and will be removed
      */

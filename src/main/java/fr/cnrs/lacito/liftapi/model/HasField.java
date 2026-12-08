@@ -13,7 +13,7 @@ public sealed interface HasField
      * Add a field to this object.
      *
      * @param f the field.
-     * @throws DuplicateTypeException
+     * @throws DuplicateTypeException if this object already has a field of this name
      */
     public void addField(LiftField f) throws DuplicateTypeException;
 

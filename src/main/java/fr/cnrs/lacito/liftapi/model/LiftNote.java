@@ -26,29 +26,55 @@ public final class LiftNote
     implements HasType
 {
 
+    /**
+     * The component that holds this note.
+     */
     protected AbstractNotable parent;
 
     private final TrackedProperty<Feature> typeProperty =
         new TrackedProperty<>(this, ModelProperty.TYPE, null);
 
+    /**
+     * A note without a type.
+     */
     public LiftNote() {}
 
+    /**
+     * A note of this type.
+     *
+     * @param element the note type
+     */
     public LiftNote(Feature element) {
         typeProperty.set(element);
     }
 
     // Text -----------------------------------
 
+    /**
+     * The text of this note.
+     *
+     * @return the text
+     */
     public MultiText getText() {
         return getMainMultiText();
     }
 
+    /**
+     * Adds a form to the text of this note.
+     *
+     * @param f the form
+     */
     public void addText(Form f) {
         getText().add(f);
     }
 
     // Parent -----------------------------------
 
+    /**
+     * The component that holds this note.
+     *
+     * @return the parent, or {@code null} when detached
+     */
     public AbstractNotable getParent() {
         return parent;
     }
@@ -101,6 +127,11 @@ public final class LiftNote
         return typeProperty.getReadOnlyProperty();
     }
 
+    /**
+     * A new, detached note without a type.
+     *
+     * @return the note
+     */
     public static LiftNote create() {
         return new LiftNote();
     }

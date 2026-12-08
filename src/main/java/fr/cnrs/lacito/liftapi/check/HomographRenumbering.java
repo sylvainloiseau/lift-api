@@ -20,6 +20,7 @@ public record HomographRenumbering(
     Optional<Integer> newNumber
 ) {
 
+    /// Checks that no component is `null`.
     public HomographRenumbering {
         Objects.requireNonNull(entry, "entry");
         Objects.requireNonNull(language, "language");
@@ -29,6 +30,8 @@ public record HomographRenumbering(
     }
 
     /// How messages name the entry: its id, or its guid, or `(entry without id)`.
+    ///
+    /// @return the label of the entry
     public String label() {
         return EntryMember.labelOf(entry);
     }

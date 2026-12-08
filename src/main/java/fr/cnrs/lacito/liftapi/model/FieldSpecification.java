@@ -13,6 +13,10 @@ package fr.cnrs.lacito.liftapi.model;
  */
 public sealed interface FieldSpecification permits LiftFieldAndTraitDefinition, UndeclaredName {
 
-    /** The name written on the fields. */
+    /**
+     * The name written on the fields.
+     *
+     * @return the name
+     */
     String getName();
 }

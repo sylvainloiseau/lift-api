@@ -24,8 +24,9 @@ public class RelationBuilder extends AbstractLiftElementWithFieldBuilder<LiftRel
 
     /**
      * Create a relation builder (requires type to be set later).
-     * @param parent
-     * @param dictionary
+     *
+     * @param parent the component the relation is added to
+     * @param dictionary the dictionary the relation is built for
      */
     protected RelationBuilder(LiftDictionary dictionary, HasRelations parent) {
         super(LiftRelation.create(), dictionary, parent);
@@ -33,7 +34,10 @@ public class RelationBuilder extends AbstractLiftElementWithFieldBuilder<LiftRel
 
     /**
      * Create a relation builder (requires type to be set later).
-     * @param type
+     *
+     * @param type the relation type, an id of the lexical-relation range
+     * @param dictionary the dictionary the component is built for
+     * @param parent the component the new one is added to
      */
     protected RelationBuilder(LiftDictionary dictionary, HasRelations parent, String type) {
         super(LiftRelation.create(), dictionary, parent);
@@ -45,6 +49,9 @@ public class RelationBuilder extends AbstractLiftElementWithFieldBuilder<LiftRel
 
     /**
      * Set the reference ID (target of the relation).
+     *
+     * @param target the entry or sense referred to
+     * @return this builder
      */
     public RelationBuilder withRef(AbstractIdentifiable target) {
         if (target == null) {
@@ -56,6 +63,12 @@ public class RelationBuilder extends AbstractLiftElementWithFieldBuilder<LiftRel
     }
 
     // TODO create systematic type/typeId setter no all HasType builder; check during build that type is set
+    /**
+     * The type of the relation.
+     *
+     * @param type an id of the lexical-relation range
+     * @return this builder
+     */
     public RelationBuilder withType(String type) {
         if (type == null || type.isBlank()) {
             throw new IllegalArgumentException("Relation type cannot be null or blank");
@@ -79,6 +92,7 @@ public class RelationBuilder extends AbstractLiftElementWithFieldBuilder<LiftRel
      * import creating entries in any order calls once they all exist.
      *
      * @param refId the LIFT id of the target
+     * @return this builder
      * @throws IllegalArgumentException if {@code refId} is null or blank
      */
     public RelationBuilder withRefId(String refId) {
@@ -95,6 +109,9 @@ public class RelationBuilder extends AbstractLiftElementWithFieldBuilder<LiftRel
 
     /**
      * Set the order of this relation.
+     *
+     * @param order the {@code order} attribute, or {@code null} for none
+     * @return this builder
      */
     public RelationBuilder withOrder(Integer order) {
         if (order != null) {
@@ -105,6 +122,10 @@ public class RelationBuilder extends AbstractLiftElementWithFieldBuilder<LiftRel
 
     /**
      * Add usage information in the specified language.
+     *
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      */
     public RelationBuilder addUsage(String language, String text) {
         if (language == null || text == null) {
@@ -118,6 +139,9 @@ public class RelationBuilder extends AbstractLiftElementWithFieldBuilder<LiftRel
 
     /**
      * Add usage information.
+     *
+     * @param usage the usage
+     * @return this builder
      */
     public RelationBuilder addUsage(Form usage) {
         if (usage == null) {

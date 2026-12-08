@@ -33,10 +33,21 @@ public final class LiftVariant
     final ObservableList<LiftRelation> relations = FXCollections.observableArrayList();
     private ObservableList<LiftRelation> relationsView;
 
+    /**
+     * The entry this variant belongs to.
+     */
     protected LiftEntry parent;
 
+    /**
+     * An empty variant.
+     */
     public LiftVariant() {}
 
+    /**
+     * The entry this variant belongs to.
+     *
+     * @return the parent, or {@code null} when detached
+     */
     public LiftEntry getParent() {
         return parent;
     }
@@ -64,7 +75,11 @@ public final class LiftVariant
         return Optional.ofNullable(refIdProperty != null ? refIdProperty.get() : refId);
     }
 
-    /** The referred LIFT id, read-only: it changes through {@link #setRefId(String)}. */
+    /**
+     * The referred LIFT id, read-only: it changes through {@link #setRefId(String)}.
+     *
+     * @return the property
+     */
     public ReadOnlyObjectProperty<String> refIdProperty() {
         if (refIdProperty == null) {
             refIdProperty = new TrackedProperty<>(this, ModelProperty.REF_ID, refId);
@@ -97,7 +112,11 @@ public final class LiftVariant
         References.retarget(this, oldTarget);
     }
 
-    /** The referred component, read-only: it changes through {@link #setRefObject}. */
+    /**
+     * The referred component, read-only: it changes through {@link #setRefObject}.
+     *
+     * @return the property
+     */
     public ReadOnlyObjectProperty<AbstractIdentifiable> refObjectProperty() {
         if (refObjectProperty == null) {
             refObjectProperty = new TrackedProperty<>(this, ModelProperty.REF_OBJECT, refObject);
@@ -163,13 +182,19 @@ public final class LiftVariant
         return relationsView;
     }
 
-    /** @deprecated use {@link #getPronunciations()}; read-only, will be removed */
+    /**
+     * @return the property
+     * @deprecated use {@link #getPronunciations()}; read-only, will be removed
+     */
     @Deprecated(forRemoval = true)
     public ReadOnlyListProperty<LiftPronunciation> pronunciationsProperty() {
         return new ReadOnlyListWrapper<>(this, "pronunciations", getPronunciations()).getReadOnlyProperty();
     }
 
-    /** @deprecated use {@link #getRelations()}; read-only, will be removed */
+    /**
+     * @return the property
+     * @deprecated use {@link #getRelations()}; read-only, will be removed
+     */
     @Deprecated(forRemoval = true)
     public ReadOnlyListProperty<LiftRelation> relationsProperty() {
         return new ReadOnlyListWrapper<>(this, "relations", getRelations()).getReadOnlyProperty();

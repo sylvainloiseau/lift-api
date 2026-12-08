@@ -109,7 +109,7 @@ public final class LiftFieldAndTraitDefinition extends AbstractLiftRoot
         new TrackedProperty<>(this, ModelProperty.DEFINITION_TARGETS, Set.of());
     /** The data model used to read and write values: the declared one, or STRING. */
     private LiftFieldAndTraitDefinitionDataModel definitionType = LiftFieldAndTraitDefinitionDataModel.STRING;
-    /** The declared data model ({@code @type}), {@code null} when there is none. */
+    /* The declared data model ({@code @type}), {@code null} when there is none. */
     private final TrackedProperty<LiftFieldAndTraitDefinitionDataModel> declaredDataModel =
         new TrackedProperty<>(this, ModelProperty.DEFINITION_DATA_MODEL, null);
 
@@ -118,6 +118,9 @@ public final class LiftFieldAndTraitDefinition extends AbstractLiftRoot
     /**
      * Creates a definition for the given header. Use the header's {@code create...}
      * methods, which also add it there.
+     *
+     * @param name the name of the definition
+     * @param parent the header
      */
     public LiftFieldAndTraitDefinition(String name, LiftHeader parent) {
         this.name = name;
@@ -154,6 +157,8 @@ public final class LiftFieldAndTraitDefinition extends AbstractLiftRoot
     /**
      * The range of an option definition, read-only: see {@link #setResolvedRange(Optional)};
      * {@code null} when there is none.
+     *
+     * @return the property
      */
     public ReadOnlyObjectProperty<FeatureSet> resolvedRangeProperty() {
         return resolvedRange.getReadOnlyProperty();
@@ -167,11 +172,20 @@ public final class LiftFieldAndTraitDefinition extends AbstractLiftRoot
         this.writingSystem.set(writingSystem == null ? null : writingSystem.orElse(null));
     }
 
-    /** The writing systems listed; {@code null} when there are none. */
+    /**
+     * The writing systems listed; {@code null} when there are none.
+     *
+     * @return the property
+     */
     public ObjectProperty<String> writingSystemProperty() {
         return writingSystem;
     }
 
+    /**
+     * The label of this definition, in meta languages.
+     *
+     * @return the label
+     */
     public MultiText getLabel() {
         return label;
     }
@@ -187,6 +201,7 @@ public final class LiftFieldAndTraitDefinition extends AbstractLiftRoot
      * that it now fits, as adding the definition does (see
      * {@link LiftHeader#addFieldOrTraitDefinition}).
      *
+     * @param kind the kind
      * @throws IllegalStateException if traits use this definition and the kind becomes
      *         {@code FIELD}, or fields use it and the kind becomes {@code TRAIT}
      * @throws IllegalArgumentException if the value of a trait to rebind does not parse
@@ -212,12 +227,20 @@ public final class LiftFieldAndTraitDefinition extends AbstractLiftRoot
         rebinding.apply();
     }
 
-    /** Whether a trait may take this definition: its kind is not {@code FIELD}. */
+    /**
+     * Whether a trait may take this definition: its kind is not {@code FIELD}.
+     *
+     * @return whether a trait may take it
+     */
     public boolean fitsTraits() {
         return getKind() != LiftFieldAndTraitDefinitionKind.FIELD;
     }
 
-    /** Whether a field may take this definition: its kind is not {@code TRAIT}. */
+    /**
+     * Whether a field may take this definition: its kind is not {@code TRAIT}.
+     *
+     * @return whether a field may take it
+     */
     public boolean fitsFields() {
         return getKind() != LiftFieldAndTraitDefinitionKind.TRAIT;
     }
@@ -226,7 +249,11 @@ public final class LiftFieldAndTraitDefinition extends AbstractLiftRoot
         return kind.get();
     }
 
-    /** Whether this definition is for fields, traits, or not known yet; read-only: see {@link #setKind}. */
+    /**
+     * Whether this definition is for fields, traits, or not known yet; read-only: see {@link #setKind}.
+     *
+     * @return the property
+     */
     public ReadOnlyObjectProperty<LiftFieldAndTraitDefinitionKind> kindProperty() {
         return kind.getReadOnlyProperty();
     }
@@ -245,33 +272,55 @@ public final class LiftFieldAndTraitDefinition extends AbstractLiftRoot
         return name;
     }
 
+    /**
+     * The description of this definition, in meta languages.
+     *
+     * @return the description
+     */
     public MultiText getDescription() {
         return getMainMultiText();
     }
 
     /**
+     * The components this definition applies to.
+     *
      * @return the components this definition applies to, an unmodifiable set
      */
     public Set<LiftFieldAndTraitDefinitionTarget> getTargets() {
         return targets.get();
     }
 
-    /** The components this definition applies to, read-only: see {@link #setTargets(Set)}. */
+    /**
+     * The components this definition applies to, read-only: see {@link #setTargets(Set)}.
+     *
+     * @return the property
+     */
     public ReadOnlyObjectProperty<Set<LiftFieldAndTraitDefinitionTarget>> targetsProperty() {
         return targets.getReadOnlyProperty();
     }
 
+    /**
+     * The targets, as the space-separated list of the {@code class} attribute.
+     *
+     * @return the targets
+     */
     public String getTargetAsString() {
         return getTargets().stream().map(LiftFieldAndTraitDefinitionTarget::toStringValue)
             .collect(Collectors.joining(" "));
     }
 
-    /** Set the targets from the space-separated list of the {@code class} attribute. */
+    /**
+     * Set the targets from the space-separated list of the {@code class} attribute.
+     *
+     * @param targetString the value of the {@code class} attribute
+     */
     public void setTargets(String targetString) {
         setTargets(LiftFieldAndTraitDefinitionTarget.parseTargetString(targetString));
     }
 
     /**
+     * Sets the components this definition applies to.
+     *
      * @param targets the components this definition applies to; {@code null} for none
      */
     public void setTargets(Set<LiftFieldAndTraitDefinitionTarget> targets) {
@@ -281,22 +330,38 @@ public final class LiftFieldAndTraitDefinition extends AbstractLiftRoot
         this.targets.set(copy);
     }
 
-    /** The data model used to read and write the values, as its LIFT {@code @type} string. */
+    /**
+     * The data model used to read and write the values, as its LIFT {@code @type} string.
+     *
+     * @return the {@code @type} string
+     */
     public String getTypeStr() {
         return definitionType.toStringValue();
     }
 
-    /** The declared {@code @type}, empty when none was declared. */
+    /**
+     * The declared {@code @type}, empty when none was declared.
+     *
+     * @return the declared {@code @type}, if any
+     */
     public Optional<String> getDeclaredTypeStr() {
         return isDataModelDeclared() ? Optional.of(getTypeStr()) : Optional.empty();
     }
 
-    /** Whether a {@code @type} was explicitly declared for this definition. */
+    /**
+     * Whether a {@code @type} was explicitly declared for this definition.
+     *
+     * @return whether a {@code @type} was declared
+     */
     public boolean isDataModelDeclared() {
         return declaredDataModel.get() != null;
     }
 
-    /** The declared data model, read-only: see {@link #setDataModel(Optional)}. */
+    /**
+     * The declared data model, read-only: see {@link #setDataModel(Optional)}.
+     *
+     * @return the property
+     */
     public ReadOnlyObjectProperty<LiftFieldAndTraitDefinitionDataModel> declaredDataModelProperty() {
         return declaredDataModel.getReadOnlyProperty();
     }
@@ -329,10 +394,20 @@ public final class LiftFieldAndTraitDefinition extends AbstractLiftRoot
         }
     }
 
+    /**
+     * Whether this definition is for fields.
+     *
+     * @return whether its kind is {@code FIELD}
+     */
     public boolean isFieldDefinition() {
         return getKind() == LiftFieldAndTraitDefinitionKind.FIELD;
     }
 
+    /**
+     * Whether this definition is for traits.
+     *
+     * @return whether its kind is {@code TRAIT}
+     */
     public boolean isTraitDefinition() {
         return getKind() == LiftFieldAndTraitDefinitionKind.TRAIT;
     }

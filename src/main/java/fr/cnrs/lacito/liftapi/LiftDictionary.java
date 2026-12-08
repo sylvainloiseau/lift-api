@@ -81,7 +81,9 @@ public final class LiftDictionary {
 
     // Constants
 
+    /// The LIFT version of a new dictionary.
     protected LiftVersion DEFAULT_VERSION = LiftVersion.V0_15;
+    /// The producer written in a new dictionary.
     protected String DEFAULT_PRODUCER = "fr.cnrs.lacito.liftapi";
 
     // Utils
@@ -96,6 +98,7 @@ public final class LiftDictionary {
 
     private File source;
 
+    /// The header: the ranges and the field and trait definitions.
     protected final LiftHeader header;
 
     /**
@@ -109,8 +112,10 @@ public final class LiftDictionary {
 
     private final LiftDictionaryRegistry registry;
 
+    /// The LIFT version of this dictionary.
     protected LiftVersion liftVersion = DEFAULT_VERSION;
 
+    /// The producer of this dictionary (the {@code producer} attribute of {@code <lift>}).
     protected String liftProducer = DEFAULT_PRODUCER;
 
     private LiftDictionaryLanguagesManager objectLanguagesManager =
@@ -127,6 +132,9 @@ public final class LiftDictionary {
 
     // Getters/Setters
 
+    /// The counts of the uses of features, trait values and annotation types.
+    ///
+    /// @return the counter manager
     public LiftDictionaryCounterManager getCounter() {
         return counter;
     }
@@ -139,6 +147,8 @@ public final class LiftDictionary {
      * rejects any use of the returned value, including through {@code var}. It is
      * {@code public} only so that the {@code builder} and {@code xml} packages can
      * reach it from inside the module.
+     *
+     * @return the mutator
      */
     public DictionaryMutator getMutator() {
         return mutator;
@@ -184,6 +194,8 @@ public final class LiftDictionary {
      * those past the limit of {@link LoadOptions#maxDiagnostics()}. An application can
      * check it before overwriting the file read. {@code false} for a dictionary that was not
      * read from a file.
+     *
+     * @return whether the file saved would differ from the file read
      */
     public boolean losesDataOnSave() {
         return mutator.loadLosesDataOnSave();
@@ -194,6 +206,8 @@ public final class LiftDictionary {
      *
      * <b>Not public API</b>, for the same reason as {@link #getMutator()}: use
      * {@link #addChangeListener(Consumer)} and {@link #recordChanges()}.
+     *
+     * @return the change support
      */
     public ChangeSupport getChangeSupport() {
         return changeSupport;
@@ -225,14 +239,24 @@ public final class LiftDictionary {
         return ChangeRecorder.start(this);
     }
 
+    /// The factory of the builders that create the components of this dictionary.
+    ///
+    /// @return the builder factory
     public DictionaryComponentBuilderFactory getComponentBuilder() {
         return componentBuilder;
     }
 
+    /// The LIFT version of this dictionary, which the writer follows.
+    ///
+    /// @return the version
     public LiftVersion getLiftVersion() {
         return liftVersion;
     }
 
+    /// Sets the LIFT version of this dictionary, which the writer follows.
+    ///
+    /// @param liftVersion the version
+    /// @throws IllegalArgumentException if it is {@code null}
     public void setLiftVersion(LiftVersion liftVersion) {
         if (liftVersion == null) {
             throw new IllegalArgumentException("liftVersion cannot be null");
@@ -240,26 +264,45 @@ public final class LiftDictionary {
         this.liftVersion = liftVersion;
     }
 
+    /// The header: ranges, field and trait definitions, description.
+    ///
+    /// @return the header
     public LiftHeader getHeader() {
         return this.header;
     }
 
+    /// The read-only views of the components of this dictionary.
+    ///
+    /// @return the registry
     public LiftDictionaryRegistry getLiftDictionaryRegistry() {
         return registry;
     }
 
+    /// The object languages: the languages of the forms.
+    ///
+    /// @return the object-language manager
     public LiftDictionaryLanguagesManager getObjectLanguageManager() {
         return this.objectLanguagesManager;
     }
 
+    /// The meta languages: the languages of glosses, definitions, notes...
+    ///
+    /// @return the meta-language manager
     public LiftDictionaryLanguagesManager getMetaLanguageManager() {
         return this.metaLanguagesManager;
     }
 
+    /// The producer of this dictionary (the {@code producer} attribute of {@code <lift>}).
+    ///
+    /// @return the producer
     public String getLiftProducer() {
         return liftProducer;
     }
 
+    /// Sets the producer of this dictionary.
+    ///
+    /// @param liftProducer the producer
+    /// @throws IllegalArgumentException if it is {@code null}
     public void setLiftProducer(String liftProducer) {
         if (liftProducer == null) {
             throw new IllegalArgumentException("liftProducer cannot be null");
@@ -272,6 +315,10 @@ public final class LiftDictionary {
     /**
      * Loads a LIFT file, with the {@linkplain LoadOptions#defaults() default options}: see
      * {@link #loadDictionaryFromFile(File, LoadOptions)}.
+     *
+     * @param f the {@code .lift} file
+     * @return the dictionary
+     * @throws LiftDocumentLoadingException if the file cannot be loaded
      */
     public static final LiftDictionary loadDictionaryFromFile(File f)
         throws LiftDocumentLoadingException {
@@ -296,6 +343,7 @@ public final class LiftDictionary {
      *
      * @param f the {@code .lift} file
      * @param options strictness, and the limit of the diagnostics listed
+     * @return the dictionary
      * @throws LiftDocumentLoadingException if the file cannot be loaded; the message gives
      *         the line when the parser knows it
      */
@@ -318,12 +366,16 @@ public final class LiftDictionary {
         return d;
     }
 
+    /// A builder of a new, empty dictionary.
+    ///
+    /// @return the builder
     public static final LiftDictionaryBuilder makeBuilder() {
         return new LiftDictionaryBuilder();
     }
 
     // Constructors
 
+    /// An empty dictionary.
     protected LiftDictionary() {
         // One set of indexes, two views on it: the registry can only read them, the
         // mutator is the only thing that writes them. The mutator reads the language
@@ -437,6 +489,8 @@ public final class LiftDictionary {
      * A new, standalone dictionary holding deep copies of these entries of this dictionary,
      * with the default options ({@link ExtractOptions#DEFAULT}).
      *
+     * @param entries entries of this dictionary
+     * @return the new dictionary
      * @see #extract(java.util.Collection, ExtractOptions)
      */
     public LiftDictionary extract(java.util.Collection<LiftEntry> entries) {
@@ -490,6 +544,7 @@ public final class LiftDictionary {
      * ({@link fr.cnrs.lacito.liftapi.check.NaturalKeyOptions#DEFAULT}: (form, gloss), the
      * citation form or else the lexical unit, all the languages).
      *
+     * @return the duplicates, in document order
      * @see fr.cnrs.lacito.liftapi.check.NaturalKeyCheck
      */
     public List<fr.cnrs.lacito.liftapi.check.NaturalKeyDuplicate> findNaturalKeyDuplicates() {
@@ -500,6 +555,8 @@ public final class LiftDictionary {
      * The senses that share a natural key: (form, gloss) or (form, part of speech, gloss),
      * as the options say. A snapshot: run it again after a change.
      *
+     * @param options the keys checked and how they are compared
+     * @return the duplicates, in document order
      * @throws IllegalArgumentException if a language of the options is not a language of
      *         this dictionary
      * @see fr.cnrs.lacito.liftapi.check.NaturalKeyCheck
@@ -513,6 +570,7 @@ public final class LiftDictionary {
      * The issues with the homograph numbers ({@link LiftEntry#getOrder()}) of a dictionary
      * with one object language: the homographs are the entries with the same form in it.
      *
+     * @return the issues
      * @throws IllegalArgumentException if this dictionary has several object languages:
      *         give the homograph language then
      *         ({@link #findHomographNumberingIssues(fr.cnrs.lacito.liftapi.check.HomographOptions)})
@@ -528,6 +586,8 @@ public final class LiftDictionary {
      * {@code 1..n} or repeated; a number on an entry whose form is unique; the entries without
      * a form in that language. A snapshot: run it again after a change.
      *
+     * @param options the homograph language and how forms are compared
+     * @return the issues
      * @throws IllegalArgumentException if the language of the options is not an object
      *         language of this dictionary, or is not given while this dictionary has several
      * @see fr.cnrs.lacito.liftapi.check.HomographCheck
@@ -550,6 +610,7 @@ public final class LiftDictionary {
      *
      * @return the numbers changed, as {@link fr.cnrs.lacito.liftapi.check.HomographCheck#suggestNumbers}
      *         listed them
+     * @param options the homograph language, how forms are compared and the renumbering strategy
      * @throws IllegalArgumentException if the language of the options is not an object
      *         language of this dictionary, or is not given while this dictionary has several
      */
@@ -576,6 +637,7 @@ public final class LiftDictionary {
      * {@linkplain #findNaturalKeyDuplicates() natural-key duplicates}, then the
      * {@linkplain #findHomographNumberingIssues() homograph-number issues}.
      *
+     * @return the findings
      * @throws IllegalArgumentException if this dictionary has several object languages: the
      *         homograph check needs its language then
      *         ({@link fr.cnrs.lacito.liftapi.check.DictionaryCheckOptions#withHomographLanguage})
@@ -589,6 +651,8 @@ public final class LiftDictionary {
      * Everything reported about this dictionary: the load diagnostics, then what the checks
      * the options ask for find.
      *
+     * @param options the checks to run, with their options
+     * @return the findings, load diagnostics first
      * @throws IllegalArgumentException if a language of the options is not a language of
      *         this dictionary, or the homograph check has no language while this dictionary
      *         has several object languages
@@ -619,7 +683,7 @@ public final class LiftDictionary {
 
     /**
      * Save the dictionary at the location it was read.
-     * @throws WrittingLiftDocumentException
+     * @throws WrittingLiftDocumentException if the file cannot be written
      */
     public void save() throws WrittingLiftDocumentException {
         if (this.source == null) {
@@ -631,7 +695,7 @@ public final class LiftDictionary {
     /**
      * Save the dictionary at the given location using Lift-XML vocabulary.
      * @param f the File to be writed
-     * @throws WrittingLiftDocumentException
+     * @throws WrittingLiftDocumentException if the file cannot be written
      */
     public void save(File f) throws WrittingLiftDocumentException {
         // try-with-resources so that a failure inside close() is suppressed onto the
@@ -653,7 +717,7 @@ public final class LiftDictionary {
      * is none), so that they name the same files.
      *
      * @param out the stream written
-     * @throws WrittingLiftDocumentException
+     * @throws WrittingLiftDocumentException if the dictionary cannot be written to the stream
      */
     public void save(OutputStream out) throws WrittingLiftDocumentException {
         try (LiftWriterSession liftWriter = new LiftWriterSession(out, baseDirectory())) {
@@ -663,7 +727,11 @@ public final class LiftDictionary {
         }
     }
 
-    /** The file the dictionary was read from; empty for a dictionary built in memory. */
+    /**
+     * The file the dictionary was read from; empty for a dictionary built in memory.
+     *
+     * @return the source file, if any
+     */
     public java.util.Optional<File> getSourceFile() {
         return java.util.Optional.ofNullable(source);
     }
@@ -676,11 +744,18 @@ public final class LiftDictionary {
 
     // Utility methods
 
+    /// The number of entries.
+    ///
+    /// @return the number of entries
+    /// @deprecated use {@link LiftDictionaryRegistry#nEntries()}
     @Deprecated
     public int entryCount() {
         return this.registers.entriesById.size();
     }
 
+    /// The number of senses with each part of speech, by its id.
+    ///
+    /// @return the counts
     public Map<String, Long> getGramInfoCounter() {
         Map<String, Long> result = this.registry.getSenses()
             .stream()
@@ -695,6 +770,10 @@ public final class LiftDictionary {
         return result;
     }
 
+    /// The number of traits of this name with each value.
+    ///
+    /// @param traitName the name of the traits
+    /// @return the counts, by value
     public Map<String, Long> getValueCounterForTraitName(String traitName) {
         return this.registry.getTraits()
             .stream()
@@ -704,6 +783,9 @@ public final class LiftDictionary {
             );
     }
 
+    /// The languages of the spans of the object-language texts.
+    ///
+    /// @return the languages
     public Set<String> getLangInObjectTextSpan() {
         List<MultiText> ms =
             this.registry.getObjectText();
@@ -722,6 +804,11 @@ public final class LiftDictionary {
 
     // access to content of the dictionary
 
+    /// The entries whose form (lexical unit) in a language is this text.
+    ///
+    /// @param lang the language of the form
+    /// @param form the form, as plain text
+    /// @return the entries
     public List<LiftEntry> getEntryByForm(String lang, String form) {
         return registers.entriesById
             .values()
@@ -733,10 +820,20 @@ public final class LiftDictionary {
             .toList();
     }
 
+    /// The meta-language texts whose form in a language matches a regular expression.
+    ///
+    /// @param lang the language of the form
+    /// @param regexp the regular expression, which must match the whole plain text
+    /// @return the texts
     public List<MultiText> searchInMetaLanguage(String lang, String regexp) {
         return searchInLanguage(lang, regexp, registers.metaTextById);
     }
 
+    /// The object-language texts whose form in a language matches a regular expression.
+    ///
+    /// @param lang the language of the form
+    /// @param regexp the regular expression, which must match the whole plain text
+    /// @return the texts
     public List<MultiText> searchInObjectLanguage(
         String lang,
         String regexp

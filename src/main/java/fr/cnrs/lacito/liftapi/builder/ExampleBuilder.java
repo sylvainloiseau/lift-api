@@ -39,12 +39,22 @@ public final class ExampleBuilder extends AbstractLiftElementWithFieldAndNoteBui
      */
     private final Map<Feature, List<Form>> pendingTranslations = new LinkedHashMap<>();
 
+    /**
+     * A builder of an example without a source.
+     *
+     * @param dictionary the dictionary the example is built for
+     * @param parent the sense the example is added to
+     */
     protected ExampleBuilder(LiftDictionary dictionary, LiftSense parent) {
         super(LiftExample.create(), dictionary, parent);
     }
 
     /**
      * Create an example with a source.
+     *
+     * @param dictionary the dictionary the component is built for
+     * @param parent the component the new one is added to
+     * @param source the source
      */
     protected ExampleBuilder(LiftDictionary dictionary, LiftSense parent, String source) {
         super(LiftExample.create(source), dictionary, parent);
@@ -52,6 +62,10 @@ public final class ExampleBuilder extends AbstractLiftElementWithFieldAndNoteBui
 
     /**
      * Add an example text in the specified language.
+     *
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      */
     public ExampleBuilder withExample(String language, String text) {
         if (language == null || text == null) {
@@ -63,6 +77,9 @@ public final class ExampleBuilder extends AbstractLiftElementWithFieldAndNoteBui
 
     /**
      * Add an example text.
+     *
+     * @param example the text of the example
+     * @return this builder
      */
     public ExampleBuilder withExample(Form example) {
         if (example == null) {
@@ -74,6 +91,9 @@ public final class ExampleBuilder extends AbstractLiftElementWithFieldAndNoteBui
 
     /**
      * Set the source of this example.
+     *
+     * @param source the source
+     * @return this builder
      */
     public ExampleBuilder withSource(String source) {
         if (source != null) {
@@ -85,6 +105,11 @@ public final class ExampleBuilder extends AbstractLiftElementWithFieldAndNoteBui
     /**
      * Add a translation in the specified language.
      * The type is used to categorize translations (e.g. "free translation", "literal translation").
+     *
+     * @param type the type, an id of its range
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      */
     public ExampleBuilder addTranslation(String type, String language, String text) {
         return addTranslation(type, new Form(language, text));
@@ -92,6 +117,10 @@ public final class ExampleBuilder extends AbstractLiftElementWithFieldAndNoteBui
 
     /**
      * Add a translation.
+     *
+     * @param type the type, an id of its range
+     * @param translation the translation
+     * @return this builder
      */
     public ExampleBuilder addTranslation(String type, Form translation) {
         if (type == null || translation == null) {
@@ -109,6 +138,9 @@ public final class ExampleBuilder extends AbstractLiftElementWithFieldAndNoteBui
      * The translation is built at once, so a type cannot be given both here and to
      * {@link #addTranslation(String, Form)}.
      *
+     * @param type the type, an id of its range
+     * @param config sets up the builder of the new translation
+     * @return this builder
      * @throws IllegalStateException if a translation of this type was already added
      */
     public ExampleBuilder addTranslation(String type, Consumer<TranslationBuilder> config) {

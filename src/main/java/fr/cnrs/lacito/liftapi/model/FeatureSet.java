@@ -62,12 +62,12 @@ import javafx.collections.ObservableSet;
   */
 public final class FeatureSet extends AbstractExtensibleWithField {
 
-    /** Changed only through {@link LiftHeader#renameFeatureSet}, which re-keys the header. */
+    /* Changed only through {@link LiftHeader#renameFeatureSet}, which re-keys the header. */
     private final TrackedProperty<String> id;
 
     final LiftHeader parent;
 
-    /** The {@code href} of the header's {@code <range>}: set by the reader only. */
+    /* The {@code href} of the header's {@code <range>}: set by the reader only. */
     private final TrackedProperty<String> href;
 
     /** The ranges file the {@code href} was resolved to on load; {@code null} if none was found. */
@@ -76,7 +76,7 @@ public final class FeatureSet extends AbstractExtensibleWithField {
     /** Whether the reader found neither the ranges file nor the range in it. */
     private boolean externalDefinitionMissing;
 
-    /**
+    /*
      * Whether the file declares this set: false for a built-in set (the types of notes,
      * relations..., the parts of speech) the file has no {@code <range>} for.
      */
@@ -129,12 +129,18 @@ public final class FeatureSet extends AbstractExtensibleWithField {
      * speech) undeclared: one the file does not declare holds only the bare values the
      * components use, is read-only, and is not written, until
      * {@link LiftHeader#declareFeatureSet(FeatureSet)}.
+     *
+     * @return whether it is declared
      */
     public boolean isDeclared() {
         return declared.get();
     }
 
-    /** Whether this set is declared, read-only: see {@link #isDeclared()}. */
+    /**
+     * Whether this set is declared, read-only: see {@link #isDeclared()}.
+     *
+     * @return the property
+     */
     public ReadOnlyObjectProperty<Boolean> declaredProperty() {
         return declared.getReadOnlyProperty();
     }
@@ -156,6 +162,8 @@ public final class FeatureSet extends AbstractExtensibleWithField {
      * The id, read-only: it changes through
      * {@link LiftHeader#renameFeatureSet(FeatureSet, String)}, which keeps the header's
      * index in step.
+     *
+     * @return the property
      */
     public ReadOnlyObjectProperty<String> idProperty() {
         return id.getReadOnlyProperty();
@@ -188,7 +196,11 @@ public final class FeatureSet extends AbstractExtensibleWithField {
         this.guid.set(guid);
     }
 
-    /** The guid; {@code null} when there is none. */
+    /**
+     * The guid; {@code null} when there is none.
+     *
+     * @return the property
+     */
     public ObjectProperty<String> guidProperty() {
         return guid;
     }
@@ -223,6 +235,8 @@ public final class FeatureSet extends AbstractExtensibleWithField {
 
     /**
      * The {@code href}, read-only: {@code null} for a set defined in the header.
+     *
+     * @return the property
      */
     public ReadOnlyObjectProperty<String> hrefProperty() {
         return href.getReadOnlyProperty();
@@ -241,6 +255,8 @@ public final class FeatureSet extends AbstractExtensibleWithField {
     /**
      * Whether this set is defined in an external ranges file (it has an {@code href}), and
      * is therefore read-only.
+     *
+     * @return whether it has an {@code href}
      */
     public boolean isExternallyDefined() {
         return href.get() != null;
@@ -250,6 +266,8 @@ public final class FeatureSet extends AbstractExtensibleWithField {
      * The ranges file the {@code href} was resolved to when the dictionary was read: what
      * the writer refers to when the dictionary is saved in another directory. Empty if no
      * file was found (the set is then empty) or the set was never external.
+     *
+     * @return the file, if the {@code href} was resolved
      */
     public Optional<Path> getExternalDefinitionFile() {
         return Optional.ofNullable(externalDefinitionFile);
@@ -262,6 +280,8 @@ public final class FeatureSet extends AbstractExtensibleWithField {
     /**
      * Whether the reader found neither the ranges file the {@code href} names nor, in it, a
      * range of this id: the set is then empty (FLEx leaves empty ranges out of its file).
+     *
+     * @return whether the external definition is missing
      */
     public boolean isExternalDefinitionMissing() {
         return externalDefinitionMissing;
@@ -274,6 +294,9 @@ public final class FeatureSet extends AbstractExtensibleWithField {
     /**
      * Whether the {@code .lift} file declared this feature inline, in the {@code <range>}
      * of this externally defined set (it overrides the external file, and is written back).
+     *
+     * @param feature a feature of this set
+     * @return whether it was declared inline
      */
     public boolean isDeclaredInline(Feature feature) {
         return feature.isDeclaredInline();
@@ -282,6 +305,9 @@ public final class FeatureSet extends AbstractExtensibleWithField {
     /**
      * Whether the {@code .lift} file declared this text of the set (its label, description
      * or abbreviation) inline, overriding the external file's.
+     *
+     * @param text a text of this set or of one of its features
+     * @return whether it was declared inline
      */
     public boolean isDeclaredInline(MultiText text) {
         return (text == label && labelDeclaredInline)
@@ -292,6 +318,9 @@ public final class FeatureSet extends AbstractExtensibleWithField {
     /**
      * Whether the {@code .lift} file declared this trait, field or annotation of the set
      * inline, in addition to the external file's.
+     *
+     * @param component a trait, field or annotation of this set or of one of its features
+     * @return whether it was declared inline
      */
     public boolean isDeclaredInline(AbstractLiftRoot component) {
         return component instanceof Feature f ? f.isDeclaredInline() : componentsDeclaredInline.contains(component);
@@ -325,6 +354,8 @@ public final class FeatureSet extends AbstractExtensibleWithField {
      * The features by id, as a read-only observable map; change them with
      * {@link #addFeature(Feature)}, {@link #removeFeature(String)} and
      * {@link #changeFeatureId(Feature, String)}.
+     *
+     * @return the features by id
      */
     public ObservableMap<String, Feature> getFeatures() {
         if (featureMapView == null) featureMapView = FXCollections.unmodifiableObservableMap(featureMap);
@@ -333,6 +364,8 @@ public final class FeatureSet extends AbstractExtensibleWithField {
 
     /**
      * The features as a read-only set property.
+     *
+     * @return the property
      */
     public ReadOnlySetProperty<Feature> featuresProperty() {
         if (featureSet == null) {

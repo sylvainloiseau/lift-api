@@ -10,6 +10,11 @@ public sealed interface HasAnnotation
     extends LiftObject
     permits AbstractExtensibleWithoutField, Form, LiftTrait, MultiText
 {
+    /**
+     * Adds an annotation at the end of the annotations of this object.
+     *
+     * @param a the annotation to add
+     */
     public void addAnnotation(LiftAnnotation a);
 
     /**
@@ -37,5 +42,10 @@ public sealed interface HasAnnotation
      */
     public void retypeAnnotation(LiftAnnotation a, Feature type);
 
+    /**
+     * The annotations of this object.
+     *
+     * @return a read-only list of the annotations, in document order
+     */
     public List<LiftAnnotation> getAnnotations();
 }

@@ -11,6 +11,9 @@ import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
+/**
+ * A sense of an entry, or a subsense of a sense ({@code <sense>}).
+ */
 public final class LiftSense
     extends AbstractIdentifiable
     implements HasGlosses, HasRelations, HasSense, HasReversal, HasGrammaticalInfo
@@ -20,13 +23,16 @@ public final class LiftSense
     private Integer order;
     private TrackedProperty<Integer> orderProperty;
 
-    /**
+    /*
      * The grammatical info: a component in a single slot, so its changes are reported
      * as components added and removed. Its property, created on demand, only mirrors it.
      */
     private GrammaticalInfo grammaticalInfo;
     private ReadOnlyObjectWrapper<GrammaticalInfo> grammaticalInfoProperty;
 
+    /**
+     * The definition.
+     */
     protected final MultiText definition = new MultiText(this);
 
     final ObservableList<LiftRelation> relations = FXCollections.observableArrayList();
@@ -42,6 +48,9 @@ public final class LiftSense
 
     private HasSense parent;
 
+    /**
+     * An empty sense.
+     */
     public LiftSense() {}
 
     public Optional<Integer> getOrder() {
@@ -49,6 +58,8 @@ public final class LiftSense
     }
 
     /**
+     * Sets the {@code order} attribute; reported as a change.
+     *
      * @param order the {@code order} attribute, or {@code null} for none
      */
     public void setOrder(Integer order) {
@@ -61,7 +72,11 @@ public final class LiftSense
         }
     }
 
-    /** The {@code order} attribute; {@code null} when there is none. */
+    /**
+     * The {@code order} attribute; {@code null} when there is none.
+     *
+     * @return the property
+     */
     public ObjectProperty<Integer> orderProperty() {
         if (orderProperty == null) {
             orderProperty = new TrackedProperty<>(this, ModelProperty.ORDER, order);
@@ -92,10 +107,20 @@ public final class LiftSense
         }
     }
 
+    /**
+     * The definition of this sense, in meta languages.
+     *
+     * @return the definition
+     */
     public MultiText getDefinition() {
         return definition;
     }
 
+    /**
+     * The entry or sense this sense belongs to.
+     *
+     * @return the parent, or {@code null} when detached
+     */
     public HasSense getParent() {
         return parent;
     }
@@ -221,6 +246,11 @@ public final class LiftSense
         adopted(relation);
     }
 
+    /**
+     * Adds an example at the end of the examples.
+     *
+     * @param example the example
+     */
     public void addExample(LiftExample example) {
         addExample(examples.size(), example);
     }
@@ -255,6 +285,11 @@ public final class LiftSense
         adopted(sense);
     }
 
+    /**
+     * Adds an illustration at the end of the illustrations.
+     *
+     * @param illustration the illustration
+     */
     public void addIllustration(LiftIllustration illustration) {
         addIllustration(illustrations.size(), illustration);
     }
@@ -285,36 +320,56 @@ public final class LiftSense
 
     // Deprecated collection properties -----------------------------------------------
 
-    /** @deprecated use {@link #getRelations()}; read-only, will be removed */
+    /**
+     * @return the property
+     * @deprecated use {@link #getRelations()}; read-only, will be removed
+     */
     @Deprecated(forRemoval = true)
     public ReadOnlyListProperty<LiftRelation> relationsProperty() {
         return new ReadOnlyListWrapper<>(this, "relations", getRelations()).getReadOnlyProperty();
     }
 
-    /** @deprecated use {@link #getExamples()}; read-only, will be removed */
+    /**
+     * @return the property
+     * @deprecated use {@link #getExamples()}; read-only, will be removed
+     */
     @Deprecated(forRemoval = true)
     public ReadOnlyListProperty<LiftExample> examplesProperty() {
         return new ReadOnlyListWrapper<>(this, "examples", getExamples()).getReadOnlyProperty();
     }
 
-    /** @deprecated use {@link #getIllustrations()}; read-only, will be removed */
+    /**
+     * @return the property
+     * @deprecated use {@link #getIllustrations()}; read-only, will be removed
+     */
     @Deprecated(forRemoval = true)
     public ReadOnlyListProperty<LiftIllustration> illustrationsProperty() {
         return new ReadOnlyListWrapper<>(this, "illustrations", getIllustrations()).getReadOnlyProperty();
     }
 
-    /** @deprecated use {@link #getSenses()}; read-only, will be removed */
+    /**
+     * @return the property
+     * @deprecated use {@link #getSenses()}; read-only, will be removed
+     */
     @Deprecated(forRemoval = true)
     public ReadOnlyListProperty<LiftSense> subSensesProperty() {
         return new ReadOnlyListWrapper<>(this, "subSenses", getSenses()).getReadOnlyProperty();
     }
 
-    /** @deprecated use {@link #getReversals()}; read-only, will be removed */
+    /**
+     * @return the property
+     * @deprecated use {@link #getReversals()}; read-only, will be removed
+     */
     @Deprecated(forRemoval = true)
     public ReadOnlyListProperty<LiftReversal> reversalsProperty() {
         return new ReadOnlyListWrapper<>(this, "reversals", getReversals()).getReadOnlyProperty();
     }
 
+    /**
+     * A new, detached sense.
+     *
+     * @return the sense
+     */
     public static LiftSense create() {
         return new LiftSense();
     }

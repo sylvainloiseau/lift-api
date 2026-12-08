@@ -25,10 +25,20 @@ public record LatexCompilation(
     Integer errorLine
 ) {
 
+    /**
+     * The first error of the log, on failure.
+     *
+     * @return the error; empty on success
+     */
     public Optional<String> firstError() {
         return Optional.ofNullable(error);
     }
 
+    /**
+     * The line of the .tex the first error is on.
+     *
+     * @return the line, when the log gives it
+     */
     public Optional<Integer> firstErrorLine() {
         return Optional.ofNullable(errorLine);
     }

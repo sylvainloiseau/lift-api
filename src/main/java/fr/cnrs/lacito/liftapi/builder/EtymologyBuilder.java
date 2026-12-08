@@ -24,6 +24,11 @@ public class EtymologyBuilder
 
     /**
      * Create an etymology builder with the given type and source.
+     *
+     * @param dictionary the dictionary the component is built for
+     * @param parent the component the new one is added to
+     * @param type the type, an id of its range
+     * @param source the source
      */
     protected EtymologyBuilder(
         LiftDictionary dictionary,
@@ -46,6 +51,10 @@ public class EtymologyBuilder
 
     /**
      * Add a form (etymological form) in the specified language.
+     *
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      */
     public EtymologyBuilder addForm(String language, String text) {
         if (language == null || text == null) {
@@ -59,6 +68,9 @@ public class EtymologyBuilder
 
     /**
      * Add a form.
+     *
+     * @param form the form
+     * @return this builder
      */
     public EtymologyBuilder addForm(Form form) {
         if (form == null) {
@@ -70,6 +82,10 @@ public class EtymologyBuilder
 
     /**
      * Add a gloss (description) in the specified language.
+     *
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      */
     public EtymologyBuilder addGloss(String language, String text) {
         if (language == null || text == null) {
@@ -83,6 +99,9 @@ public class EtymologyBuilder
 
     /**
      * Add a gloss.
+     *
+     * @param gloss the gloss
+     * @return this builder
      */
     public EtymologyBuilder addGloss(Form gloss) {
         if (gloss == null) {
@@ -92,6 +111,12 @@ public class EtymologyBuilder
         return this;
     }
 
+    /**
+     * The type of the etymology.
+     *
+     * @param type an id of the etymology range
+     * @return this builder
+     */
     public EtymologyBuilder withType(String type) {
         if (type == null || type.isBlank()) throw new IllegalArgumentException("Type cannot be null or empty.");
         super.withType(typeFeature(dictionary.getHeader().getEtymologyTypeManager(), type));

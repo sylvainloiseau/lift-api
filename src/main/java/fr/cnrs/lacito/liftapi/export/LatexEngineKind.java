@@ -5,7 +5,13 @@ import java.util.Optional;
 
 /** The TeX engines that compile the export: both support fontspec and polyglossia. */
 public enum LatexEngineKind {
+    /**
+     * XeLaTeX.
+     */
     XELATEX("xelatex", "XeLaTeX"),
+    /**
+     * LuaLaTeX.
+     */
     LUALATEX("lualatex", "LuaLaTeX");
 
     private final String command;
@@ -16,17 +22,30 @@ public enum LatexEngineKind {
         this.displayName = displayName;
     }
 
-    /** The program's name, without extension: {@code xelatex}, {@code lualatex}. */
+    /**
+     * The program's name, without extension: {@code xelatex}, {@code lualatex}.
+     *
+     * @return the command
+     */
     public String command() {
         return command;
     }
 
-    /** The name to show: {@code XeLaTeX}, {@code LuaLaTeX}. */
+    /**
+     * The name to show: {@code XeLaTeX}, {@code LuaLaTeX}.
+     *
+     * @return the display name
+     */
     public String displayName() {
         return displayName;
     }
 
-    /** The kind named {@code xelatex} or {@code lualatex}, in any case. */
+    /**
+     * The kind named {@code xelatex} or {@code lualatex}, in any case.
+     *
+     * @param name the name, in any case; may be null
+     * @return the kind, or empty for another name
+     */
     public static Optional<LatexEngineKind> parse(String name) {
         if (name == null) return Optional.empty();
         String n = name.trim().toLowerCase(Locale.ROOT);

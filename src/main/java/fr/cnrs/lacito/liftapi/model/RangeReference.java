@@ -19,6 +19,9 @@ import java.util.Optional;
  */
 public record RangeReference(FeatureSet range) implements TraitSpecification {
 
+    /**
+     * Checks that the range is not {@code null}.
+     */
     public RangeReference {
         Objects.requireNonNull(range, "range");
     }

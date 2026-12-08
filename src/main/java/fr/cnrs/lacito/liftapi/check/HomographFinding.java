@@ -9,5 +9,7 @@ package fr.cnrs.lacito.liftapi.check;
 public sealed interface HomographFinding extends Finding permits HomographNumberingIssue, HomographFormMissing {
 
     /// The homograph language: the object language whose forms make the homographs.
+    ///
+    /// @return the homograph language
     String language();
 }

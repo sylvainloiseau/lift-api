@@ -820,6 +820,8 @@ public final class LiftHeader extends AbstractLiftRoot {
 
     /**
      * Returns the field definitions, as a live read-only view.
+     *
+     * @return the field definitions
      */
     public ObservableList<LiftFieldAndTraitDefinition> getFieldsDefinitions() {
         return new FilteredList<>(definitionsView,
@@ -828,6 +830,9 @@ public final class LiftHeader extends AbstractLiftRoot {
 
     /**
      * Returns the field definitions for the given target, as a live read-only view.
+     *
+     * @param target the kind of component
+     * @return the field definitions for it
      */
     public ObservableList<LiftFieldAndTraitDefinition> getFieldsDefinitionsFor(LiftFieldAndTraitDefinitionTarget target) {
         return new FilteredList<>(definitionsView,
@@ -836,6 +841,8 @@ public final class LiftHeader extends AbstractLiftRoot {
 
     /**
      * Returns the trait definitions, as a live read-only view.
+     *
+     * @return the trait definitions
      */
     public ObservableList<LiftFieldAndTraitDefinition> getTraitsDefinitions() {
         return new FilteredList<>(definitionsView,
@@ -844,6 +851,9 @@ public final class LiftHeader extends AbstractLiftRoot {
 
     /**
      * Returns the trait definitions for the given target, as a live read-only view.
+     *
+     * @param target the kind of component
+     * @return the trait definitions for it
      */
     public ObservableList<LiftFieldAndTraitDefinition> getTraitsDefinitionsFor(LiftFieldAndTraitDefinitionTarget target) {
         return new FilteredList<>(definitionsView,
@@ -873,6 +883,8 @@ public final class LiftHeader extends AbstractLiftRoot {
      * {@link #addFieldOrTraitDefinition}). To find what a trait name refers to without
      * declaring it, use {@link #resolveTraitSpecification(String)}.
      *
+     * @param id the name of the definition
+     * @return the definition
      * @throws IllegalArgumentException if a field definition has that name
      */
     public LiftFieldAndTraitDefinition declareTraitDefinition(String id) {
@@ -891,6 +903,8 @@ public final class LiftHeader extends AbstractLiftRoot {
      * the fields of that name are rebound to it. To find what a field name refers to
      * without declaring it, use {@link #resolveFieldSpecification(String)}.
      *
+     * @param id the name of the definition
+     * @return the definition
      * @throws IllegalArgumentException if a trait definition has that name
      */
     public LiftFieldAndTraitDefinition declareFieldDefinition(String id) {
@@ -1100,30 +1114,65 @@ public final class LiftHeader extends AbstractLiftRoot {
         void apply();
     }
 
+    /**
+     * The built-in range of the parts of speech ({@code grammatical-info}).
+     *
+     * @return the feature set
+     */
     public FeatureSet getGrammaticalInfoManager() {
         return grammaticalInfoManager;
     }
 
+    /**
+     * The built-in range of the note types ({@code note-type}).
+     *
+     * @return the feature set
+     */
     public FeatureSet getNoteTypeManager() {
         return noteTypesManager;
     }
 
+    /**
+     * The built-in range of the relation types ({@code lexical-relation}).
+     *
+     * @return the feature set
+     */
     public FeatureSet getRelationTypeManager() {
         return relationTypesManager;
     }
 
+    /**
+     * The built-in range of the reversal types ({@code reversal-type}).
+     *
+     * @return the feature set
+     */
     public FeatureSet getInverseTypeManager() {
         return inverseTypesManager;
     }
 
+    /**
+     * The built-in range of the etymology types ({@code etymology}).
+     *
+     * @return the feature set
+     */
     public FeatureSet getEtymologyTypeManager() {
         return etymologyTypesManager;
     }
 
+    /**
+     * The built-in range of the translation types ({@code translation-type}).
+     *
+     * @return the feature set
+     */
     public FeatureSet getTranslationTypeManager() {
         return translationTypesManager;
     }
 
+    /**
+     * The built-in range of the annotation types ({@code annotation-type}).
+     *
+     * @return the feature set
+     */
     public FeatureSet getAnnotationTypeManager() {
         return annotationTypesManager;
     }

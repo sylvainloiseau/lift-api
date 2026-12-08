@@ -26,8 +26,12 @@ import javafx.collections.ObservableList;
  */
 public final class Form implements HasAnnotation {
 
+    /**
+     * An empty form, in no language.
+     */
     public static final Form EMPTY_FORM = new Form("");
 
+    /** The language of this form, read-only. */
     protected final String lang;
     private String toText = null;
     private String toPlainText = null;
@@ -50,6 +54,13 @@ public final class Form implements HasAnnotation {
     private boolean syncingFromProperty = false;
     private boolean syncingFromModel = false;
 
+    /**
+     * A form in a language, with its text.
+     *
+     * @param lang the language, not empty
+     * @param text the text, with its {@code <span>} markup
+     * @throws IllegalArgumentException if the language or the text is {@code null}, or the language is empty
+     */
     public Form(String lang, String text) {
         if (lang == null) throw new IllegalArgumentException(
             "lang cannot be null"
@@ -76,6 +87,11 @@ public final class Form implements HasAnnotation {
         changeText(text);
     }
 
+    /**
+     * An empty form in a language.
+     *
+     * @param lang the language
+     */
     public Form(String lang) {
         this.lang = lang;
         this.langProperty = new ReadOnlyStringWrapper(this, "lang", lang);
@@ -101,6 +117,11 @@ public final class Form implements HasAnnotation {
         return langProperty.getReadOnlyProperty();
     }
 
+    /**
+     * The text, with its markup: setting it changes the form (see {@link #changeText(String)}).
+     *
+     * @return the property
+     */
     public StringProperty textProperty() {
         return textProperty;
     }
@@ -109,6 +130,8 @@ public final class Form implements HasAnnotation {
      * Append a piece of text. For building a form (the XML reader), before it is added to
      * a multitext: this is not reported as a change. To edit a form, use
      * {@link #changeText(String)} or {@link #textProperty()}.
+     *
+     * @param string the text appended
      */
     public void append(String string) {
         DefinitionGuard.requireWritable(this);
@@ -118,6 +141,8 @@ public final class Form implements HasAnnotation {
 
     /**
      * Open a nested span; see {@link #append(String)} and {@link #pop()}.
+     *
+     * @param span the span opened
      */
     public void append(TextSpan span) {
         DefinitionGuard.requireWritable(this);
@@ -126,6 +151,9 @@ public final class Form implements HasAnnotation {
         textSpanNumber += 1;
     }
 
+    /**
+     * Closes the span opened last; see {@link #append(TextSpan)}.
+     */
     public void pop() {
         this.current.pop();
     }
@@ -137,6 +165,8 @@ public final class Form implements HasAnnotation {
      *
      * While {@link #append(TextSpan)} is pushing spans, this is the span being filled,
      * not the root.
+     *
+     * @return the innermost open span
      */
     public TextSpan getTextSpanRoot() {
         return current.peek();
@@ -155,6 +185,8 @@ public final class Form implements HasAnnotation {
     /**
      * Returns only the textual content, stripping all {@code <span>} markup.
      * Use this for UI display; use {@link #toString()} for serialization.
+     *
+     * @return the plain text
      */
     public String toPlainText() {
         if (toPlainText == null) {
@@ -170,6 +202,8 @@ public final class Form implements HasAnnotation {
      * {@code <span>}s included. {@link #changeText(String)} parses it back into the same
      * spans, which is why it is the value reported for a change of text
      * ({@link ModelProperty#FORM_TEXT}).
+     *
+     * @return the text with its markup
      */
     public String getMarkup() {
         StringBuffer strb = new StringBuffer();
@@ -266,6 +300,8 @@ public final class Form implements HasAnnotation {
     /**
      * Whether this form has annotations; unlike {@link #getAnnotations()}, it does
      * not allocate anything.
+     *
+     * @return whether there are annotations
      */
     public boolean hasAnnotations() {
         return annotations != null && !annotations.isEmpty();
@@ -296,6 +332,11 @@ public final class Form implements HasAnnotation {
         return result;
     }
 
+    /**
+     * Replaces the text of this form, parsing its {@code <span>} markup; reported as a change.
+     *
+     * @param input the new text, with its markup
+     */
     public void changeText(String input) {
 
         DefinitionGuard.requireWritable(this);

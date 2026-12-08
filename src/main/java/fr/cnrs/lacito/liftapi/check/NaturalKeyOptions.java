@@ -34,6 +34,9 @@ public record NaturalKeyOptions(
         EnumSet.of(NaturalKey.FORM_GLOSS),
         FormSource.CITATION_OR_LEXICAL_UNIT, Set.of(), Set.of(), TextNormalization.WHITESPACE_NFC);
 
+    /// Checks the components and copies the sets; `null` language sets mean all languages.
+    ///
+    /// @throws IllegalArgumentException if no key is given
     public NaturalKeyOptions {
         Objects.requireNonNull(keys, "keys");
         Objects.requireNonNull(formSource, "formSource");
@@ -46,26 +49,51 @@ public record NaturalKeyOptions(
         metaLanguages = metaLanguages == null ? Set.of() : Set.copyOf(metaLanguages);
     }
 
+    /// These options, with these natural keys.
+    ///
+    /// @param keys the keys checked, at least one
+    /// @return new options
     public NaturalKeyOptions withKeys(Set<NaturalKey> keys) {
         return new NaturalKeyOptions(keys, formSource, objectLanguages, metaLanguages, normalization);
     }
 
+    /// These options, with these natural keys.
+    ///
+    /// @param first a key checked
+    /// @param others the other keys checked
+    /// @return new options
     public NaturalKeyOptions withKeys(NaturalKey first, NaturalKey... others) {
         return withKeys(EnumSet.of(first, others));
     }
 
+    /// These options, with this form source.
+    ///
+    /// @param formSource which form of an entry the keys take
+    /// @return new options
     public NaturalKeyOptions withFormSource(FormSource formSource) {
         return new NaturalKeyOptions(keys, formSource, objectLanguages, metaLanguages, normalization);
     }
 
+    /// These options, with these object languages.
+    ///
+    /// @param objectLanguages the languages of the forms; empty for all
+    /// @return new options
     public NaturalKeyOptions withObjectLanguages(Set<String> objectLanguages) {
         return new NaturalKeyOptions(keys, formSource, objectLanguages, metaLanguages, normalization);
     }
 
+    /// These options, with these meta languages.
+    ///
+    /// @param metaLanguages the languages of the glosses; empty for all
+    /// @return new options
     public NaturalKeyOptions withMetaLanguages(Set<String> metaLanguages) {
         return new NaturalKeyOptions(keys, formSource, objectLanguages, metaLanguages, normalization);
     }
 
+    /// These options, with this normalization.
+    ///
+    /// @param normalization how forms and glosses are compared
+    /// @return new options
     public NaturalKeyOptions withNormalization(TextNormalization normalization) {
         return new NaturalKeyOptions(keys, formSource, objectLanguages, metaLanguages, normalization);
     }

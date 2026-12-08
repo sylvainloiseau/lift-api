@@ -13,10 +13,16 @@ import java.util.List;
  */
 public record LatexExportWarning(Kind kind, String message, int count, List<String> examples) {
 
+    /**
+     * Copies the list of examples.
+     */
     public LatexExportWarning {
         examples = List.copyOf(examples);
     }
 
+    /**
+     * What a warning is about.
+     */
     public enum Kind {
         /** A language of the dictionary has no polyglossia name. */
         LANGUAGE_NOT_MAPPED,

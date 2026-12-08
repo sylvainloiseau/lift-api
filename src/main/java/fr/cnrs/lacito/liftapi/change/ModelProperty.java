@@ -250,11 +250,15 @@ public final class ModelProperty<T> {
     }
 
     /// Every constant, in declaration order.
+    ///
+    /// @return the constants, in a read-only list
     public static List<ModelProperty<?>> values() {
         return ALL;
     }
 
     /// A stable name, the same as the JavaFX property's name where there is one.
+    ///
+    /// @return the name of the property
     public String name() {
         return name;
     }

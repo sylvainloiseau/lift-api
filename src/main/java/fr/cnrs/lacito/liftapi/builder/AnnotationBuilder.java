@@ -21,6 +21,9 @@ public class AnnotationBuilder extends AbstractLiftElementBuilder<LiftAnnotation
 
     /**
      * Create an annotation builder.
+     *
+     * @param dictionary the dictionary the component is built for
+     * @param parent the component the new one is added to
      */
     protected AnnotationBuilder(LiftDictionary dictionary, HasAnnotation parent) {
         this(dictionary, parent, "default");
@@ -28,12 +31,22 @@ public class AnnotationBuilder extends AbstractLiftElementBuilder<LiftAnnotation
 
     /**
      * Create an annotation builder with the given name.
+     *
+     * @param dictionary the dictionary the component is built for
+     * @param parent the component the new one is added to
+     * @param name the name
      */
     protected AnnotationBuilder(LiftDictionary dictionary, HasAnnotation parent, String name) {
         super(new LiftAnnotation(), dictionary, parent);
         this.withType(name);
     }
 
+    /**
+     * The type (name) of the annotation.
+     *
+     * @param type an id of the annotation-type range
+     * @return this builder
+     */
     public AnnotationBuilder withType(String type) {
         // An empty name is a valid attribute value: files have such annotations.
         if (type == null) throw new IllegalArgumentException("Type cannot be null.");
@@ -48,6 +61,9 @@ public class AnnotationBuilder extends AbstractLiftElementBuilder<LiftAnnotation
 
     /**
      * Set the annotation value.
+     *
+     * @param value the value
+     * @return this builder
      */
     public AnnotationBuilder withValue(String value) {
         if (value != null) {
@@ -58,6 +74,9 @@ public class AnnotationBuilder extends AbstractLiftElementBuilder<LiftAnnotation
 
     /**
      * Set who added this annotation.
+     *
+     * @param who who made the annotation
+     * @return this builder
      */
     public AnnotationBuilder withWho(String who) {
         if (who != null) {
@@ -68,6 +87,9 @@ public class AnnotationBuilder extends AbstractLiftElementBuilder<LiftAnnotation
 
     /**
      * Set when this annotation was added.
+     *
+     * @param when when the annotation was made
+     * @return this builder
      */
     public AnnotationBuilder withWhen(String when) {
         if (when != null) {

@@ -19,6 +19,13 @@ public abstract sealed class AbstractLiftElementWithFieldAndNoteBuilder<T extend
     permits ExampleBuilder, AbstractLiftElementWithFieldAndNoteAndIdBuilder
     {
     
+    /**
+     * For the subclasses: see {@link AbstractLiftElementBuilder#AbstractLiftElementBuilder}.
+     *
+     * @param element the component to build
+     * @param dictionary the dictionary the component is built for
+     * @param parent the component the built one is added to
+     */
     protected AbstractLiftElementWithFieldAndNoteBuilder(T element, LiftDictionary dictionary, U parent) {
         super(element, dictionary, parent);
     }
@@ -26,6 +33,10 @@ public abstract sealed class AbstractLiftElementWithFieldAndNoteBuilder<T extend
     /**
      * Add a note with type, language, and text.
      *
+     * @param type the type, an id of its range
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      * @throws IllegalArgumentException if the element built is not an instance of HasNote.
      */
     public AbstractLiftElementWithFieldAndNoteBuilder<T, U> addNote(
@@ -46,6 +57,9 @@ public abstract sealed class AbstractLiftElementWithFieldAndNoteBuilder<T extend
     /**
      * Add a note via nested builder configuration.
      *
+     * @param config sets up the builder of the new note
+     * @param type the type, an id of its range
+     * @return this builder
      * @throws IllegalArgumentException if the element built is not an instance of HasNote.
      */
     public AbstractLiftElementWithFieldAndNoteBuilder<T, U> addNote(Consumer<NoteBuilder> config, String type) {

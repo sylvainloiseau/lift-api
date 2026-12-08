@@ -22,6 +22,10 @@ public final class TranslationBuilder extends AbstractLiftElementBuilder<LiftTra
     /**
      * Create a translation with a type, created in the header's translation-type range
      * if not declared there yet.
+     *
+     * @param dictionary the dictionary the component is built for
+     * @param parent the component the new one is added to
+     * @param type the type, an id of its range
      */
     protected TranslationBuilder(LiftDictionary dictionary, LiftExample parent, String type) {
         this(
@@ -31,6 +35,13 @@ public final class TranslationBuilder extends AbstractLiftElementBuilder<LiftTra
         );
     }
 
+    /**
+     * A builder of a translation of this type.
+     *
+     * @param dictionary the dictionary the translation is built for
+     * @param parent the example the translation is added to
+     * @param type the translation type
+     */
     protected TranslationBuilder(LiftDictionary dictionary, LiftExample parent, Feature type) {
         super(LiftTranslation.create(type), dictionary, parent);
     }
@@ -42,6 +53,10 @@ public final class TranslationBuilder extends AbstractLiftElementBuilder<LiftTra
 
     /**
      * Add text in the specified language.
+     *
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      */
     public TranslationBuilder addText(String language, String text) {
         if (language == null || text == null) {
@@ -53,6 +68,9 @@ public final class TranslationBuilder extends AbstractLiftElementBuilder<LiftTra
 
     /**
      * Add text.
+     *
+     * @param text the text
+     * @return this builder
      */
     public TranslationBuilder addText(Form text) {
         if (text == null) {

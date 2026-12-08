@@ -23,6 +23,10 @@ public class NoteBuilder extends AbstractLiftElementWithFieldBuilder<LiftNote, H
 
     /**
      * Create a note with a type.
+     *
+     * @param dictionary the dictionary the component is built for
+     * @param parent the component the new one is added to
+     * @param type the type, an id of its range
      */
     protected NoteBuilder(LiftDictionary dictionary, HasNote parent, String type) {
         super(LiftNote.create(), dictionary, parent);
@@ -32,6 +36,10 @@ public class NoteBuilder extends AbstractLiftElementWithFieldBuilder<LiftNote, H
 
     /**
      * Add text in the specified language.
+     *
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      */
     public NoteBuilder addText(String language, String text) {
         if (language == null || text == null) {
@@ -43,6 +51,9 @@ public class NoteBuilder extends AbstractLiftElementWithFieldBuilder<LiftNote, H
 
     /**
      * Add text.
+     *
+     * @param text the text
+     * @return this builder
      */
     public NoteBuilder addText(Form text) {
         if (text == null) {
@@ -52,6 +63,12 @@ public class NoteBuilder extends AbstractLiftElementWithFieldBuilder<LiftNote, H
         return this;
     }
 
+    /**
+     * The type of the note.
+     *
+     * @param type an id of the note-type range
+     * @return this builder
+     */
     public NoteBuilder withType(String type) {
         if (type == null || type.isBlank()) throw new IllegalArgumentException("Type cannot be null or empty.");
         // Create the type on demand, as this builder's own constructor already does.

@@ -28,6 +28,7 @@ public record HomographOptions(
         FormSource.CITATION_OR_LEXICAL_UNIT, TextNormalization.WHITESPACE_NFC, MorphTypeMarking.IGNORE,
         RenumberingStrategy.MINIMAL_CHANGE);
 
+    /// Checks that no component but the language is `null`.
     public HomographOptions {
         Objects.requireNonNull(formSource, "formSource");
         Objects.requireNonNull(normalization, "normalization");
@@ -36,26 +37,49 @@ public record HomographOptions(
     }
 
     /// The default options, for the forms in this language.
+    ///
+    /// @param language the homograph language
+    /// @return new options
     public static HomographOptions forLanguage(String language) {
         return DEFAULT.withLanguage(language);
     }
 
+    /// These options, with this homograph language.
+    ///
+    /// @param language the homograph language, or `null` for the only object language
+    /// @return new options
     public HomographOptions withLanguage(String language) {
         return new HomographOptions(language, formSource, normalization, morphTypeMarking, renumbering);
     }
 
+    /// These options, with this form source.
+    ///
+    /// @param formSource which form of an entry is compared
+    /// @return new options
     public HomographOptions withFormSource(FormSource formSource) {
         return new HomographOptions(language, formSource, normalization, morphTypeMarking, renumbering);
     }
 
+    /// These options, with this normalization.
+    ///
+    /// @param normalization how the forms are compared
+    /// @return new options
     public HomographOptions withNormalization(TextNormalization normalization) {
         return new HomographOptions(language, formSource, normalization, morphTypeMarking, renumbering);
     }
 
+    /// These options, with this morph-type marking.
+    ///
+    /// @param morphTypeMarking whether the symbols of the morph type are part of the form
+    /// @return new options
     public HomographOptions withMorphTypeMarking(MorphTypeMarking morphTypeMarking) {
         return new HomographOptions(language, formSource, normalization, morphTypeMarking, renumbering);
     }
 
+    /// These options, with this renumbering strategy.
+    ///
+    /// @param renumbering how the numbers are suggested and set
+    /// @return new options
     public HomographOptions withRenumbering(RenumberingStrategy renumbering) {
         return new HomographOptions(language, formSource, normalization, morphTypeMarking, renumbering);
     }

@@ -53,11 +53,17 @@ public final class MultiText
     implements HasAnnotation
     {
 
+    /**
+     * The registry of the dictionary this text belongs to, if any.
+     */
     protected LiftDictionaryRegistry registry;
 
     /** The forms, by language: a map, their order is not data. */
     private final ObservableMap<String, Form> lang2FormMap = FXCollections.observableHashMap();
     private ObservableMap<String, Form> formsView;
+    /**
+     * The empty set of languages.
+     */
     protected static final Set<String> EMPTY_LANG_SET =
         Collections.unmodifiableSet(new HashSet<>());
     // Allocated on the first annotation, or the first call to getAnnotations(): there
@@ -73,24 +79,47 @@ public final class MultiText
 
     private LiftDictionaryLanguagesManager languageManager;
 
+    /**
+     * An empty multitext of a component.
+     *
+     * @param parent the component this text belongs to
+     */
     public MultiText(AbstractLiftRoot parent) {
         this.parent = parent;
     }
 
+    /**
+     * The component this text belongs to.
+     *
+     * @return the component
+     */
     public AbstractLiftRoot getParent() {
         return parent;
     }
 
+    /**
+     * Whether this multitext has no form.
+     *
+     * @return whether it is empty
+     */
     public boolean isEmpty() {
         return lang2FormMap.isEmpty();
     }
 
+    /**
+     * The form in a language.
+     *
+     * @param lang the language; may be {@code null}
+     * @return the form, if there is one
+     */
     public Optional<Form> getForm(String lang) {
         if (lang == null) return Optional.empty();
         return Optional.ofNullable(lang2FormMap.get(lang));
     }
 
     /**
+     * The forms, in all languages.
+     *
      * @return the forms, read-only; change them with {@link #add(Form)},
      *         {@link #removeForm(String)} or {@link #formTextProperty(String)}
      */
@@ -110,6 +139,8 @@ public final class MultiText
     /**
      * Whether this multitext has annotations; unlike {@link #getAnnotations()}, it does
      * not allocate anything.
+     *
+     * @return whether there are annotations
      */
     public boolean hasAnnotations() {
         return annotations != null && !annotations.isEmpty();
@@ -128,10 +159,22 @@ public final class MultiText
         return annotations == null ? java.util.List.of() : annotations;
     }
 
+    /**
+     * Whether this multitext has a form in a language.
+     *
+     * @param lang the language
+     * @return whether it has one
+     */
     public boolean containsLang(String lang) {
         return lang2FormMap.containsKey(lang);
     }
 
+    /**
+     * Removes the form in a language.
+     *
+     * @param lang the language
+     * @throws IllegalArgumentException if there is no form in this language
+     */
     public void removeForm(String lang) {
 
         DefinitionGuard.requireWritable(this);
@@ -158,11 +201,23 @@ public final class MultiText
         }
     }
 
+    /**
+     * The languages of the forms.
+     *
+     * @return a read-only set of the languages
+     */
     public Set<String> getLangs() {
         if (isEmpty()) return EMPTY_LANG_SET;
         return Collections.unmodifiableSet(lang2FormMap.keySet());
     }
 
+    /**
+     * Adds a form, in a language this multitext has no form in yet.
+     *
+     * @param f the form, which belongs to no other multitext
+     * @throws IllegalArgumentException if the dictionary does not declare its language, or the form belongs to another multitext
+     * @throws DuplicateLangException if there is already a form in this language
+     */
     public void add(Form f) {
 
         DefinitionGuard.requireWritable(this);
@@ -249,6 +304,8 @@ public final class MultiText
 
     /**
      * The forms by language, as a read-only observable map.
+     *
+     * @return the forms by language
      */
     public ObservableMap<String, Form> getFormsByLanguage() {
         if (formsView == null) formsView = FXCollections.unmodifiableObservableMap(lang2FormMap);
@@ -256,6 +313,7 @@ public final class MultiText
     }
 
     /**
+     * @return the property
      * @deprecated use {@link #getFormsByLanguage()}, which is observable; this returns a
      *             read-only property over it, and will be removed
      */
@@ -267,6 +325,9 @@ public final class MultiText
     /**
      * A bidirectional JavaFX property for the text of a given language form.
      * Setting it updates the underlying {@link MultiText} by adding/updating/removing the {@link Form}.
+     *
+     * @param lang the language
+     * @return the property
      */
     public StringProperty formTextProperty(String lang) {
         if (lang == null) return new SimpleStringProperty("");
@@ -378,6 +439,11 @@ public final class MultiText
         this.uuid = uuid;
     }
 
+    /**
+     * The internal UUID of this text, set while it is registered in a dictionary.
+     *
+     * @return the UUID, or {@code null}
+     */
     public UUID getUUID() {
         return uuid;
     }

@@ -27,6 +27,7 @@ public enum RenumberingStrategy {
     /// The numbers of the members of a homograph set, in the order of the set.
     ///
     /// @param set the homograph set, in document order
+    /// @return the number of each member, in the order of the set; empty for no number
     public List<Optional<Integer>> numbers(List<EntryMember> set) {
         int n = set.size();
         if (n == 1) {

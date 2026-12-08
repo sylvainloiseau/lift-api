@@ -140,7 +140,22 @@
                 <version>3.11.2</version>
                 <configuration>
                     <linksource>true</linksource>
-                    </configuration>
+                    <!-- The API documentation is complete: a missing @param or @return, an
+                         undocumented public member or a broken link fails the build. -->
+                    <failOnWarnings>true</failOnWarnings>
+                </configuration>
+                <executions>
+                    <!-- Javadoc runs in every "mvn verify" (and install), not only in the
+                         release build: a documentation error is found before a tag is pushed.
+                         "mvn test" and "mvn package" do not run it. -->
+                    <execution>
+                        <id>check-javadoc</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>javadoc-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

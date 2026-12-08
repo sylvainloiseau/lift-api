@@ -23,7 +23,7 @@ public final class Feature extends AbstractExtensibleWithField {
     /** Declared in the {@code <range>} of the {@code .lift} file, overriding an external ranges file. */
     private boolean declaredInline;
 
-    /**
+    /*
      * Whether its range declares it: false for a bare feature the reader or a builder
      * created for a value a component uses and the range does not declare.
      */
@@ -43,6 +43,11 @@ public final class Feature extends AbstractExtensibleWithField {
         this.parentFeatureSet = parent;
     }
 
+    /**
+     * The feature set this feature belongs to.
+     *
+     * @return the feature set
+     */
     public FeatureSet getParent() {
         return parentFeatureSet;
     }
@@ -71,6 +76,8 @@ public final class Feature extends AbstractExtensibleWithField {
     /**
      * The id, read-only: it changes through {@link FeatureSet#changeFeatureId}, which
      * keeps the feature set's index in step.
+     *
+     * @return the property
      */
     public ReadOnlyObjectProperty<String> idProperty() {
         return id.getReadOnlyProperty();
@@ -94,7 +101,11 @@ public final class Feature extends AbstractExtensibleWithField {
         superOrdinateFeature.set(parent);
     }
 
-    /** The parent of this feature in its set's hierarchy; {@code null} for none. */
+    /**
+     * The parent of this feature in its set's hierarchy; {@code null} for none.
+     *
+     * @return the property
+     */
     public ObjectProperty<Feature> superordinateFeatureProperty() {
         return superOrdinateFeature;
     }
@@ -117,7 +128,11 @@ public final class Feature extends AbstractExtensibleWithField {
         this.guid.set(guid);
     }
 
-    /** The guid; {@code null} when there is none. */
+    /**
+     * The guid; {@code null} when there is none.
+     *
+     * @return the property
+     */
     public ObjectProperty<String> guidProperty() {
         return guid;
     }
@@ -164,6 +179,8 @@ public final class Feature extends AbstractExtensibleWithField {
      * range elements, and is written back after the reference. Always {@code false} for
      * the features the external file declares, and for the bare features created for a
      * value the range does not declare.
+     *
+     * @return whether it was declared inline
      */
     public boolean isDeclaredInline() {
         return declaredInline;
@@ -182,12 +199,18 @@ public final class Feature extends AbstractExtensibleWithField {
      * value a component uses and its range does not declare (a note type, a part of
      * speech, a trait value...). It is read-only and is not written - the reload creates it
      * the same way - until {@link LiftHeader#declareFeature(Feature)}.
+     *
+     * @return whether it is declared
      */
     public boolean isDeclared() {
         return declared.get();
     }
 
-    /** Whether the range declares this feature, read-only: see {@link #isDeclared()}. */
+    /**
+     * Whether the range declares this feature, read-only: see {@link #isDeclared()}.
+     *
+     * @return the property
+     */
     public ReadOnlyObjectProperty<Boolean> declaredProperty() {
         return declared.getReadOnlyProperty();
     }

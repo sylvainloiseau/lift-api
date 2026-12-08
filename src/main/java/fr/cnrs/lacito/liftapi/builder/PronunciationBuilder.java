@@ -19,12 +19,22 @@ import fr.cnrs.lacito.liftapi.model.LiftPronunciation;
  */
 public class PronunciationBuilder extends AbstractLiftElementWithFieldBuilder<LiftPronunciation, HasPronunciation> {
 
+    /**
+     * A builder of a pronunciation.
+     *
+     * @param dictionary the dictionary the pronunciation is built for
+     * @param parent the entry or variant the pronunciation is added to
+     */
     protected PronunciationBuilder(LiftDictionary dictionary, HasPronunciation parent) {
         super(LiftPronunciation.create(), dictionary, parent);
     }
 
     /**
      * Add a pronunciation form in the specified language.
+     *
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      */
     public PronunciationBuilder withPronunciation(String language, String text) {
         if (language == null || text == null) {
@@ -36,6 +46,9 @@ public class PronunciationBuilder extends AbstractLiftElementWithFieldBuilder<Li
 
     /**
      * Add a pronunciation form.
+     *
+     * @param pronunciation the pronunciation
+     * @return this builder
      */
     public PronunciationBuilder withPronunciation(Form pronunciation) {
         if (pronunciation == null) {

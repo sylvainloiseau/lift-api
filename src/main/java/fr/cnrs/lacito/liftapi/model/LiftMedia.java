@@ -15,12 +15,25 @@ public final class LiftMedia
     private String href;
     private TrackedProperty<String> hrefProperty;
 
+    /**
+     * The pronunciation this media belongs to.
+     */
     protected LiftPronunciation parent;
 
+    /**
+     * The pronunciation this media belongs to.
+     *
+     * @return the parent, or {@code null} when detached
+     */
     public LiftPronunciation getParent() {
         return parent;
     }
 
+    /**
+     * A media of this file.
+     *
+     * @param href the file
+     */
     public LiftMedia(String href) {
         this.href = href;
     }
@@ -40,7 +53,11 @@ public final class LiftMedia
         return hrefProperty != null ? hrefProperty.get() : href;
     }
 
-    /** The {@code href}; {@code null} when there is none. */
+    /**
+     * The {@code href}; {@code null} when there is none.
+     *
+     * @return the property
+     */
     public ObjectProperty<String> hrefProperty() {
         if (hrefProperty == null) {
             hrefProperty = new TrackedProperty<>(this, ModelProperty.HREF, href);

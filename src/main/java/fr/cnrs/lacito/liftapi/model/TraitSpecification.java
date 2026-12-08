@@ -34,6 +34,8 @@ public sealed interface TraitSpecification
     /**
      * The name written on the traits: the name of the definition, the id of the range,
      * or the undeclared name.
+     *
+     * @return the name
      */
     String getName();
 
@@ -41,12 +43,16 @@ public sealed interface TraitSpecification
      * The data model of the values: the one of the definition,
      * {@link LiftFieldAndTraitDefinitionDataModel#FEATURE} for a range,
      * {@link LiftFieldAndTraitDefinitionDataModel#STRING} for an undeclared name.
+     *
+     * @return the data model
      */
     LiftFieldAndTraitDefinitionDataModel getDataModel();
 
     /**
      * The feature set the values come from: the {@code option-range} of the definition,
      * the range itself, or empty for an undeclared name.
+     *
+     * @return the feature set, if any
      */
     Optional<FeatureSet> getResolvedFeatureSet();
 }

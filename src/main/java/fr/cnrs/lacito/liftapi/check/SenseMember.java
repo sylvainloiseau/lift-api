@@ -21,6 +21,7 @@ public record SenseMember(
     Feature partOfSpeech
 ) {
 
+    /// Checks that no component but the part of speech is `null`.
     public SenseMember {
         Objects.requireNonNull(entry, "entry");
         Objects.requireNonNull(sense, "sense");
@@ -29,11 +30,15 @@ public record SenseMember(
     }
 
     /// The id of [#partOfSpeech()], if any.
+    ///
+    /// @return the id of the part of speech
     public Optional<String> partOfSpeechId() {
         return Optional.ofNullable(partOfSpeech).map(Feature::getId);
     }
 
     /// The sense's id, or its guid, or `(sense without id)`: how messages name it.
+    ///
+    /// @return the label of the sense
     public String label() {
         return senseId.or(sense::getGuid).orElse("(sense without id)");
     }

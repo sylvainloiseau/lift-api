@@ -21,6 +21,7 @@ public record EntryMember(
     FormSource formTakenFrom
 ) {
 
+    /// Checks that no component is `null`.
     public EntryMember {
         Objects.requireNonNull(entry, "entry");
         Objects.requireNonNull(entryId, "entryId");
@@ -30,6 +31,8 @@ public record EntryMember(
     }
 
     /// The entry's id, or its guid, or `(entry without id)`: how messages name it.
+    ///
+    /// @return the label of the entry
     public String label() {
         return labelOf(entry);
     }

@@ -18,6 +18,9 @@ import javafx.beans.property.StringProperty;
  */
 public final class LiftAnnotation extends AbstractLiftRoot implements HasType {
 
+    /**
+     * The component, multitext or form this annotation is on.
+     */
     protected HasAnnotation parent;
 
     private final TrackedProperty<Feature> typeProperty =
@@ -30,10 +33,18 @@ public final class LiftAnnotation extends AbstractLiftRoot implements HasType {
         new TrackedStringProperty(this, ModelProperty.ANNOTATION_WHEN, "");
 
 
+    /**
+     * An annotation without a type.
+     */
     public LiftAnnotation() {
 
     }
 
+    /**
+     * An annotation of this type.
+     *
+     * @param element the annotation type
+     */
     public LiftAnnotation(Feature element) {
         typeProperty.set(element);
     }
@@ -41,12 +52,17 @@ public final class LiftAnnotation extends AbstractLiftRoot implements HasType {
     /**
      * Protected: this method is called by the parent when it adopts this annotation.
      * 
-     * @param parent
+     * @param parent the object the annotation is on
      */
     protected void setParent(HasAnnotation parent) {
         this.parent = parent;
     }
 
+    /**
+     * The component, multitext or form this annotation is on.
+     *
+     * @return the parent, or {@code null} when detached
+     */
     public HasAnnotation getParent() {
         return parent;
     }
@@ -57,6 +73,11 @@ public final class LiftAnnotation extends AbstractLiftRoot implements HasType {
         return parent;
     }
 
+    /**
+     * The text of this annotation.
+     *
+     * @return the text
+     */
     public MultiText getText() {
         return getMainMultiText();
     }
@@ -107,6 +128,11 @@ public final class LiftAnnotation extends AbstractLiftRoot implements HasType {
         this.valueProperty.set(v);
     }
 
+    /**
+     * The value of this annotation (its {@code value} attribute), trimmed.
+     *
+     * @return the property
+     */
     public StringProperty valueProperty() {
         return valueProperty;
     }
@@ -122,6 +148,11 @@ public final class LiftAnnotation extends AbstractLiftRoot implements HasType {
         this.whoProperty.set(v);
     }
 
+    /**
+     * Who made this annotation (its {@code who} attribute), trimmed.
+     *
+     * @return the property
+     */
     public StringProperty whoProperty() {
         return whoProperty;
     }
@@ -137,6 +168,11 @@ public final class LiftAnnotation extends AbstractLiftRoot implements HasType {
         this.whenProperty.set(v);
     }
 
+    /**
+     * When this annotation was made (its {@code when} attribute), trimmed.
+     *
+     * @return the property
+     */
     public StringProperty whenProperty() {
         return whenProperty;
     }

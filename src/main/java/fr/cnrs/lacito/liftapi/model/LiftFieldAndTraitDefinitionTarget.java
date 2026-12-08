@@ -11,16 +11,49 @@ import java.util.*;
  * @see <a href="https://github.com/sillsdev/lift-standard/blob/master/lift_15.pdf">LIFT spec p.11</a>
  */
 public enum LiftFieldAndTraitDefinitionTarget {
+    /**
+     * {@code <entry>}.
+     */
     ENTRY("entry"),
+    /**
+     * {@code <sense>}.
+     */
     SENSE("sense"),
+    /**
+     * {@code <example>}.
+     */
     EXAMPLE("example"),
+    /**
+     * {@code <variant>}.
+     */
     VARIANT("variant"),
+    /**
+     * {@code <pronunciation>}.
+     */
     PRONUNCIATION("pronunciation"),
+    /**
+     * {@code <note>}.
+     */
     NOTE("note"),
+    /**
+     * {@code <etymology>}.
+     */
     ETYMOLOGY("etymology"),
+    /**
+     * {@code <relation>}.
+     */
     RELATION("relation"),
+    /**
+     * {@code <reversal>}.
+     */
     REVERSAL("reversal"),
+    /**
+     * {@code <range>}.
+     */
     RANGE("range"),
+    /**
+     * {@code <range-element>}.
+     */
     RANGE_ELEMENT("range-element");
 
     private final String str;
@@ -29,10 +62,22 @@ public enum LiftFieldAndTraitDefinitionTarget {
         this.str = str;
     }
 
+    /**
+     * The token of this target in the {@code class} attribute.
+     *
+     * @return the token
+     */
     public String toStringValue() {
         return str;
     }
 
+    /**
+     * The target of a model class, by its simple name.
+     *
+     * @param className the simple name of the class
+     * @return the target
+     * @throws IllegalArgumentException for a class that is not a target
+     */
     public static LiftFieldAndTraitDefinitionTarget fromClassName(
         String className
     ) {
@@ -54,6 +99,13 @@ public enum LiftFieldAndTraitDefinitionTarget {
         };
     }
 
+    /**
+     * The target of a component.
+     *
+     * @param o the component
+     * @return the target
+     * @throws IllegalArgumentException for a component that is not a target
+     */
     public static LiftFieldAndTraitDefinitionTarget fromType(AbstractLiftRoot o) {
         return switch (o) {
             case LiftEntry _ -> ENTRY;
@@ -73,6 +125,13 @@ public enum LiftFieldAndTraitDefinitionTarget {
         };
     }
 
+    /**
+     * The target of a token, in any case.
+     *
+     * @param str the token
+     * @return the target
+     * @throws IllegalArgumentException for an unknown token
+     */
     public static LiftFieldAndTraitDefinitionTarget fromString(String str) {
         return switch (str.toLowerCase()) {
             case "entry" -> ENTRY;
@@ -92,6 +151,12 @@ public enum LiftFieldAndTraitDefinitionTarget {
         };
     }
 
+    /**
+     * The target of a token of the {@code class} attribute, in any case.
+     *
+     * @param token the token; may be {@code null}
+     * @return the target, or empty for an unknown token
+     */
     public static Optional<LiftFieldAndTraitDefinitionTarget> fromLiftValue(
         String token
     ) {
@@ -105,6 +170,9 @@ public enum LiftFieldAndTraitDefinitionTarget {
 
     /**
      * Parse a space-separated ({@code @class} attribute) value into a set of targets.
+     *
+     * @param classAttr the value of the {@code class} attribute; may be {@code null}
+     * @return the targets
      */
     public static Set<LiftFieldAndTraitDefinitionTarget> parseTargetString(
         String classAttr

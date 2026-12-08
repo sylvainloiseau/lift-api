@@ -21,11 +21,15 @@ public enum HomographProblem {
     }
 
     /// The [Finding#code()] of an issue of this kind.
+    ///
+    /// @return the finding code
     public String code() {
         return code;
     }
 
     /// The [Finding#severity()] of an issue of this kind: all are warnings.
+    ///
+    /// @return the finding severity
     public Severity severity() {
         return Severity.WARNING;
     }

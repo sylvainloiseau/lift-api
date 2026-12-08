@@ -6,11 +6,17 @@ import fr.cnrs.lacito.liftapi.change.ModelProperty;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.ReadOnlyObjectProperty;
 
+/**
+ * A relation to another entry or sense ({@code <relation>}).
+ */
 public final class LiftRelation
     extends AbstractExtensibleWithField
     implements HasType, HasRefId
 {
 
+    /**
+     * The component that holds this relation.
+     */
     protected HasRelations parent;
 
     private final TrackedProperty<Feature> typeProperty;
@@ -23,14 +29,27 @@ public final class LiftRelation
     private Integer order;
     private TrackedProperty<Integer> orderProperty;
 
+    /**
+     * A relation of this type.
+     *
+     * @param type the relation type
+     */
     public LiftRelation(Feature type) {
         this.typeProperty = new TrackedProperty<>(this, ModelProperty.TYPE, type);
     }
 
+    /**
+     * A relation without a type.
+     */
     public LiftRelation() {
         this(null);
     }
 
+    /**
+     * The component that holds this relation.
+     *
+     * @return the parent, or {@code null} when detached
+     */
     public HasRelations getParent() {
         return parent;
     }
@@ -82,6 +101,8 @@ public final class LiftRelation
     }
 
     /**
+     * Sets the {@code order} attribute; reported as a change.
+     *
      * @param order the {@code order} attribute, or {@code null} for none
      */
     public void setOrder(Integer order) {
@@ -94,7 +115,11 @@ public final class LiftRelation
         }
     }
 
-    /** The {@code order} attribute; {@code null} when there is none. */
+    /**
+     * The {@code order} attribute; {@code null} when there is none.
+     *
+     * @return the property
+     */
     public ObjectProperty<Integer> orderProperty() {
         if (orderProperty == null) {
             orderProperty = new TrackedProperty<>(this, ModelProperty.ORDER, order);
@@ -121,7 +146,10 @@ public final class LiftRelation
         References.retarget(this, oldTarget);
     }
 
-    /** @deprecated same as {@link #getRefId()} */
+    /**
+     * @return the referred LIFT id, if any
+     * @deprecated same as {@link #getRefId()}
+     */
     @Deprecated(forRemoval = true)
     public Optional<String> getRefID() {
         return getRefId();
@@ -132,7 +160,11 @@ public final class LiftRelation
         return Optional.ofNullable(refIdProperty != null ? refIdProperty.get() : refId);
     }
 
-    /** The referred LIFT id, read-only: it changes through {@link #setRefId(String)}. */
+    /**
+     * The referred LIFT id, read-only: it changes through {@link #setRefId(String)}.
+     *
+     * @return the property
+     */
     public ReadOnlyObjectProperty<String> refIdProperty() {
         if (refIdProperty == null) {
             refIdProperty = new TrackedProperty<>(this, ModelProperty.REF_ID, refId);
@@ -165,7 +197,11 @@ public final class LiftRelation
         References.retarget(this, oldTarget);
     }
 
-    /** The referred component, read-only: it changes through {@link #setRefObject}. */
+    /**
+     * The referred component, read-only: it changes through {@link #setRefObject}.
+     *
+     * @return the property
+     */
     public ReadOnlyObjectProperty<AbstractIdentifiable> refObjectProperty() {
         if (refObjectProperty == null) {
             refObjectProperty = new TrackedProperty<>(this, ModelProperty.REF_OBJECT, refObject);
@@ -174,14 +210,30 @@ public final class LiftRelation
         return refObjectProperty.getReadOnlyProperty();
     }
 
+    /**
+     * The usage of this relation, in meta languages.
+     *
+     * @return the usage
+     */
     public MultiText getUsage() {
         return getMainMultiText();
     }
 
+    /**
+     * A new, detached relation of this type.
+     *
+     * @param type the relation type
+     * @return the relation
+     */
     public static LiftRelation create(Feature type) {
         return new LiftRelation(type);
     }
 
+    /**
+     * A new, detached relation without a type.
+     *
+     * @return the relation
+     */
     public static LiftRelation create() {
         return new LiftRelation();
     }

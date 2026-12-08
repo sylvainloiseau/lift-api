@@ -35,12 +35,16 @@ public final class LiftTranslation extends AbstractLiftRoot implements HasType {
      *
      * @param type the translation type, an element of the header's
      *        {@code translation-type} range
+     *
+     * @return the translation
      */
     public static LiftTranslation create(Feature type) {
         return new LiftTranslation(type);
     }
 
     /**
+     * The text of this translation.
+     *
      * @return the text of this translation, in one or several meta-languages
      */
     public MultiText getTranslation() {
@@ -84,6 +88,11 @@ public final class LiftTranslation extends AbstractLiftRoot implements HasType {
         return typeProperty.getReadOnlyProperty();
     }
 
+    /**
+     * The example this translation belongs to.
+     *
+     * @return the parent, or {@code null} when detached
+     */
     public LiftExample getParent() {
         return parent;
     }

@@ -58,6 +58,9 @@ public final class HomographCheck {
 
     /// The issues with the homograph numbers of the dictionary.
     ///
+    /// @param dictionary the dictionary checked
+    /// @param options the homograph language and how forms are compared
+    /// @return the issues, one per homograph set and problem, then the entries without a form
     /// @throws IllegalArgumentException if the language of the options is not an object
     ///         language of the dictionary, or if it is `null` and the dictionary has several
     ///         object languages
@@ -85,6 +88,9 @@ public final class HomographCheck {
     ///
     /// The entries without a form in the language keep their number.
     ///
+    /// @param dictionary the dictionary checked
+    /// @param options the homograph language, how forms are compared and the renumbering strategy
+    /// @return the entries whose number changes, with their old and new numbers
     /// @throws IllegalArgumentException as [#find]
     public static List<HomographRenumbering> suggestNumbers(LiftDictionary dictionary, HomographOptions options) {
         Objects.requireNonNull(dictionary, "dictionary");
@@ -112,6 +118,9 @@ public final class HomographCheck {
     /// not know), then by homograph number (the entries without one first), then in
     /// document order. The entries without a form in the language come last.
     ///
+    /// @param dictionary the dictionary whose entries are compared
+    /// @param options the homograph language and how headwords are taken
+    /// @return a comparator of the entries of the dictionary
     /// @throws IllegalArgumentException as [#find]
     /// @see #headwordOrder(LiftDictionary, HomographOptions, Collator)
     public static Comparator<LiftEntry> headwordOrder(LiftDictionary dictionary, HomographOptions options) {
@@ -128,6 +137,10 @@ public final class HomographCheck {
     /// when the comparator is made, and an entry added later comes after the others with
     /// the same headword and number. Unlike the check, it does not skip deleted entries.
     ///
+    /// @param dictionary the dictionary whose entries are compared
+    /// @param options the homograph language and how headwords are taken
+    /// @param collator the collation of the headwords
+    /// @return a comparator of the entries of the dictionary
     /// @throws IllegalArgumentException as [#find]
     public static Comparator<LiftEntry> headwordOrder(LiftDictionary dictionary, HomographOptions options, Collator collator) {
         Objects.requireNonNull(dictionary, "dictionary");
@@ -153,6 +166,9 @@ public final class HomographCheck {
     /// The homograph language the options give: theirs, or the only object language of the
     /// dictionary; empty for a dictionary without object languages (nothing to check).
     ///
+    /// @param dictionary the dictionary checked
+    /// @param options the options, with or without a language
+    /// @return the homograph language; empty when the dictionary has no object language
     /// @throws IllegalArgumentException as [#find]
     public static Optional<String> language(LiftDictionary dictionary, HomographOptions options) {
         LiftDictionaryLanguagesManager objectLanguages = dictionary.getObjectLanguageManager();

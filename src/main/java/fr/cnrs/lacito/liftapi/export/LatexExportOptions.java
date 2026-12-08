@@ -75,6 +75,11 @@ public record LatexExportOptions(
     public static final List<String> KEYS = List.of(TITLE, AUTHOR, THEMATIC, LIST_OF_FIGURES, FIGURES,
         ILLUSTRATIONS, LANGUAGES, SORT_LANGUAGE, MAIN_FONT, FONTS, LATEX_ENGINE, CUSTOM_STYLESHEET);
 
+    /**
+     * Copies the maps, read-only and sorted.
+     *
+     * @throws IllegalArgumentException if the engine is given as a program path
+     */
     public LatexExportOptions {
         polyglossiaLanguages = polyglossiaLanguages == null ? null
             : Collections.unmodifiableMap(new TreeMap<>(polyglossiaLanguages));
@@ -84,7 +89,11 @@ public record LatexExportOptions(
         }
     }
 
-    /** Nothing given: the stylesheets' defaults. */
+    /**
+     * Nothing given: the stylesheets' defaults.
+     *
+     * @return settings with nothing given
+     */
     public static LatexExportOptions defaults() {
         return new LatexExportOptions(null, null, null, null, null, null, null, null, null, null, null, null);
     }
@@ -100,6 +109,8 @@ public record LatexExportOptions(
      * </ul>
      *
      * @param dictionaryFile the dictionary's file, or null
+     * @param dictionary the dictionary to export
+     * @return the settings suggested
      */
     public static LatexExportOptions suggested(LiftDictionary dictionary, Path dictionaryFile) {
         Map<String, String> languages = new TreeMap<>();
@@ -152,6 +163,9 @@ public record LatexExportOptions(
     /**
      * The components of {@code overrides} that are not null replace these; the maps merge
      * per key, so that an override changes one language and keeps the others.
+     *
+     * @param overrides the settings that take precedence; null for none
+     * @return the merged settings
      */
     public LatexExportOptions merge(LatexExportOptions overrides) {
         if (overrides == null) return this;
@@ -182,24 +196,94 @@ public record LatexExportOptions(
         return m;
     }
 
+    /**
+     * These settings with this title.
+     *
+     * @param v the title
+     * @return new settings
+     */
     public LatexExportOptions withTitle(String v) { return merge(only(TITLE, v)); }
+    /**
+     * These settings with this author.
+     *
+     * @param v the author
+     * @return new settings
+     */
     public LatexExportOptions withAuthor(String v) { return merge(only(AUTHOR, v)); }
+    /**
+     * These settings with or without the thematic part.
+     *
+     * @param v whether the thematic part is made; null for the default
+     * @return new settings
+     */
     public LatexExportOptions withThematicDictionary(Boolean v) { return merge(only(THEMATIC, v)); }
+    /**
+     * These settings with or without a list of figures.
+     *
+     * @param v whether a list of figures is made; null for the default
+     * @return new settings
+     */
     public LatexExportOptions withListOfFigures(Boolean v) { return merge(only(LIST_OF_FIGURES, v)); }
+    /**
+     * These settings with or without figures.
+     *
+     * @param v whether the illustrations are shown; null for the default
+     * @return new settings
+     */
     public LatexExportOptions withFigures(Boolean v) { return merge(only(FIGURES, v)); }
+    /**
+     * These settings with this illustration directory.
+     *
+     * @param v the directory of the illustration files
+     * @return new settings
+     */
     public LatexExportOptions withIllustrationDirectory(Path v) { return merge(only(ILLUSTRATIONS, v)); }
+    /**
+     * These settings with this sort language.
+     *
+     * @param v the language whose collation sorts the entries
+     * @return new settings
+     */
     public LatexExportOptions withSortLanguage(String v) { return merge(only(SORT_LANGUAGE, v)); }
+    /**
+     * These settings with this main font.
+     *
+     * @param v the name of the main font
+     * @return new settings
+     */
     public LatexExportOptions withMainFont(String v) { return merge(only(MAIN_FONT, v)); }
+    /**
+     * These settings with this LaTeX engine.
+     *
+     * @param v the engine kind; not a program path
+     * @return new settings
+     */
     public LatexExportOptions withLatexEngine(LatexEngineRequest v) { return merge(only(LATEX_ENGINE, v)); }
+    /**
+     * These settings with this custom stylesheet.
+     *
+     * @param v the custom stylesheet, which imports the bundled one
+     * @return new settings
+     */
     public LatexExportOptions withCustomStylesheet(Path v) { return merge(only(CUSTOM_STYLESHEET, v)); }
 
-    /** These settings with {@code languages} instead of the current mapping (not merged). */
+    /**
+     * These settings with {@code languages} instead of the current mapping (not merged).
+     *
+     * @param languages the polyglossia name of each language code
+     * @return new settings
+     */
     public LatexExportOptions withPolyglossiaLanguages(Map<String, String> languages) {
         return new LatexExportOptions(title, author, thematicDictionary, listOfFigures, figures,
             illustrationDirectory, languages, sortLanguage, mainFont, fonts, latexEngine, customStylesheet);
     }
 
-    /** These settings with {@code fonts} instead of the current ones (not merged). */
+    /**
+     * These settings with {@code fonts} instead of the current ones (not merged).
+     *
+     * @param fonts the font of each language code
+     * @return new settings
+     */
     public LatexExportOptions withFonts(Map<String, String> fonts) {
         return new LatexExportOptions(title, author, thematicDictionary, listOfFigures, figures,
             illustrationDirectory, polyglossiaLanguages, sortLanguage, mainFont, fonts, latexEngine, customStylesheet);
@@ -221,19 +305,38 @@ public record LatexExportOptions(
             key.equals(CUSTOM_STYLESHEET) ? (Path) v : null);
     }
 
-    /** Whether the thematic part is made: the stylesheet's default is yes. */
+    /**
+     * Whether the thematic part is made: the stylesheet's default is yes.
+     *
+     * @return whether the thematic part is made
+     */
     public boolean thematicDictionaryOrDefault() {
         return thematicDictionary == null || thematicDictionary;
     }
 
+    /**
+     * Whether the illustrations are shown: the stylesheet's default is no.
+     *
+     * @return whether the illustrations are shown
+     */
     public boolean figuresOrDefault() {
         return figures != null && figures;
     }
 
+    /**
+     * Whether a list of figures is made: the stylesheet's default is no.
+     *
+     * @return whether a list of figures is made
+     */
     public boolean listOfFiguresOrDefault() {
         return listOfFigures != null && listOfFigures;
     }
 
+    /**
+     * The engine asked for: {@code auto} when none is given.
+     *
+     * @return the engine request
+     */
     public LatexEngineRequest latexEngineOrDefault() {
         return latexEngine == null ? LatexEngineRequest.auto() : latexEngine;
     }
@@ -244,6 +347,10 @@ public record LatexExportOptions(
      * Reads a JSON settings file. Every key is optional. An unknown key, or a value of the
      * wrong type, is an error that names the key. A relative {@code urlillustration} is
      * relative to the file's directory.
+     *
+     * @param file the JSON file
+     * @return the settings read
+     * @throws LatexExportException if the file cannot be read, or a key or a value is wrong
      */
     public static LatexExportOptions fromJson(Path file) throws LatexExportException {
         Map<String, Object> m;
@@ -260,7 +367,14 @@ public record LatexExportOptions(
         }
     }
 
-    /** As {@link #fromJson}, from the JSON text; relative paths are relative to {@code base}. */
+    /**
+     * As {@link #fromJson}, from the JSON text; relative paths are relative to {@code base}.
+     *
+     * @param json the JSON text
+     * @param base the directory relative paths are resolved against
+     * @return the settings read
+     * @throws LatexExportException if a key or a value is wrong
+     */
     public static LatexExportOptions fromJson(String json, Path base) throws LatexExportException {
         try {
             return fromMap(JSON.std.mapFrom(json), base);
@@ -363,12 +477,21 @@ public record LatexExportOptions(
      * Writes these settings as JSON, with only the components that are given. The
      * illustration directory is written relative to the file's directory when it is
      * inside it, so that a folder holding both can be moved.
+     *
+     * @param file the JSON file written
+     * @throws IOException if the file cannot be written
      */
     public void writeJson(Path file) throws IOException {
         Files.writeString(file, toJson(file.toAbsolutePath().getParent()), StandardCharsets.UTF_8);
     }
 
-    /** The JSON of {@link #writeJson}; the illustration directory is relative to {@code base} when inside it. */
+    /**
+     * The JSON of {@link #writeJson}; the illustration directory is relative to {@code base} when inside it.
+     *
+     * @param base the directory the illustration directory is made relative to
+     * @return the JSON text
+     * @throws IOException if the JSON cannot be produced
+     */
     public String toJson(Path base) throws IOException {
         Map<String, Object> m = new LinkedHashMap<>();
         put(m, TITLE, title);

@@ -28,6 +28,7 @@ public record HomographNumberingIssue(
     List<Optional<Integer>> suggestedNumbers
 ) implements HomographFinding {
 
+    /// Checks the components and copies the lists; there is one suggested number per member of the set.
     public HomographNumberingIssue {
         Objects.requireNonNull(problem, "problem");
         Objects.requireNonNull(language, "language");
@@ -64,6 +65,8 @@ public record HomographNumberingIssue(
 
     /// The number suggested for a member of the set; empty for no number.
     ///
+    /// @param member a member of [#set()]
+    /// @return the number suggested for it
     /// @throws IllegalArgumentException if it is not a member of the set
     public Optional<Integer> suggestedNumber(EntryMember member) {
         int i = set.indexOf(member);
@@ -74,6 +77,8 @@ public record HomographNumberingIssue(
     }
 
     /// The entries of the set, in document order.
+    ///
+    /// @return the entries of the members of the set
     public List<LiftEntry> entries() {
         return set.stream().map(EntryMember::entry).toList();
     }

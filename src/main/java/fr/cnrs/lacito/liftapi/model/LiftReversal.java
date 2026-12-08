@@ -42,18 +42,34 @@ public final class LiftReversal
     final ObservableList<LiftReversal> reversals = FXCollections.observableArrayList();
     private ObservableList<LiftReversal> reversalsView;
 
+    /**
+     * The component that holds this reversal.
+     */
     protected HasReversal parent;
 
     private final TrackedProperty<Feature> typeProperty;
 
+    /**
+     * A reversal without a type.
+     */
     public LiftReversal() {
         this(null);
     }
 
+    /**
+     * A reversal of this type.
+     *
+     * @param type the reversal type
+     */
     public LiftReversal(Feature type) {
         this.typeProperty = new TrackedProperty<>(this, ModelProperty.TYPE, type);
     }
 
+    /**
+     * The component that holds this reversal.
+     *
+     * @return the parent, or {@code null} when detached
+     */
     public HasReversal getParent() {
         return parent;
     }
@@ -76,12 +92,20 @@ public final class LiftReversal
         return reversalsView;
     }
 
-    /** @deprecated use {@link #getReversals()}; read-only, will be removed */
+    /**
+     * @return the property
+     * @deprecated use {@link #getReversals()}; read-only, will be removed
+     */
     @Deprecated(forRemoval = true)
     public ReadOnlyListProperty<LiftReversal> reversalsProperty() {
         return new ReadOnlyListWrapper<>(this, "reversals", getReversals()).getReadOnlyProperty();
     }
 
+    /**
+     * The forms of this reversal.
+     *
+     * @return the forms
+     */
     public MultiText getForms() {
         return getMainMultiText();
     }
@@ -127,6 +151,11 @@ public final class LiftReversal
         reversal.assignType(type);
     }
 
+    /**
+     * The reversal this one is the main of ({@code <main>}), if any.
+     *
+     * @return the main reversal, or {@code null}
+     */
     public LiftReversal getMain() {
         return main;
     }

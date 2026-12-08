@@ -35,6 +35,10 @@ public enum MorphTypeMarking {
     public static final String TRAILING_SYMBOL = "trailing-symbol";
 
     /// The form of the entry as the homograph key takes it.
+    ///
+    /// @param entry the entry whose morph type gives the symbols
+    /// @param form the bare form of the entry
+    /// @return the form, with the symbols of the morph type if this marking adds them
     public String mark(LiftEntry entry, String form) {
         if (this == IGNORE) {
             return form;

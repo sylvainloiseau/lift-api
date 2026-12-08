@@ -88,6 +88,11 @@ public final class LatexExport {
      * the {@code .tex} when it is inside the {@code .tex}'s folder.
      *
      * @return the messages of the stylesheets ({@code xsl:message}), for information
+     * @param dictionary the dictionary exported
+     * @param texFile the {@code .tex} file written
+     * @param options the settings of the export
+     * @param selection which entries are exported
+     * @throws LatexExportException if the stylesheets fail or the file cannot be written
      */
     public static List<String> export(LiftDictionary dictionary, Path texFile, LatexExportOptions options,
                                       EntrySelection selection) throws LatexExportException {
@@ -131,6 +136,11 @@ public final class LatexExport {
      * directory is written as an absolute path.
      *
      * @return the messages of the stylesheets ({@code xsl:message}), for information
+     * @param dictionary the dictionary exported
+     * @param out where the LaTeX is written
+     * @param options the settings of the export
+     * @param selection which entries are exported
+     * @throws LatexExportException if the stylesheets fail or the LaTeX cannot be written
      */
     public static List<String> export(LiftDictionary dictionary, Writer out, LatexExportOptions options,
                                       EntrySelection selection) throws LatexExportException {
@@ -142,6 +152,10 @@ public final class LatexExport {
      * Writes the LaTeX of a LIFT file, read directly by the stylesheets.
      *
      * @return the messages of the stylesheets ({@code xsl:message}), for information
+     * @param liftFile the LIFT file read
+     * @param out where the LaTeX is written
+     * @param options the settings of the export
+     * @throws LatexExportException if the file cannot be read, or the stylesheets fail
      */
     public static List<String> export(File liftFile, Writer out, LatexExportOptions options) throws LatexExportException {
         Templates templates = templates(options.customStylesheet());
@@ -315,6 +329,9 @@ public final class LatexExport {
      * another namespace than XSLT's is ignored, so the file is valid and has no effect;
      * renaming {@code disabled:template} to {@code xsl:template} (start and end tags)
      * makes a copy replace the bundled definition.
+     *
+     * @param file the stylesheet written
+     * @throws IOException if the file cannot be written
      */
     public static void writeStylesheetTemplate(Path file) throws IOException {
         String main = resource(STYLESHEET);
@@ -360,7 +377,13 @@ public final class LatexExport {
         Files.writeString(file, b.toString(), StandardCharsets.UTF_8);
     }
 
-    /** Copies the bundled stylesheets into a directory: lift2latex.xsl, latex.xsl, parameters.xsl. */
+    /**
+     * Copies the bundled stylesheets into a directory: lift2latex.xsl, latex.xsl, parameters.xsl.
+     *
+     * @param directory the directory, created if needed
+     * @return the files written
+     * @throws IOException if a file cannot be written
+     */
     public static List<Path> copyStylesheets(Path directory) throws IOException {
         Files.createDirectories(directory);
         List<Path> written = new ArrayList<>();
@@ -413,6 +436,9 @@ public final class LatexExport {
      * The letter an entry with this form is listed under, as the stylesheet computes it:
      * U+034F removed, a leading "-" skipped, then the first character without case or
      * accent. Empty for an empty form.
+     *
+     * @param form the form of an entry
+     * @return the letter, or an empty string
      */
     public static String headingLetter(String form) {
         if (form == null) return "";
@@ -423,7 +449,12 @@ public final class LatexExport {
         return translate(c, Fold.FROM, Fold.TO);
     }
 
-    /** The heading written for a letter: in upper case where it has one. */
+    /**
+     * The heading written for a letter: in upper case where it has one.
+     *
+     * @param letter a letter, as {@link #headingLetter} gives it
+     * @return the heading
+     */
     public static String headingOf(String letter) {
         return translate(letter, Fold.UPPER_FROM, Fold.UPPER_TO);
     }
@@ -520,6 +551,9 @@ public final class LatexExport {
      * custom stylesheet if there is one; they do not run the stylesheets.
      *
      * @param texFile the file the export will write, or null
+     * @param dictionary the dictionary to export
+     * @param options the settings of the export
+     * @return the warnings, empty if none
      */
     public static List<LatexExportWarning> check(LiftDictionary dictionary, LatexExportOptions options, Path texFile) {
         List<LatexExportWarning> warnings = new ArrayList<>();
@@ -632,7 +666,12 @@ public final class LatexExport {
             items.stream().limit(5).toList());
     }
 
-    /** The PDF next to a .tex: same name, .pdf. */
+    /**
+     * The PDF next to a .tex: same name, .pdf.
+     *
+     * @param texFile the {@code .tex} file
+     * @return the PDF file
+     */
     public static Path pdfOf(Path texFile) {
         String name = texFile.getFileName().toString();
         int dot = name.lastIndexOf('.');
@@ -650,6 +689,9 @@ public final class LatexExport {
      * kills the engine.
      *
      * @return the result: on failure, the first error of the log
+     * @param texFile the {@code .tex} file compiled
+     * @param engine the engine that compiles it
+     * @param timeout the longest time a run may take
      * @throws LatexExportException when the engine cannot be started, times out, or is cancelled
      */
     public static LatexCompilation compile(Path texFile, LatexEngine engine, Duration timeout) throws LatexExportException {
@@ -747,6 +789,9 @@ public final class LatexExport {
      *
      * <p>{@code java.awt.Desktop} would do the same, but it would make this library need the
      * {@code java.desktop} module (AWT) for one call.
+     *
+     * @param file the file opened
+     * @throws LatexExportException if the platform has no known viewer command, or it cannot be started
      */
     public static void openWithDefaultViewer(Path file) throws LatexExportException {
         List<String> command = openCommand(System.getProperty("os.name", ""), file.toAbsolutePath());

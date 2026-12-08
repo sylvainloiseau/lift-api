@@ -34,6 +34,12 @@ public class ReversalBuilder extends AbstractLiftElementBuilder<LiftReversal, Ha
     /** Whether the reversal built is the {@code <main>} of its parent. */
     private final boolean main;
 
+    /**
+     * A builder of a reversal.
+     *
+     * @param dictionary the dictionary the reversal is built for
+     * @param parent the sense, or the reversal, the reversal is added to
+     */
     protected ReversalBuilder(LiftDictionary dictionary, HasReversal parent) {
         this(dictionary, parent, false);
     }
@@ -53,6 +59,12 @@ public class ReversalBuilder extends AbstractLiftElementBuilder<LiftReversal, Ha
         return new ReversalBuilder(dictionary, parent, true);
     }
 
+    /**
+     * The type of the reversal.
+     *
+     * @param type an id of the reversal-type range
+     * @return this builder
+     */
     public ReversalBuilder withType(String type) {
         // An empty type is a valid attribute value.
         if (type == null) {
@@ -68,6 +80,10 @@ public class ReversalBuilder extends AbstractLiftElementBuilder<LiftReversal, Ha
 
     /**
      * Add a form in the specified language.
+     *
+     * @param language the language of the text
+     * @param text the text
+     * @return this builder
      */
     public ReversalBuilder withForm(String language, String text) {
         if (language == null || text == null) {
@@ -79,6 +95,9 @@ public class ReversalBuilder extends AbstractLiftElementBuilder<LiftReversal, Ha
 
     /**
      * Add a form.
+     *
+     * @param form the form
+     * @return this builder
      */
     public ReversalBuilder withForm(Form form) {
         if (form == null) {
@@ -90,6 +109,9 @@ public class ReversalBuilder extends AbstractLiftElementBuilder<LiftReversal, Ha
 
     /**
      * Set the {@code <main>} of this reversal via nested builder configuration.
+     *
+     * @param config sets up the builder of the new reversal
+     * @return this builder
      */
     public ReversalBuilder withMain(Consumer<ReversalBuilder> config) {
         ReversalBuilder mb = main(dictionary, element);
@@ -104,6 +126,8 @@ public class ReversalBuilder extends AbstractLiftElementBuilder<LiftReversal, Ha
      *
      * @param pos the part of speech, created in the header's grammatical-info range if it
      *        is not declared there yet
+     *
+     * @return this builder
      */
     public ReversalBuilder withGrammaticalInfo(String pos) {
         new GrammaticalInfoBuilder(dictionary, element, pos).build();
@@ -113,6 +137,10 @@ public class ReversalBuilder extends AbstractLiftElementBuilder<LiftReversal, Ha
     /**
      * Set the part of speech of this reversal, and configure its grammatical information
      * further: to add the traits a {@code <grammatical-info>} may carry, for instance.
+     *
+     * @param pos the part of speech, an id of the grammatical-info range
+     * @param config sets up the builder of the new grammatical info
+     * @return this builder
      */
     public ReversalBuilder withGrammaticalInfo(String pos, Consumer<GrammaticalInfoBuilder> config) {
         GrammaticalInfoBuilder gb = new GrammaticalInfoBuilder(dictionary, element, pos);

@@ -5,18 +5,33 @@ import fr.cnrs.lacito.liftapi.change.ModelProperty;
 import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.beans.property.ReadOnlyStringProperty;
 
+/**
+ * An etymology of an entry ({@code <etymology>}).
+ */
 public final class LiftEtymology
     extends AbstractExtensibleWithField
     implements HasGlosses, HasType
 {
 
+    /**
+     * The glosses of the word the etymological relation is with.
+     */
     protected final MultiText glosses = new MultiText(this);
 
+    /**
+     * The entry this etymology belongs to.
+     */
     protected LiftEntry parent;
 
     private final TrackedProperty<Feature> typeProperty;
     private final TrackedStringProperty sourcePropertyWrapper;
 
+    /**
+     * An etymology of this type and source.
+     *
+     * @param type the etymology type
+     * @param source the source
+     */
     public LiftEtymology(Feature type, String source) {
         this.typeProperty = new TrackedProperty<>(this, ModelProperty.TYPE, type);
         this.sourcePropertyWrapper = new TrackedStringProperty(this, ModelProperty.SOURCE, source);
@@ -24,6 +39,11 @@ public final class LiftEtymology
 
     // Parent -----------------------------------
 
+    /**
+     * The entry this etymology belongs to.
+     *
+     * @return the parent, or {@code null} when detached
+     */
     public LiftEntry getParent() {
         return parent;
     }
@@ -31,7 +51,7 @@ public final class LiftEtymology
     /**
      * Protected: this method is called by the parent when it adopts this etymology.
      * 
-     * @param parent
+     * @param parent the entry
      */
     protected void setParent(LiftEntry parent) {
         this.parent = parent;
@@ -94,7 +114,7 @@ public final class LiftEtymology
      * 
      * Lift 0.15 specification, p. 9.
      * 
-     * @return
+     * @return the source
      */
     public String getSource() {
         return sourcePropertyWrapper.get();
@@ -104,16 +124,31 @@ public final class LiftEtymology
         sourcePropertyWrapper.set(source);
     }
 
+    /**
+     * The source of this etymology, read-only property: it changes through {@link #setSource(String)}.
+     *
+     * @return the property
+     */
     public ReadOnlyStringProperty sourceProperty() {
         return sourcePropertyWrapper.getReadOnlyProperty();
     }
 
     // Form -----------------------------------
 
+    /**
+     * Adds a form.
+     *
+     * @param form the form
+     */
     public void addForm(Form form) {
         addToMainMultiText(form);
     }
 
+    /**
+     * The forms of the word the etymological relation is with.
+     *
+     * @return the forms
+     */
     public MultiText getForms() {
         return getMainMultiText();
     }
@@ -136,6 +171,13 @@ public final class LiftEtymology
         return glosses;
     }
 
+    /**
+     * A new, detached etymology.
+     *
+     * @param type the etymology type
+     * @param source the source
+     * @return the etymology
+     */
     public static LiftEtymology create(Feature type, String source) {
         return new LiftEtymology(type, source);
     }

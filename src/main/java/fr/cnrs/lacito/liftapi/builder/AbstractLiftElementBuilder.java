@@ -49,8 +49,17 @@ public abstract class AbstractLiftElementBuilder<T extends AbstractLiftRoot, U e
         });
     }
 
+    /**
+     * The component being built.
+     */
     protected final T element;
+    /**
+     * The dictionary the component is built for.
+     */
     protected final LiftDictionary dictionary;
+    /**
+     * The component the built one is added to; {@code null} for an entry, or for a component built detached.
+     */
     protected final U parent;
     private boolean attached = false;
 
@@ -72,6 +81,10 @@ public abstract class AbstractLiftElementBuilder<T extends AbstractLiftRoot, U e
      * created as a bare feature if the set lacks it - even when the set is defined in an
      * external ranges file, which is otherwise read-only: a component may use a type its
      * range does not declare (FLEx files do), and the reload creates it the same way.
+     *
+     * @param types the feature set of the types
+     * @param id the id
+     * @return the feature
      */
     protected static Feature typeFeature(FeatureSet types, String id) {
         return ModelInternals.get().getOrCreateUndeclaredFeature(types, id);
@@ -129,6 +142,8 @@ public abstract class AbstractLiftElementBuilder<T extends AbstractLiftRoot, U e
      * Build the element. Subclasses should override to add validation.
      * A subclass must call {@link #attach()} to register the element
      * in the dictionary and add it to its parent.
+     *
+     * @return the component built, attached to its parent if it has one
      */
     public abstract T build();
 

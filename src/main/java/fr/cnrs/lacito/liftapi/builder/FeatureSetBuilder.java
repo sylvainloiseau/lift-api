@@ -46,6 +46,12 @@ public class FeatureSetBuilder
     extends AbstractLiftElementBuilder<FeatureSet, LiftHeader>
 {
 
+    /**
+     * A builder of a feature set (a range) of the header.
+     *
+     * @param dictionary the dictionary the feature set is built for
+     * @param featureSetId the id of the range
+     */
     public FeatureSetBuilder(
         LiftDictionary dictionary,
         String featureSetId
@@ -53,21 +59,48 @@ public class FeatureSetBuilder
         super(new FeatureSet(featureSetId, dictionary.getHeader()), dictionary, dictionary.getHeader());
     }
 
+    /**
+     * A label of the feature set, in a meta language.
+     *
+     * @param lang the language of the text
+     * @param text the text
+     * @return this builder
+     */
     public FeatureSetBuilder withLabel(String lang, String text) {
         element.getLabel().add(new Form(lang, text));
         return this;
     }
 
+    /**
+     * An abbreviation of the feature set, in a meta language.
+     *
+     * @param lang the language of the text
+     * @param text the text
+     * @return this builder
+     */
     public FeatureSetBuilder withAbbreviation(String lang, String text) {
         element.getAbbrev().add(new Form(lang, text));
         return this;
     }
 
+    /**
+     * A description of the feature set, in a meta language.
+     *
+     * @param lang the language of the text
+     * @param text the text
+     * @return this builder
+     */
     public FeatureSetBuilder withDescription(String lang, String text) {
         element.getDescription().add(new Form(lang, text));
         return this;
     }
 
+    /**
+     * The guid of the feature set.
+     *
+     * @param guid the guid
+     * @return this builder
+     */
     public FeatureSetBuilder withGuid(String guid) {
         element.setGuid(guid);
         return this;
@@ -76,6 +109,9 @@ public class FeatureSetBuilder
     /**
      * The date the feature set was created (the {@code dateCreated} attribute, a LIFT date or
      * date-time, stored as given).
+     *
+     * @param date the date
+     * @return this builder
      */
     public FeatureSetBuilder dateCreated(String date) {
         element.setDateCreated(date);
@@ -85,6 +121,9 @@ public class FeatureSetBuilder
     /**
      * The date the feature set was last modified (the {@code dateModified} attribute, a LIFT
      * date or date-time, stored as given).
+     *
+     * @param date the date
+     * @return this builder
      */
     public FeatureSetBuilder dateModified(String date) {
         element.setDateModified(date);
@@ -95,6 +134,8 @@ public class FeatureSetBuilder
      * Add a feature via nested builder configuration.
      *
      * @param type the id of the feature
+     * @param config sets up the builder of the new feature
+     * @return this builder
      */
     public FeatureSetBuilder addFeature(Consumer<FeatureBuilder> config, String type) {
         FeatureBuilder fb = new FeatureBuilder(dictionary, this.element, type);
